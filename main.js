@@ -822,7 +822,7 @@ const SIG = (() => {
 })();
 const pEnergy = (x, lam, K) => {
   let e = 0, n = 0;
-  for (let i = 0; i < NA; i++) if (x[i]) { e -= H_RET[i]; n++; for (let j = i + 1; j < NA; j++) if (x[j]) e += lam * SIG[i][j]; }
+  for (let i = 0; i < NA; i++) if (x[i]) { e += 0.5 * lam * SIG[i][i] - H_RET[i]; n++; for (let j = i + 1; j < NA; j++) if (x[j]) e += lam * SIG[i][j]; }
   return e + A_PEN * (n - K) * (n - K);
 };
 function exactMin(lam, K) {

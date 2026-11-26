@@ -105,9 +105,9 @@
 <!-- ══ HOME ═══════════════════════════════════════════════════ -->
 <div class="view on" id="v-home">
   <div class="ahero">
-    <p class="sub rise">Computational condensed matter physics · Many-body theory</p>
+    <p class="sub rise">Computational condensed matter physics · Quantum many-body theory</p>
     <h1 class="split">Alpesh SHETH, PhD</h1>
-    <p>I am a postdoctoral researcher at INMA (CSIC – Universidad de Zaragoza), where I work on machine learning for quantum many-body simulation. I build computational models of quantum materials and test them against experiment. My PhD was on the infinite-layer nickelates, superconductors that resemble the cuprates in structure and electronic make-up but behave differently; I showed that the difference comes from a second electronic band that the cuprates lack. I write the simulations in Python, C++ and Fortran and run them on GPUs and high-performance computing (HPC) clusters.</p>
+    <p>I am a postdoctoral researcher at the Institute of Nanoscience and Materials of Aragon (INMA, CSIC – University of Zaragoza). I develop computational methods for quantum many-body systems, with an emphasis on machine learning and the electronic structure of quantum materials. My doctoral research at the University of Bordeaux showed how a second electronic band shapes the Fermi surface and electronic instabilities of the infinite-layer nickelates. I implement numerical methods in Python, C++ and Fortran and run large-scale simulations on GPU and high-performance computing (HPC) systems.</p>
     <div class="meta rise">
       <div>Now<strong>Postdoc · INMA, Zaragoza</strong></div>
       <div>Doctorate<strong>Bordeaux, 2025</strong></div>
@@ -136,8 +136,8 @@
     <!-- Plate I -->
     <article class="card">
       <div class="body">
-        <h3 class="pt">Fermi-surface topology of the two-orbital model</h3>
-        <p class="why">The Fermi surface is the boundary between the electron states that are filled and those that are empty; its shape governs almost everything the material does. Two things happen as you raise the energy. First the surface tears and reconnects, changing shape entirely. About 60 meV higher, the second band drops below the cut-off and a new pocket of electrons appears. Drag the band panel to move the energy and watch both.</p>
+        <h3 class="pt">Fermi-surface topology in a two-band model</h3>
+        <p class="why">The Fermi surface separates occupied from unoccupied states in momentum space and governs the low-energy properties of a metal. In this two-band model, increasing the Fermi energy drives two <span class="term" tabindex="0" data-def="A change in the topology of the Fermi surface, such as a change in its connectivity or the appearance of a new pocket.">Lifshitz transitions</span>: a change in Fermi-surface connectivity at the saddle point \((\pi,0)\), followed, about 60 meV higher at the default parameters, by the appearance of an electron pocket at \(\Gamma\) when the second band crosses the Fermi level.</p>
         <div class="pane grab" id="bandPane">
           <span class="tl val">E<sub>±</sub>(k) · Γ–X–M–Γ</span>
           <span class="tr val" id="tagE">E<sub>F</sub> = −0.560 eV</span>
@@ -151,11 +151,11 @@
         </div>
         <div class="legend">
           <span><i style="background:var(--b1)"></i>Ni d character</span>
-          <span><i style="background:var(--b2)"></i>rare-earth interlayer</span>
+          <span><i style="background:var(--b2)"></i>interlayer d<sub>z²</sub></span>
         </div>
-        <p class="cap"><b>Simulation 1.</b> Two-band tight-binding model with \(t = 0.40\) eV: a Ni \(d_{x^2-y^2}\) band with hoppings \(t\) and \(t'\) (in units of \(t\)), and an interlayer band of rare-earth character, coupled by <span class="term" tabindex="0" data-def="The mixing of two electronic states into hybrid states that repel in energy, opening a gap where the bands would otherwise cross.">hybridisation</span> \(V\), so that
+        <p class="cap"><b>Simulation 1.</b> Two-band tight-binding model with \(t = 0.40\) eV: a Ni \(d_{x^2-y^2}\) band with hoppings \(t\) and \(t'\) (in units of \(t\)), and an interlayer band of \(3d_{z^2}\) character, coupled by <span class="term" tabindex="0" data-def="The mixing of two electronic states into hybrid states that repel in energy, opening a gap where the bands would otherwise cross.">hybridisation</span> \(V\), so that
     <span class="eqd">\(\displaystyle E_\pm(\mathbf k) = \tfrac12\bigl(\varepsilon_1+\varepsilon_2\bigr) \pm \sqrt{\tfrac14\bigl(\varepsilon_1-\varepsilon_2\bigr)^2 + V^2}.\)</span>
-    Right panel: the zero level set of \(E_\pm(\mathbf k) - E_\mathrm{F}\) on a \(170^2\) grid, contoured by marching squares. Reduced from the model of <a class="inline" href="https://doi.org/10.1088/1361-648X/ada908">J. Phys.: Condens. Matter <b>37</b>, 125703 (2025)</a>.</p>
+    The Fermi surface is the zero-level set of \(E_\pm(\mathbf k) - E_\mathrm{F}\) on a \(170^2\) grid, contoured by marching squares. Reduced from the model of <a class="inline" href="https://doi.org/10.1088/1361-648X/ada908">J. Phys.: Condens. Matter <b>37</b>, 125703 (2025)</a>.</p>
       </div>
       <div class="sheet">
         <div class="ctrl"><label for="ef">E<sub>F</sub></label>
@@ -175,8 +175,8 @@
     <!-- Plate II -->
     <article class="card">
       <div class="body">
-        <h3 class="pt">Where the electrons want to order</h3>
-        <p class="why">This map asks: at which wavelength are the electrons most willing to organise themselves? A bright spot means the material is close to ordering at that spacing — magnetically, or as a static charge pattern. In this model the bright spot sits on the zone boundary and moves as the band fills, ending near the wavevector the copper oxides are known for. Move the control and watch it walk; that motion is the prediction experiments can test. The map is computed row by row when you arrive, and can be recomputed at any energy.</p>
+        <h3 class="pt">Nesting-driven electronic instabilities</h3>
+        <p class="why">The bare susceptibility \(\chi_0(\mathbf q)\) quantifies the electronic response to a perturbation of wavevector \(\mathbf q\); its maxima indicate a tendency towards magnetic or charge order. In this model the maximum lies on the Brillouin-zone boundary and moves from \(X\) towards \(M = (\pi,\pi)\) as the band fills. This shift is a prediction that can be tested by scattering experiments.</p>
         <div class="pane">
           <span class="tl val">χ<sub>0</sub>(q) · Lindhard</span>
           <span class="tr val" id="tagX">idle</span>
@@ -193,7 +193,7 @@
         </div>
         <p class="cap"><b>Simulation 2.</b> The bare susceptibility
     <span class="eqd">\(\displaystyle \chi_0(\mathbf q) = \frac{1}{N}\sum_{\mathbf k} \frac{f(E_{\mathbf k}) - f(E_{\mathbf k+\mathbf q})}{E_{\mathbf k+\mathbf q} - E_{\mathbf k}},\)</span>
-    evaluated on a \(64^2\) \(\mathbf k\)-mesh for a \(33^2\) \(\mathbf q\)-mesh. Intraband contributions only, with matrix elements set to unity; degenerate denominators are replaced by \(-\partial f/\partial E\). The maximum arises from <span class="term" tabindex="0" data-def="The condition in which extended, nearly parallel sections of the Fermi surface are connected by a single wavevector, enhancing the response at that wavevector.">nesting</span> and broadens as \(k_\mathrm{B}T\) increases. Scope of the approximation: intraband response at the bare level, without vertex corrections or self-energy.</p>
+    with \(f\) the Fermi–Dirac distribution and \(N\) the number of \(\mathbf k\)-points, evaluated on a \(64^2\) \(\mathbf k\)-mesh for a \(33^2\) \(\mathbf q\)-mesh. Intraband contributions of both bands only, with matrix elements set to unity; degenerate denominators are replaced by \(-\partial f/\partial E\). The maximum arises from <span class="term" tabindex="0" data-def="The condition in which extended, nearly parallel sections of the Fermi surface are connected by a single wavevector, enhancing the response at that wavevector.">nesting</span> and broadens as \(k_\mathrm{B}T\) increases. Vertex corrections and self-energy effects are not included.</p>
       </div>
       <div class="sheet">
         <div class="ctrl"><label for="xef">\(E_\mathrm{F}\) · filling</label>
@@ -215,7 +215,7 @@
     <article class="card">
       <div class="body">
         <h3 class="pt">Portfolio selection as an Ising ground state</h3>
-        <p class="why">Choosing which assets to hold is the same mathematics as finding the lowest-energy arrangement of a magnet. Holding or not holding becomes spin up or spin down; expected return becomes a magnetic field on each site; the risk of holding two correlated assets becomes a coupling between them. With ten assets there are only 1024 possibilities, so every one can be checked and the true best answer is known. This matters because benchmarks of quantum-inspired solvers usually compare against another approximate method. Here the solver is scored against the proven optimum, and the remaining gap is the number to report.</p>
+        <p class="why">Portfolio selection can be formulated as the minimisation of an Ising-type energy, in which binary variables encode asset selection, expected returns and asset variances act as local fields and covariances act as couplings. For ten candidate assets, exhaustive enumeration of all \(2^{10} = 1024\) configurations gives the exact optimum. The annealing result is therefore scored against the proven optimum rather than another heuristic, and the residual gap is the reported figure of merit.</p>
         <div class="pane">
           <span class="tl val">energy trace vs schedule</span>
           <span class="tr val" id="tagA">idle</span>
@@ -228,8 +228,8 @@
           <span><i style="background:var(--soft)"></i>T(sweep)</span>
         </div>
         <p class="cap"><b>Simulation 3.</b> The objective is
-    <span class="eqd">\(\displaystyle H = -\sum_i h_i x_i + \lambda \sum_{i&lt;j} C_{ij}\, x_i x_j + A\Bigl(\sum_i x_i - K\Bigr)^{\!2},\)</span>
-    with \(x_i \in \{0,1\}\), \(h_i\) the expected returns and \(C_{ij}\) the covariance matrix, minimised by single-flip Metropolis under geometric cooling (<span class="term" tabindex="0" data-def="Minimisation by sampling at a temperature that is lowered slowly, so the system settles into a low-energy configuration rather than the nearest one.">simulated annealing</span>) from \(T = 3\) to \(T = 0.01\). Returns and covariances are fixed synthetic data and the random stream is seeded by \((\lambda, K, \text{sweeps})\), so a given setting reproduces its trace exactly. The default budget of 70 sweeps is deliberately short, so the gap to \(E^*\) stays visible and measurable. <em>Full app</em> opens the complete implementation in a window on this page.</p>
+    <span class="eqd">\(\displaystyle H = -\sum_i h_i x_i + \tfrac{\lambda}{2} \sum_{i,j} C_{ij}\, x_i x_j + A\Bigl(\sum_i x_i - K\Bigr)^{\!2},\)</span>
+    with \(x_i \in \{0,1\}\), expected returns \(h_i\), covariance matrix \(C_{ij}\) (variances on the diagonal), risk aversion \(\lambda\), penalty strength \(A\) and target holdings \(K\). It is minimised by single-flip Metropolis updates under geometric cooling (<span class="term" tabindex="0" data-def="Minimisation by sampling at a temperature that is lowered slowly, so the system settles into a low-energy configuration rather than the nearest one.">simulated annealing</span>) from \(T = 3\) to \(T = 0.01\); one sweep comprises ten proposed flips. Returns and covariances are fixed synthetic data, and the random-number generator is seeded by \((\lambda, K, \text{sweeps})\), so a given setting reproduces its trace exactly. The default budget of 70 sweeps is deliberately short, so that the gap to the exact optimum \(E^*\) remains measurable. <em>Full app</em> opens the complete implementation.</p>
       </div>
       <div class="sheet">
         <div class="ctrl"><label for="kk">\(K\) · holdings</label>
@@ -253,7 +253,7 @@
     <article class="card">
       <div class="body">
         <h3 class="pt">Moiré periodicity in twisted bilayers</h3>
-        <p class="why">Stack two identical atomic lattices and rotate one by a fraction of a degree: the overlap produces a much larger repeating pattern — a <span class="term" tabindex="0" data-def="The long-wavelength pattern formed by two slightly misaligned periodic lattices; in twisted bilayers it acts as a superlattice potential on the electrons.">moiré superlattice</span> — in the same way two overlaid mesh screens do. The electrons feel that larger pattern as if it were the real crystal, which is how twisting a bilayer changes its electrical behaviour. Before my PhD I studied graphene on boron nitride in this geometry using <span class="term" tabindex="0" data-def="Density functional theory: the standard first-principles method for computing electronic structure.">density functional theory</span>.</p>
+        <p class="why">Two identical lattices rotated by a small angle form a <span class="term" tabindex="0" data-def="The long-wavelength pattern formed by two slightly misaligned periodic lattices; in twisted bilayers it acts as a superlattice potential on the electrons.">moiré superlattice</span> whose period increases as the twist angle decreases. In twisted bilayer graphene near the magic angle of approximately \(1.1^\circ\), the low-energy bands become nearly flat, enhancing electronic correlations and giving rise to correlated insulating and superconducting phases. Before my PhD, I studied graphene on hexagonal boron nitride using <span class="term" tabindex="0" data-def="Density functional theory: the standard first-principles method for computing electronic structure.">density functional theory</span>.</p>
         <div class="pane">
           <span class="tl val">two lattices, twist θ</span>
           <span class="tr val" id="tagM">θ = 5.00°</span>
@@ -265,7 +265,7 @@
         </div>
         <p class="cap"><b>Simulation 4.</b> The superlattice vectors are constructed as
     <span class="eqd">\(\displaystyle \mathbf L_i = \bigl(R(\theta) - I\bigr)^{-1}\mathbf a_i,\)</span>
-    from which \(\lambda = a / 2\sin(\theta/2)\) follows rather than being imposed; the period therefore diverges as \(\theta \to 0\). Near \(\theta \approx 1.1^\circ\) in twisted bilayer graphene the lowest folded bands become narrow, so that \(U/W\) grows large; correlated insulating and superconducting states are observed in that regime. The atom count assumes two atoms per unit cell in each of two layers.</p>
+    where \(R(\theta)\) is the rotation matrix, \(I\) the identity and \(\mathbf a_i\) the primitive vectors of a single layer. The moiré period \(\lambda = a/[2\sin(\theta/2)]\) follows directly and diverges as \(\theta \to 0\). The magic-angle marker at \(\theta \approx 1.1^\circ\) follows the continuum model of <a class="inline" href="https://doi.org/10.1073/pnas.1108174108">Bistritzer and MacDonald, PNAS <b>108</b>, 12233 (2011)</a>. The number of atoms per moiré cell, \(4(\lambda/a)^2\), assumes two atoms per unit cell in each of the two layers.</p>
       </div>
       <div class="sheet">
         <div class="ctrl"><label for="th">\(\theta\) · twist</label>
@@ -285,7 +285,7 @@
     <article class="card">
       <div class="body">
         <h3 class="pt">The two-dimensional Ising model</h3>
-        <p class="why">The standard textbook model of a phase transition: a grid of magnets, each preferring to point the same way as its neighbours. Vermilion is up, white is down. Below the critical temperature they lock into large domains that drift slowly; above it, order breaks down and the pattern turns to noise. It is the clearest example of a threshold, and the reference point for the rest of the page. It runs on your GPU. Hold a pointer over the lattice to pull the magnets one way; tap or click to push the other.</p>
+        <p class="why">The two-dimensional Ising model is the canonical example of a phase transition arising from local interactions. In zero field, ferromagnetic order develops below the critical temperature \(T_c\) and is destroyed by thermal fluctuations above it. The simulation runs on the GPU, and a local magnetic field can be applied to the lattice with the pointer.</p>
         <div class="pane field" id="isingPane">
           <span class="tl val">2D Ising · Metropolis · GPU</span>
           <span class="tr val" id="tagI">T/T<sub>c</sub> = 0.720</span>
@@ -298,7 +298,7 @@
         </div>
         <p class="cap"><b>Simulation 5.</b> The Hamiltonian is
     <span class="eqd">\(\displaystyle H = -J\sum_{\langle ij\rangle} s_i s_j - \sum_i h_i s_i,\)</span>
-    with \(J = 1\) and \(k_\mathrm{B} = 1\), for which Onsager's solution gives \(T_c = 2/\ln(1+\sqrt2) \approx 2.269\). The configuration is held in a texture and updated by a checkerboard-parallel Metropolis pass, one sublattice at a time, so that the neighbours of an updating site are fixed and detailed balance is preserved. The initial condition is seeded, so a given re-seed reproduces the same trajectory.</p>
+    with \(s_i = \pm 1\), nearest-neighbour pairs \(\langle ij\rangle\), \(J = 1\), \(k_\mathrm{B} = 1\) and \(h_i\) the local field applied by the pointer. In zero field, Onsager's solution gives \(T_c = 2/\ln(1+\sqrt2) \approx 2.269\). The configuration is stored in a GPU texture and updated by checkerboard Metropolis sampling: each sublattice is updated in parallel while the other is held fixed, so every half-sweep satisfies detailed balance. The initial condition is seeded, so a given re-seed reproduces the same trajectory.</p>
       </div>
       <div class="sheet">
         <div class="ctrl"><label for="tempSlider">\(T/T_c\)</label>
@@ -321,19 +321,16 @@
     <p class="eyebrow"><b>01</b><span>Research</span></p>
     <h2>Research</h2>
     <div class="lead">
-      <p>My PhD, supervised by Sébastien Burdin at the Laboratoire Ondes et Matière d'Aquitaine (CNRS, Université de Bordeaux) and defended in November 2025, was on the infinite-layer nickelates \(R\mathrm{NiO_2}\). They were found to <span class="term" tabindex="0" data-def="Electrical conduction with no resistive loss, below a material-specific critical temperature.">superconduct</span> in 2019 and are close structural and electronic relatives of the copper-oxide superconductors, yet experiments on them do not fit the one-band model that describes the cuprates.</p>
-      
-      <p>I built a two-band model instead: the nickel \(3d_{x^2-y^2}\) band, hybridised with a second, interstitial band. In parts of the phase diagram this second band carries current, which makes the <span class="term" tabindex="0" data-def="The boundary in momentum space between filled and empty electron states. Transport, magnetism and superconductivity are all governed by the states sitting closest to it.">Fermi surface</span> sensitive to pressure and to oxygen stoichiometry, two handles that a one-band description does not have. A single set of parameters describes both the \(R\mathrm{NiO_3}\) and \(R\mathrm{NiO_2}\) families.</p>
-      
-      <p>The model makes a prediction that can be tested directly: the wavevector at which charge or spin order sets in is not fixed by the lattice, as had been assumed, but moves continuously with doping and pressure, which scattering experiments can check. Simulation 2 lets you move those controls and watch the peak shift. Published in <a class="inline" href="https://doi.org/10.1088/1361-648X/ada908">J. Phys.: Condens. Matter <b>37</b>, 125703 (2025)</a>; preprint <a class="inline" href="https://arxiv.org/abs/2407.16042">arXiv:2407.16042</a>; <a class="inline" href="https://theses.hal.science/tel-05502836">thesis (open access)</a>.</p>
-      
-      <p>At INMA in Zaragoza, within the ML-QSIM project, I apply the same approach to other problems with the same structure: a very large space of states, one control parameter, and a threshold where the collective behaviour changes. That covers neural networks that represent many-body quantum states, <em>ab initio</em> predictions of battery ageing, and combinatorial optimisation problems mapped onto statistical-physics models. Each simulation below shows one such threshold.</p>
+      <p>My doctoral research, supervised by Sébastien Burdin at the Laboratoire Ondes et Matière d'Aquitaine (CNRS, University of Bordeaux) and defended in November 2025, addressed the infinite-layer nickelates \(R\mathrm{NiO_2}\) (\(R\) = La, Pr, Nd). <span class="term" tabindex="0" data-def="Electrical conduction without resistance below a material-specific critical temperature.">Superconductivity</span> was reported in hole-doped \(\mathrm{NdNiO_2}\) thin films in 2019. Although these compounds share the square \(\mathrm{NiO_2}\) planes and nominal \(3d^9\) configuration of the cuprates, their electronic structure cannot be fully described by the one-band model of the cuprates.</p>
+      <p>I developed a two-band model in which the Ni \(3d_{x^2-y^2}\) band couples to a second band derived from the \(3d_{z^2}\) orbital through interlayer hybridisation. In parts of the phase diagram, this band crosses the Fermi level and forms an additional electron pocket, making the <span class="term" tabindex="0" data-def="The surface in momentum space separating occupied from unoccupied electronic states; it determines transport and the low-energy response of a metal.">Fermi surface</span> sensitive to pressure and oxygen stoichiometry. The model provides a common framework for the \(R\mathrm{NiO_3}\) and \(R\mathrm{NiO_2}\) families.</p>
+      <p>A central prediction is that the wavevector of charge or spin order is not fixed by the lattice but evolves continuously with doping and pressure, which can be tested directly by scattering experiments; Simulation 2 illustrates the shift with band filling. Published in <a class="inline" href="https://doi.org/10.1088/1361-648X/ada908">J. Phys.: Condens. Matter <b>37</b>, 125703 (2025)</a>; preprint <a class="inline" href="https://arxiv.org/abs/2407.16042">arXiv:2407.16042</a>; <a class="inline" href="https://theses.hal.science/tel-05502836">thesis (open access)</a>.</p>
+      <p>At INMA, I develop neural-network quantum states within the ML-QSIM project (Machine Learning for Quantum Simulations with Rydberg Atoms). Parallel lines of work address battery-ageing models informed by first-principles calculations and combinatorial optimisation problems formulated as statistical-physics models.</p>
     </div>
 
     <hr class="vrule">
     <p class="eyebrow"><b>02</b><span>Summary</span></p>
-    <h2>Models, control parameters, and checks</h2>
-    <p class="lead">Five of the seven rows are the simulations above; the other two are work in progress. The last column lists what each model was checked against.</p>
+    <h2>Models, control parameters and validation</h2>
+    <p class="lead">Each model is listed with its control parameters, characteristic threshold and the reference used to validate it. The first five rows correspond to the simulations above; the last two are ongoing projects.</p>
     <div class="ledwrap">
       <table>
         <thead><tr><th>System</th><th>Reduced to</th><th>Control</th><th>Threshold</th><th>Validated against</th></tr></thead>
@@ -341,10 +338,10 @@
           <tr><td>Infinite-layer nickelates</td><td>Two-orbital model</td><td>E<sub>F</sub>, V, pressure</td><td><span class="th">second pocket opens</span></td><td>DFT, ARPES</td></tr>
           <tr><td>Electronic instabilities</td><td>Lindhard χ<sub>0</sub>(q)</td><td>Doping, T</td><td><span class="th">boundary nesting, X → M with filling</span></td><td>JPCM 37, 125703</td></tr>
           <tr><td>Portfolio selection</td><td>Ising Hamiltonian</td><td>λ, K</td><td><span class="th">exact optimum</span></td><td>Enumeration over 2<sup>N</sup></td></tr>
-          <tr><td>Twisted bilayers</td><td>Moiré mini-zone</td><td>Twist θ</td><td><span class="th">collapse at 1.1°</span></td><td>DFT on graphene / hBN</td></tr>
+          <tr><td>Twisted bilayers</td><td>Moiré geometry</td><td>Twist θ</td><td><span class="th">magic angle 1.1°</span></td><td>Analytic period; continuum model</td></tr>
           <tr><td>Spin lattices</td><td>2D Ising model</td><td>T, field h</td><td><span class="th">order lost at T<sub>c</sub></span></td><td>Onsager's exact solution</td></tr>
           <tr><td>Many-body states</td><td>Neural ansatz |ψ<sub>θ</sub>⟩</td><td>Capacity, sampler</td><td><span class="th">energy below reference</span></td><td>Exact diagonalisation</td></tr>
-          <tr><td>Battery ageing</td><td>DFN + ab initio priors</td><td>Barriers, capacities</td><td><span class="th">structured residual</span></td><td>Lab cycling data</td></tr>
+          <tr><td>Battery ageing</td><td>DFN + ab initio priors</td><td>Barriers, capacities</td><td><span class="th">systematic residual</span></td><td>Lab cycling data</td></tr>
         </tbody>
       </table>
     </div>
@@ -353,12 +350,12 @@
     <hr class="vrule">
     <p class="eyebrow"><b>03</b><span>Method</span></p>
     <h2>Method</h2>
-    <p class="lead">Each model above was built in the same four steps. Most of the effort goes into the first, and most of the errors are caught in the last.</p>
+    <p class="lead">All projects follow a common workflow: identify the essential degrees of freedom, formulate a tractable model, solve it numerically and validate the result against independent references.</p>
     <div class="steps">
-      <div class="step"><span class="n">01</span><h3>Reduce</h3><p>Find the smallest set of ingredients that still produces the behaviour: two bands for a nickelate, holdings and correlations for a portfolio. This choice limits everything that follows, since the computation can only answer what the reduced model contains.</p></div>
-      <div class="step"><span class="n">02</span><h3>Formulate</h3><p>Write the problem in a form that existing mathematical tools can handle, such as an energy function to minimise. Statements about the answer are then results, not just numbers the code returned.</p></div>
-      <div class="step"><span class="n">03</span><h3>Compute</h3><p>Vectorise the inner loops, move the expensive parts onto GPUs or the cluster, and check against cases with known exact answers before running anything large.</p></div>
-      <div class="step"><span class="n">04</span><h3>Validate</h3><p>Compare against experiment, independent data or an exact solution, preferably data the model was not fitted to. Where prediction and measurement disagree, the disagreement points to the assumption to revisit.</p></div>
+      <div class="step"><span class="n">01</span><h3>Reduce</h3><p>Retain the minimal set of degrees of freedom and interactions required to describe the phenomenon: two electronic bands for the nickelates, binary selection variables and covariances for portfolio selection. This choice determines which effects the model can capture.</p></div>
+      <div class="step"><span class="n">02</span><h3>Formulate</h3><p>Express the problem as a computable quantity, such as a Hamiltonian, a susceptibility, a variational energy or an optimisation objective, which provides an unambiguous basis for interpreting the results.</p></div>
+      <div class="step"><span class="n">03</span><h3>Compute</h3><p>Implement and optimise the numerical method, using GPU and HPC resources where required, and benchmark it on small systems with known exact solutions before scaling up.</p></div>
+      <div class="step"><span class="n">04</span><h3>Validate</h3><p>Compare the results with experiment, independent datasets or exact solutions, preferably using data not used in fitting. Discrepancies identify the assumptions that require revision.</p></div>
     </div>
   </div>
 </div>
@@ -371,7 +368,7 @@
       <h2>Publications and training</h2>
       <a class="btn ghost" href="Alpesh_Sheth_CV.pdf" download="">PDF</a>
     </div>
-    <p class="lead">One peer-reviewed paper, an open-access thesis and a preprint, with the positions behind them. The thesis and both arXiv preprints are free to read.</p>
+    <p class="lead">Research positions, education, publications and invited talks. The thesis and preprints are openly accessible.</p>
     <div class="cv">
       <div class="cvtabs" role="tablist">
         <button class="on" role="tab" data-tab="timeline">Timeline</button>
@@ -399,8 +396,8 @@
             </span>
             <span class="entry">
               <span class="entry-key">2021 – 2025 · Doctorate</span>
-              <span class="entry-title">PhD in Material Science, Université de Bordeaux</span>
-              <span class="entry-sub">Theoretical modelling of infinite-layer nickelates, at LOMA (UMR 5798, CNRS). Defended 4 November 2025, dir. S. Burdin · <a href="https://theses.hal.science/tel-05502836" target="_blank" rel="noopener">full text on HAL</a></span>
+              <span class="entry-title">PhD in Materials Science, Université de Bordeaux</span>
+              <span class="entry-sub">Thesis: <em>Theoretical modelling of infinite-layer nickelates</em>. LOMA (UMR 5798, CNRS); supervisor: S. Burdin. Defended on 4 November 2025 · <a href="https://theses.hal.science/tel-05502836" target="_blank" rel="noopener">full text on HAL</a></span>
             </span>
           </div>
           <div class="edu-entry">
@@ -453,7 +450,7 @@
             <span class="entry">
               <span class="entry-key">2023 · Invited talk</span>
               <span class="entry-title">Modelling oxygen and rare-earth atomic impurities in nickelates</span>
-              <span class="entry-sub">IIP-Natal WE-Heraeus Workshop on New Frontiers in Emergent Materials · watch the recording</span>
+              <span class="entry-sub">IIP-Natal WE-Heraeus Workshop on New Frontiers in Emergent Materials · recording available</span>
             </span>
           </a>
         </div>
@@ -463,22 +460,22 @@
     <hr class="vrule">
     <div class="skills">
       <div><h3>Languages</h3><p>Python · C++ · Fortran · Julia · Bash · MATLAB · LaTeX</p></div>
-      <div><h3>Many-body methods</h3><p>Green's functions · Dynamical mean-field theory · Exact diagonalisation · Kubo formalism · Variational Monte Carlo · Tensor networks</p></div>
-      <div><h3>Electronic structure &amp; dynamics</h3><p>VASP · Quantum ESPRESSO · LAMMPS · CP2K · TRIQS</p></div>
+      <div><h3>Many-body methods</h3><p>Green's functions · Dynamical mean-field theory · Exact diagonalisation · Kubo formalism · Variational Monte Carlo · Tensor networks · TRIQS</p></div>
+      <div><h3>Electronic structure &amp; dynamics</h3><p>VASP · Quantum ESPRESSO · CP2K · LAMMPS</p></div>
       <div><h3>Data &amp; machine learning</h3><p>Neural-network quantum states · Predictive modelling · Data pipelines · Statistical analysis</p></div>
-      <div><h3>Optimisation</h3><p>Simulated annealing · Quantum-inspired solvers · Rigorous benchmarking</p></div>
-      <div><h3>Infrastructure</h3><p>High-performance computing (Slurm, OpenMP, MPI) · Git · Workflow automation</p></div>
+      <div><h3>Optimisation</h3><p>Simulated annealing · Quantum-inspired solvers · Numerical benchmarking</p></div>
+      <div><h3>Infrastructure</h3><p>High-performance computing (Slurm, OpenMP, MPI) · GPU computing · Git · Workflow automation</p></div>
     </div>
 
     <hr class="vrule">
-    <p class="eyebrow"><b>05</b><span>What is next</span></p>
-    <h2>Where the work is going</h2>
-    <p class="lead">Four ongoing projects, each with a note on what still has to be established.</p>
+    <p class="eyebrow"><b>05</b><span>Ongoing research</span></p>
+    <h2>Current directions</h2>
+    <p class="lead">Four ongoing projects and their current status.</p>
     <div class="tiles">
-      <div><span class="tag">Active</span><h3>Neural-network quantum states</h3><p>Writing a quantum state down explicitly costs twice as much memory for every particle added, which puts the practical reach at a few tens of particles. A neural network can represent the state compactly instead, trained by Monte Carlo and checked against <span class="term" tabindex="0" data-def="Exact numerical solution of a small quantum system by direct diagonalisation of its Hamiltonian; used as a reference for approximate methods.">exact answers</span> wherever those are still computable. This is my main line of work at INMA, within the ML-QSIM project, with particular attention to diagnosing sampler quality, so that an energy that looks converged can be trusted. Open directions: frustrated magnets, fermions in two dimensions, finite temperature, real-time dynamics, and neutral-atom hardware.</p></div>
-      <div><span class="tag">Validating</span><h3>Ab initio battery modelling</h3><p>Quantities computed from first-principles chemistry — how easily lithium moves, how much a site holds, what voltage results — fed as priors into the <span class="term" tabindex="0" data-def="Doyle–Fuller–Newman: the standard continuum model of a lithium-ion cell, treating porous electrodes and electrolyte transport.">Doyle–Fuller–Newman</span> cell model, the standard engineering description of a battery. Where the model and measured cycling data disagree systematically, that residual is what I aim to predict, as a route to cell lifetime.</p></div>
-      <div><span class="tag">Measuring</span><h3>Benchmarking quantum-inspired optimisation</h3><p>Classical and quantum-inspired solvers run on identical problems, under one metric, against exact baselines — so that a reported speed-up reflects the solver and not a quietly changed convention. Simulation 3 is the public version.</p></div>
-      <div><span class="tag">Formulating</span><h3>Statistical physics of market microstructure</h3><p>An order book is a large number of agents each making a buy-or-sell decision, pushed far from equilibrium — formally close to a spin system. Whether the sudden shifts in market behaviour can be described in <span class="term" tabindex="0" data-def="A qualitative change in the collective state of a system, driven by the alignment of many local interactions.">the same language as phase transitions</span> is an open question; either answer would be useful.</p></div>
+      <div><span class="tag">Active</span><h3>Neural-network quantum states</h3><p>Neural-network quantum states represent many-body wavefunctions compactly, avoiding the exponential cost of storing them explicitly, and are optimised by variational Monte Carlo. Within the ML-QSIM project, I study the reliability of these methods, in particular the relation between sampling quality and convergence of the variational energy, using <span class="term" tabindex="0" data-def="Numerically exact solution of a finite quantum system by diagonalisation of its Hamiltonian; the standard reference for approximate methods.">exact diagonalisation</span> as a reference where feasible. Current directions include frustrated magnets, two-dimensional fermionic systems, finite-temperature properties, real-time dynamics and neutral-atom quantum hardware.</p></div>
+      <div><span class="tag">Validating</span><h3>Ab initio battery modelling</h3><p>First-principles calculations provide lithium migration barriers, site capacities and voltages, which enter the <span class="term" tabindex="0" data-def="Doyle–Fuller–Newman: the standard continuum model of a lithium-ion cell, describing transport through porous electrodes and the electrolyte.">Doyle–Fuller–Newman</span> continuum model of a lithium-ion cell as physically grounded inputs. I am investigating whether systematic deviations between simulated and measured cycling data can be predicted from the underlying physical and chemical processes, with the aim of improving estimates of cell lifetime.</p></div>
+      <div><span class="tag">Measuring</span><h3>Benchmarking quantum-inspired optimisation</h3><p>Quantum-inspired optimisers are often assessed only against other approximate solvers. I aim to establish benchmarks based on identical problem formulations, consistent metrics and exact reference solutions where available, so that reported gains reflect the method rather than differences in formulation or evaluation. Simulation 3 is a public example.</p></div>
+      <div><span class="tag">Formulating</span><h3>Statistical physics of market microstructure</h3><p>Financial markets are far-from-equilibrium systems of many interacting agents. I investigate whether abrupt changes in market behaviour can be described as collective phenomena within statistical-physics models of <span class="term" tabindex="0" data-def="A qualitative change in the collective state of a system, driven by the alignment of many local interactions.">phase transitions</span>, and whether such a description has predictive value.</p></div>
     </div>
   </div>
 </div>
@@ -488,7 +485,7 @@
   <div class="pad">
     <p class="eyebrow"><b>06</b><span>Contact</span></p>
     <h2>Contact</h2>
-    <p class="lead">If you have a problem that might suit this kind of modelling, or would like to discuss any of the work here, I would be glad to hear from you. Email is the most reliable way to reach me. I am based in Zaragoza, Spain.</p>
+    <p class="lead">For research enquiries or potential collaborations, please contact me by email. I am based at INMA in Zaragoza, Spain.</p>
     <ul class="links">
       <li><a href="mailto:alpeshsheth.phy@gmail.com">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .7v12.3h16V6.2l-7.5 6a1 1 0 0 1-1.25 0L4 6.2Zm1.9-.7 6.1 4.9L18.1 5.5H5.9Z"></path></svg>
@@ -518,7 +515,7 @@
 
     <p class="acolophon">
       <span>© <span id="year">2026</span> Alpesh Sheth</span>
-      <span>last updated <time id="lastUpdated" datetime="2026-11-04">4 November 2026</time></span>
+      <span>last updated <time id="lastUpdated" datetime="2026-11-26">26 November 2026</time></span>
     </p>
   </div>
 </div>
