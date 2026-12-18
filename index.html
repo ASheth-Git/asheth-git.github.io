@@ -83,12 +83,9 @@
 </script>
 
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});if(window.glueMath)glueMath();"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230F1A1F'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%2372B6E2' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23FF6B96'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23F5F8F9'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231F6FA8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23C8174F'/&gt;&lt;/svg&gt;">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230B0E13'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%236FA6FF' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%233CC9A4'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23FFFFFF'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231E5FD8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%230A7C62'/&gt;&lt;/svg&gt;">
 <script>
   /* Theme resolved before first paint, so the scheme never flashes.
      Dark is the default; a chosen theme is remembered. */
@@ -116,14 +113,6 @@
 
 <a class="skip" href="#main">Skip to main content</a>
 
-<!-- Landing animation: spin glyphs flip, then resolve into the name. -->
-<div id="load" aria-hidden="true">
-  <div>
-    <div class="nm" id="loadName"></div>
-    <div class="tick" id="loadTick">ordering · T/T<sub>c</sub> 3.60</div>
-  </div>
-</div>
-
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="#top">Alpesh SHETH, PhD</a>
@@ -145,24 +134,19 @@
 <!-- Introduction -->
 <section class="hero" id="top">
   <div class="wrap">
+    <p class="kicker">Computational condensed matter physicist</p>
     <h1>Alpesh SHETH, PhD</h1>
-    <p class="role">Computational condensed matter physicist</p>
-    <div class="hero-grid">
-      <div class="hero-main">
-        <p class="intro">I am a Postdoctoral Research Associate at the Instituto de Nanociencia y Materiales de Aragón (INMA) in Zaragoza, Spain, and the lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), a software package for neural-network quantum states. I work on numerical methods for interacting quantum many-body systems and on the electronic structure of correlated materials. I received my PhD from the Université de Bordeaux in 2025 for a thesis on the infinite-layer nickelates.</p>
-        <div class="actions">
-          <a class="btn" href="Alpesh_Sheth_CV.pdf" download>Download CV <span class="btn-note">PDF, 2&nbsp;pages</span></a>
-          <a class="btn ghost" href="mailto:alpeshsheth.phy@gmail.com">Contact by email</a>
-        </div>
-      </div>
-      <dl class="facts">
-        <div><dt>Position</dt><dd>Postdoctoral Research Associate</dd></div>
-        <div><dt>Institute</dt><dd>INMA, Zaragoza, Spain</dd></div>
-        <div><dt>Software</dt><dd>Lead developer of <a href="https://ml-qsim-squad.github.io">SQUAD</a></dd></div>
-        <div><dt>Doctorate</dt><dd>Université de Bordeaux, 2025</dd></div>
-        <div><dt>Methods</dt><dd>Variational Monte Carlo<br>Neural-network quantum states<br>Exact diagonalisation<br>Tight-binding models<br>Density functional theory</dd></div>
-      </dl>
+    <p class="statement">Hi, I am Alpesh.<br>I develop numerical methods for interacting quantum many-body systems and build effective models of correlated materials.</p>
+    <div class="actions">
+      <a class="btn" href="Alpesh_Sheth_CV.pdf" download>Download CV <span class="btn-note">PDF, 2&nbsp;pages</span></a>
+      <a class="btn text" href="mailto:alpeshsheth.phy@gmail.com">Contact by email</a>
     </div>
+    <dl class="specs">
+      <div><dt>Position</dt><dd>Postdoctoral Research Associate</dd></div>
+      <div><dt>Institute</dt><dd>INMA, Zaragoza, Spain</dd></div>
+      <div><dt>Software</dt><dd>Lead developer of <a href="https://ml-qsim-squad.github.io">SQUAD</a></dd></div>
+      <div><dt>Doctorate</dt><dd>Université de Bordeaux, 2025</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -170,14 +154,16 @@
 <section class="sec" id="research" aria-labelledby="research-h">
   <div class="wrap">
     <h2 id="research-h">Research</h2>
-    <p class="lead">In many materials, the electrons interact too strongly to be described one at a time. My research approaches this problem from two directions: methods that solve interacting many-body models reliably, which is the subject of my current work on neural-network quantum states, and minimal models of real materials, which was the subject of my doctoral work on the infinite-layer nickelates.</p>
+    <p class="lead">In many materials, the electrons interact strongly, and their behaviour must be described collectively rather than one electron at a time. My research addresses such systems from two directions: numerical methods that solve interacting many-body models reliably, and effective models of real materials.</p>
 
     <article class="item" aria-labelledby="nqs-h">
       <p class="item-meta"><span>2026&nbsp;– present</span><span>INMA, Zaragoza</span></p>
       <div class="item-body">
         <h3 id="nqs-h">Neural-network quantum states</h3>
-        <p>For \(N\) interacting quantum particles, the number of amplitudes in the wavefunction grows exponentially with&nbsp;\(N\); beyond a few dozen particles, it can no longer be stored. A <span class="term" tabindex="0" data-def="A many-body wavefunction written as a neural network: the network takes a configuration of the particles and returns its amplitude.">neural-network quantum state</span> replaces the table of amplitudes with a neural network, whose parameters are optimised by <span class="term" tabindex="0" data-def="A method that minimises the energy of a trial wavefunction, estimating the energy and its gradient from configurations sampled by the Monte Carlo method.">variational Monte Carlo</span>.</p>
-        <p>The question at the centre of this work is when such a wavefunction can be trusted, and in particular how the quality of the Monte Carlo sampling controls the convergence of the variational energy. For small systems, <span class="term" tabindex="0" data-def="Numerically exact solution of a finite quantum system by diagonalising its Hamiltonian matrix; the standard reference for approximate methods.">exact diagonalisation</span> provides the reference. The methods are implemented in <a href="https://ml-qsim-squad.github.io">SQUAD</a>, whose development I lead within the project Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM), and are intended for frustrated magnets, two-dimensional fermion systems and neutral-atom quantum simulators.</p>
+        <p class="question">When can a neural-network wavefunction be trusted?</p>
+        <p>For <i>N</i> interacting quantum particles, the number of amplitudes in the wavefunction grows exponentially with&nbsp;<i>N</i>, so that beyond a few dozen particles the wavefunction exceeds the memory of any computer. A <span class="term" tabindex="0" data-def="A many-body wavefunction written as a neural network: the network takes a configuration of the particles and returns its amplitude.">neural-network quantum state</span> replaces the table of amplitudes with a neural network, whose parameters are optimised by <span class="term" tabindex="0" data-def="A method that minimises the energy of a trial wavefunction, estimating the energy and its gradient from configurations sampled by the Monte Carlo method.">variational Monte Carlo</span>.</p>
+        <p>I lead the development of <a href="https://ml-qsim-squad.github.io">SQUAD</a> (Scalable QUantum Ansätze with Deep learning), the software of the project Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM). SQUAD builds <span class="term" tabindex="0" data-def="Neural-network wavefunctions that respect the symmetries of the Hamiltonian, such as translations, rotations and spin flip, exactly by construction rather than by training.">symmetry-aware</span> neural-network quantum states for spin and boson models on lattices in one, two and three dimensions, with every run recorded so that each result can be traced and repeated.</p>
+        <p>My current work asks how the quality of the Monte Carlo sampling controls the convergence of the variational energy, with <span class="term" tabindex="0" data-def="Numerically exact solution of a finite quantum system by diagonalising its Hamiltonian matrix; the standard reference for variational methods.">exact diagonalisation</span> as the reference wherever it applies. The methods are intended for frustrated magnets and neutral-atom quantum simulators.</p>
       </div>
     </article>
 
@@ -185,9 +171,10 @@
       <p class="item-meta"><span>2021&nbsp;– 2025</span><span>Doctorate, Bordeaux</span></p>
       <div class="item-body">
         <h3 id="ni-h">Infinite-layer nickelates</h3>
-        <p>Superconductivity was discovered in hole-doped \(\mathrm{NdNiO_2}\) thin films in 2019 (<a href="https://doi.org/10.1038/s41586-019-1496-5">Li&nbsp;et&nbsp;al., Nature&nbsp;572, 624</a>). These infinite-layer nickelates \(R\mathrm{NiO_2}\), with <span class="nw">\(R\) = La,</span> Pr or Nd, share the square \(\mathrm{NiO_2}\) planes and the nominal \(3d^9\) configuration of the cuprate superconductors. In my doctoral thesis, I examined whether the <span class="nw">one-band</span> model of the cuprates also describes the nickelates, and showed that it does not.</p>
-        <p>In the two-band model developed in the thesis, the Ni&nbsp;\(3d_{x^2-y^2}\) band <span class="term" tabindex="0" data-def="The mixing of two electronic states into hybrid states that repel in energy, opening a gap where the bands would otherwise cross.">hybridises</span> with a second band of Ni&nbsp;\(3d_{z^2}\) character. When the second band crosses the Fermi level, it adds an electron pocket around the zone centre&nbsp;Γ to the <span class="term" tabindex="0" data-def="The surface in momentum space that separates occupied from unoccupied electronic states; it determines transport and the low-energy response of a metal.">Fermi surface</span>, which makes the electronic structure sensitive to pressure and to the oxygen stoichiometry. The same model describes both the \(R\mathrm{NiO_3}\) and the \(R\mathrm{NiO_2}\) families. It predicts that the wavevector of charge or spin order is not fixed by the lattice but moves continuously with doping and pressure, a shift that scattering experiments can test.</p>
-        <p>The Fermi surface and the susceptibility of this model can be explored in <a href="simulations.html#fermi">Simulations&nbsp;1–3</a>.</p>
+        <p class="question">Does the one-band model of the cuprates describe the nickelates?</p>
+        <p>Superconductivity was discovered in hole-doped NdNiO<sub>2</sub> thin films in 2019 (<a href="https://doi.org/10.1038/s41586-019-1496-5">Li&nbsp;et&nbsp;al., Nature&nbsp;572, 624</a>). These infinite-layer nickelates <i>R</i>NiO<sub>2</sub>, with <span class="nw"><i>R</i>&nbsp;=&nbsp;La,</span> Pr or Nd, share with the cuprate superconductors the square NiO<sub>2</sub> planes and the nominal 3<i>d</i><sup>9</sup> configuration of the transition-metal ion. My doctoral thesis showed that a description of the nickelates requires a second band.</p>
+        <p>In the two-band model of the thesis, the Ni&nbsp;3<i>d</i><sub><i>x</i><sup>2</sup>−<i>y</i><sup>2</sup></sub> band <span class="term" tabindex="0" data-def="The mixing of two electronic states into hybrid states that repel in energy, opening a gap where the bands would otherwise cross.">hybridises</span> with a band of Ni&nbsp;3<i>d</i><sub><i>z</i><sup>2</sup></sub> character. When this second band crosses the Fermi level, it adds an electron pocket around the zone centre&nbsp;Γ to the <span class="term" tabindex="0" data-def="The surface in momentum space that separates occupied from unoccupied electronic states; it determines transport and the low-energy response of a metal.">Fermi surface</span>, which makes the electronic structure sensitive to pressure and to the oxygen stoichiometry. The same model describes both the <i>R</i>NiO<sub>3</sub> and the <i>R</i>NiO<sub>2</sub> families. It predicts that the wavevector of charge or spin order moves continuously with doping and pressure, rather than staying at a value set by the lattice, a prediction that scattering experiments can test.</p>
+        <p><a href="simulations.html#fermi">Simulations&nbsp;1–3</a> compute the Fermi surface and the susceptibility of this model.</p>
         <p class="note">Supervisor: Sébastien Burdin, Laboratoire Ondes et Matière d'Aquitaine (<span class="nw">CNRS – Université de Bordeaux</span>). Defended on 4&nbsp;November&nbsp;2025.</p>
         <ul class="refs">
           <li><a href="https://doi.org/10.1088/1361-648X/ada908">Article: J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></li>
@@ -201,13 +188,14 @@
       <p class="item-meta"><span>Ongoing</span></p>
       <div class="item-body">
         <h3 id="other-h">Further projects</h3>
+        <p class="question">Three further projects apply methods of condensed matter and statistical physics to optimisation, energy storage and finance.</p>
         <dl class="projects">
           <div>
-            <dt>Benchmarks for quantum-inspired optimisation</dt>
-            <dd>Quantum-inspired optimisers are often compared only with other approximate solvers. This project compares them on identical problem formulations and metrics, and with exact solutions where these exist, so that a reported advantage reflects the method rather than differences in formulation or evaluation. <a href="simulations.html#portfolio">Simulation&nbsp;4</a> is a small public example.</dd>
+            <dt>Benchmarks for quantum-inspired&nbsp;optimisation</dt>
+            <dd><span class="term" tabindex="0" data-def="Classical algorithms, run on ordinary computers, that are modelled on quantum annealing or on quantum circuits.">Quantum-inspired optimisers</span> are usually compared with other heuristic solvers. This project also compares them with exact solutions, on identical problem formulations and metrics, so that a reported advantage reflects the method itself rather than the formulation or the evaluation. <a href="simulations.html#portfolio">Simulation&nbsp;4</a> shows such a comparison for a portfolio of ten assets.</dd>
           </div>
           <div>
-            <dt>Ab initio battery modelling</dt>
+            <dt>First-principles modelling of lithium-ion batteries</dt>
             <dd>First-principles calculations provide lithium migration barriers, site capacities and voltages, which enter the <span class="term" tabindex="0" data-def="The standard continuum model of a lithium-ion cell, which describes transport through the porous electrodes and the electrolyte.">Doyle–Fuller–Newman model</span> of a lithium-ion cell as physically grounded inputs. The project tests whether the systematic deviations between simulated and measured cycling data can be traced to identifiable physical and chemical processes, with the aim of better estimates of cell lifetime.</dd>
           </div>
           <div>
@@ -219,11 +207,13 @@
     </article>
   </div>
 </section>
-
 <!-- Publications -->
 <section class="sec" id="publications" aria-labelledby="pub-h">
   <div class="wrap">
-    <h2 id="pub-h">Publications</h2>
+    <div class="sec-head">
+      <h2 id="pub-h">Publications</h2>
+      <a class="btn ghost" href="https://scholar.google.com/citations?user=TpDyu0AAAAAJ">Open Google Scholar</a>
+    </div>
     <h3 class="sub-h">Articles and thesis</h3>
     <ol class="entries">
       <li class="entry">
@@ -269,7 +259,6 @@
         </div>
       </li>
     </ol>
-    <p class="more"><a href="https://scholar.google.com/citations?user=TpDyu0AAAAAJ">Google Scholar profile</a></p>
   </div>
 </section>
 
@@ -288,7 +277,7 @@
         <div>
           <p class="entry-title">Postdoctoral Research Associate</p>
           <p class="entry-sub">Instituto de Nanociencia y Materiales de Aragón (INMA), <span class="nw">CSIC – Universidad de Zaragoza</span>, Spain</p>
-          <p class="entry-text">Lead the development of SQUAD, the neural-network quantum-state software of the ML-QSIM project, in the Theory, Modelling and Simulation group (ATMOS). Investigate how the quality of the Monte Carlo sampling controls the convergence of variational Monte Carlo.</p>
+          <p class="entry-text">Lead the development of SQUAD, the neural-network quantum-state software of the ML-QSIM project, in the Theory, Modelling and Simulation group (ATMOS). SQUAD builds symmetry-aware neural-network quantum states for spin and boson models, with reproducible, fully recorded runs. Investigate how the quality of the Monte Carlo sampling controls the convergence of the variational energy.</p>
         </div>
       </li>
       <li class="entry">
@@ -328,21 +317,21 @@
     <h3 class="sub-h">Education</h3>
     <ol class="entries">
       <li class="entry">
-        <div class="entry-key key-logo"><span>2021&nbsp;– 2025</span><span class="logo-box"><img class="logo logo-l" src="assets/logo-bordeaux.png" width="44" height="44" alt="" loading="lazy"><img class="logo logo-d" src="assets/logo-bordeaux-dark.png" width="44" height="44" alt="" loading="lazy"></span></div>
+        <div class="entry-key key-logo"><span>2021&nbsp;– 2025</span><span class="logo-box"><img class="logo logo-l" src="assets/logo-bordeaux.png" width="44" height="44" alt=""><img class="logo logo-d" src="assets/logo-bordeaux-dark.png" width="44" height="44" alt=""></span></div>
         <div>
           <p class="entry-title">PhD in Materials Science</p>
           <p class="entry-sub">Université de Bordeaux, France. Thesis: <i>Theoretical modelling of infinite-layer nickelates</i></p>
         </div>
       </li>
       <li class="entry">
-        <div class="entry-key key-logo"><span>2018&nbsp;– 2020</span><span class="logo-box"><img class="logo logo-l" src="assets/logo-msu.png" width="44" height="44" alt="" loading="lazy"><img class="logo logo-d" src="assets/logo-msu-dark.png" width="44" height="44" alt="" loading="lazy"></span></div>
+        <div class="entry-key key-logo"><span>2018&nbsp;– 2020</span><span class="logo-box"><img class="logo logo-l" src="assets/logo-msu.png" width="44" height="44" alt=""><img class="logo logo-d" src="assets/logo-msu-dark.png" width="44" height="44" alt=""></span></div>
         <div>
           <p class="entry-title">MSc in Condensed Matter Physics</p>
           <p class="entry-sub">The Maharaja Sayajirao University of Baroda, India</p>
         </div>
       </li>
       <li class="entry">
-        <div class="entry-key key-logo"><span>2015&nbsp;– 2018</span><span class="logo-box"><img class="logo logo-l" src="assets/logo-msu.png" width="44" height="44" alt="" loading="lazy"><img class="logo logo-d" src="assets/logo-msu-dark.png" width="44" height="44" alt="" loading="lazy"></span></div>
+        <div class="entry-key key-logo"><span>2015&nbsp;– 2018</span><span class="logo-box"><img class="logo logo-l" src="assets/logo-msu.png" width="44" height="44" alt=""><img class="logo logo-d" src="assets/logo-msu-dark.png" width="44" height="44" alt=""></span></div>
         <div>
           <p class="entry-title">BSc in Physics</p>
           <p class="entry-sub">The Maharaja Sayajirao University of Baroda, India</p>
@@ -362,18 +351,21 @@
 </section>
 
 <!-- Simulations -->
-<section class="sec" id="simulations" aria-labelledby="sim-h">
+<section class="sec band" id="simulations" aria-labelledby="sim-h">
   <div class="wrap">
-    <h2 id="sim-h">Simulations</h2>
+    <div class="sec-head">
+      <h2 id="sim-h">Simulations</h2>
+      <a class="btn ghost" href="simulations.html">Open the simulations</a>
+    </div>
+    <p class="lead">Six simulations of models from my research and from statistical physics, each with a reference for its result.</p>
     <ol class="simlist">
-      <li><a href="simulations.html#fermi"><span class="sim-name"><span class="sim-no">1</span>Fermi surface</span><span class="sim-claim">As the Fermi level rises, the Fermi surface of the two-band nickelate model changes its topology twice.</span></a></li>
-      <li><a href="simulations.html#fermi3d"><span class="sim-name"><span class="sim-no">2</span>Fermi surface in three dimensions</span><span class="sim-claim">The Ni sheet is an open cylinder along \(k_z\); the second band forms a closed pocket around&nbsp;Γ.</span></a></li>
-      <li><a href="simulations.html#susceptibility"><span class="sim-name"><span class="sim-no">3</span>Electronic susceptibility</span><span class="sim-claim">The maximum of the susceptibility moves from \((\pi, 0)\) towards \((\pi, \pi)\) as the band fills.</span></a></li>
-      <li><a href="simulations.html#portfolio"><span class="sim-name"><span class="sim-no">4</span>Portfolio selection</span><span class="sim-claim">Simulated annealing of a ten-asset portfolio, checked against the exact optimum.</span></a></li>
-      <li><a href="simulations.html#moire"><span class="sim-name"><span class="sim-no">5</span>Moiré superlattice</span><span class="sim-claim">Two lattices twisted by a small angle \(\theta\) form a superlattice whose period grows as&nbsp;\(1/\theta\).</span></a></li>
-      <li><a href="simulations.html#ising"><span class="sim-name"><span class="sim-no">6</span>Two-dimensional Ising model</span><span class="sim-claim">The simulated magnetisation follows Onsager's exact result and vanishes at&nbsp;\(T_c\).</span></a></li>
+      <li><a href="simulations.html#fermi"><span class="sim-name"><span class="sim-no">1</span><span>Fermi surface</span></span><span class="sim-claim">As the Fermi level rises, the Fermi surface of the two-band nickelate model changes its topology twice.</span></a></li>
+      <li><a href="simulations.html#fermi3d"><span class="sim-name"><span class="sim-no">2</span><span>Fermi surface in three dimensions</span></span><span class="sim-claim">The sheet of the Ni band is an open cylinder along <i>k</i><sub><i>z</i></sub>; the second band forms a closed pocket around&nbsp;Γ.</span></a></li>
+      <li><a href="simulations.html#susceptibility"><span class="sim-name"><span class="sim-no">3</span><span>Electronic susceptibility</span></span><span class="sim-claim">The maximum of the susceptibility moves from (π,&nbsp;0) towards (π,&nbsp;π) as the Fermi level rises.</span></a></li>
+      <li><a href="simulations.html#portfolio"><span class="sim-name"><span class="sim-no">4</span><span>Portfolio selection</span></span><span class="sim-claim">Simulated annealing of a ten-asset portfolio is checked against the exact optimum.</span></a></li>
+      <li><a href="simulations.html#moire"><span class="sim-name"><span class="sim-no">5</span><span>Moiré superlattice</span></span><span class="sim-claim">Two lattices twisted by a small angle <i>θ</i> form a superlattice whose period grows as&nbsp;1/<i>θ</i>.</span></a></li>
+      <li><a href="simulations.html#ising"><span class="sim-name"><span class="sim-no">6</span><span>Two-dimensional Ising model</span></span><span class="sim-claim">The simulated magnetisation follows Onsager's exact result and vanishes at&nbsp;<i>T</i><sub>c</sub>.</span></a></li>
     </ol>
-    <p class="more"><a class="btn ghost" href="simulations.html">Open the simulations</a></p>
   </div>
 </section>
 
@@ -384,7 +376,7 @@
     <p class="lead">I welcome enquiries about research and collaboration.</p>
     <p class="address">Instituto de Nanociencia y Materiales de Aragón (INMA)<br>CSIC&nbsp;– Universidad de Zaragoza<br>Zaragoza, Spain</p>
     <ul class="links">
-      <li class="primary"><a href="mailto:alpeshsheth.phy@gmail.com"><span class="lk">Email</span><span class="lv">alpeshsheth.phy@gmail.com</span></a></li>
+      <li><a href="mailto:alpeshsheth.phy@gmail.com"><span class="lk">Email</span><span class="lv">alpeshsheth.phy@gmail.com</span></a></li>
       <li><a href="https://scholar.google.com/citations?user=TpDyu0AAAAAJ"><span class="lk">Google Scholar</span><span class="lv">Publications and citations</span></a></li>
       <li><a href="https://www.linkedin.com/in/alpesh-sheth/"><span class="lk">LinkedIn</span><span class="lv">alpesh-sheth</span></a></li>
       <li><a href="https://theses.hal.science/tel-05502836"><span class="lk">Thesis</span><span class="lv">HAL, open access</span></a></li>
@@ -407,7 +399,7 @@
 <footer class="site-foot">
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> Alpesh Sheth</span>
-    <span>Last updated <time datetime="2026-12-12">12 December 2026</time></span>
+    <span>Last updated <time datetime="2026-12-18">18 December 2026</time></span>
   </div>
 </footer>
 

@@ -2,15 +2,15 @@
 <html lang="en" data-theme="dark"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quantum Portfolio · Alpesh SHETH, PhD</title>
-<meta name="description" content="Quantum Portfolio: portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
+<title>Portfolio selection with sector limits · Alpesh SHETH, PhD</title>
+<meta name="description" content="Portfolio selection with sector limits: portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
 <meta name="author" content="Alpesh Sheth">
 <link rel="canonical" href="https://asheth-git.github.io/portfolio.html">
 <meta property="og:site_name" content="Alpesh Sheth">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://asheth-git.github.io/portfolio.html">
-<meta property="og:title" content="Quantum Portfolio · Alpesh Sheth, PhD">
+<meta property="og:title" content="Portfolio selection with sector limits · Alpesh Sheth, PhD">
 <meta property="og:description" content="Portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
 <meta property="og:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
 <meta property="og:image:width" content="1200">
@@ -24,8 +24,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});if(window.glueMath)glueMath();"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230F1A1F'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%2372B6E2' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23FF6B96'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23F5F8F9'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231F6FA8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23C8174F'/&gt;&lt;/svg&gt;">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230B0E13'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%236FA6FF' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%233CC9A4'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23FFFFFF'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231E5FD8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%230A7C62'/&gt;&lt;/svg&gt;">
 <script>
   (function(){var s=null;try{s=localStorage.getItem("as-theme")}catch(e){}
     document.documentElement.dataset.theme = s || "dark";})();
@@ -64,9 +64,10 @@
 
 <section class="page-head">
   <div class="wrap">
-    <p class="crumb"><a href="simulations.html#portfolio">Simulations</a> / Quantum Portfolio</p>
-    <h1>Quantum Portfolio</h1>
-    <p class="lead">Quantum Portfolio applies the Ising formulation of portfolio selection in <a href="simulations.html#portfolio">Simulation&nbsp;4</a> to ten listed stocks, with constraints on the number of holdings and on the share of each sector. The expected returns and covariances used here are illustrative values, not market data.</p>
+    <p class="kicker crumb"><a href="simulations.html#portfolio">Simulations</a> / Simulation&nbsp;4, extended</p>
+    <h1>Portfolio selection</h1>
+    <p class="lead">This page applies the model of <a href="simulations.html#portfolio">Simulation&nbsp;4</a> to ten stocks, with penalty terms that keep the number of holdings and the share of each sector within set limits.</p>
+    <p class="note">The expected returns and covariances used here are illustrative values, not market data.</p>
   </div>
 </section>
 
@@ -139,7 +140,7 @@
     <div class="tablewrap">
       <table class="data" id="assetTable">
         <thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col">Sector</th><th scope="col" class="num">Expected return</th><th scope="col" class="num">Weight</th></tr></thead>
-        <tbody id="assetRows"><tr><td colspan="5" class="empty">No portfolio has been optimised yet.</td></tr></tbody>
+        <tbody id="assetRows"><tr><td colspan="5" class="empty">Select <b>Optimise portfolio</b> to compute a portfolio.</td></tr></tbody>
       </table>
     </div>
 

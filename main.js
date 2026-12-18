@@ -34,7 +34,7 @@ const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOBILE = matchMedia("(max-width:880px)").matches;
 /* lettering inside figures uses the page's sans serif: 11 px for tick
    labels, 12 px for axis titles and symmetry points */
-const FONT = n => `${n}px "Instrument Sans", system-ui, -apple-system, sans-serif`;
+const FONT = n => `${n}px "Fira Sans", system-ui, -apple-system, sans-serif`;
 /* a symbol with a subscript (E_F, k_x) drawn at the current alignment */
 function subLabel(c, base, sub, x, y, size) {
   const f1 = FONT(size), f2 = FONT(Math.round(size * 0.75)), al = c.textAlign;
@@ -284,7 +284,7 @@ function initTelemetry() {
        then drawing it throws, so measurement is the gate: bail out and
        let the tab switch (which fires redrawAll) build it for real. */
     canvas.style.width = "100%";
-    const cssW = Math.min(canvas.clientWidth, 860);
+    const cssW = Math.min(canvas.clientWidth, 1100);
     if (cssW < 2) { W = H = 0; return false; }
     W = Math.floor(cssW * dpr);
     H = Math.floor(W * (MAP_H / MAP_W));
@@ -534,26 +534,6 @@ function initSliderA11y() {
 }
 
 /* ══ motion: indicators and readouts that follow the page's state ══ */
-function initMotion() {
-  if (REDUCE) return;
-  /* readouts: a value that changes flashes once, like an instrument settling */
-  const tick = node => {
-    node.classList.remove("tick");
-    void node.offsetWidth;
-    node.classList.add("tick");
-  };
-  const watch = [...document.querySelectorAll(".state b, .tstat .tv")];
-  const mo = new MutationObserver(recs => {
-    const seen = new Set();
-    recs.forEach(r => {
-      const n = r.target.nodeType === 3 ? r.target.parentElement : r.target;
-      const host = n && n.closest(".state b, .tstat .tv");
-      if (host && !seen.has(host)) { seen.add(host); tick(host); }
-    });
-  });
-  watch.forEach(n => mo.observe(n, { childList: true, characterData: true, subtree: true }));
-}
-
 /* ══ math and punctuation stay on one line ═════════════════════
    KaTeX renders inline math as inline blocks, after which a browser may
    break the line before a following comma or full stop, or after an
@@ -594,7 +574,14 @@ function glueWords(root) {
   });
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
+  /* In display text a no-wrap element would stop the browser from balancing
+     the lines, so there the compound is kept whole by its characters
+     instead: a non-breaking hyphen, a word joiner around an en dash and a
+     no-break space before a unit. */
+  const keep = h => h.replace(/-/g, "\u2011").replace(/\u2013/g, "\u2060\u2013\u2060")
+    .replace(/(\d)\s(?=\D)/, "$1\u00a0");
   for (const n of nodes) {
+    if (n.parentElement.closest(DISPLAY)) { n.textContent = n.textContent.replace(RE, keep); continue; }
     const s = n.textContent, frag = document.createDocumentFragment();
     let last = 0;
     s.replace(RE, (hit, _g, i) => {
@@ -609,10 +596,77 @@ function glueWords(root) {
   }
 }
 
+/* ══ phrase glue ════════════════════════════════════════════════
+   Display text (titles, statements, labels, buttons) breaks only
+   between phrases: an article, preposition or conjunction is joined to
+   the word after it by a no-break space, so no line of a title ends on
+   "the", "of" or "and". Running text is left to the browser. */
+const DISPLAY = "h1, h2, h3, .statement, .lead, .question, .kicker, .entry-title, .sim-name, .note, .address, " +
+  ".projects dt, .specs dd, .skills dt, .btn, .index td:first-child a, .tk, .lk, .lv, .fig-results dt, .sub-h";
+const SHORT = /(?<=^|\s)(a|an|the|my|our|your|his|her|its|their|this|these|those|each|every|both|such|of|in|on|at|to|for|and|or|nor|but|with|by|from|as|into|onto|than|about|after|against|along|among|around|before|behind|below|between|beyond|during|over|per|through|towards?|under|via|within|without|I|we)\s+(?=\S|$)/gi;
+function gluePhrases(root) {
+  root.querySelectorAll(DISPLAY).forEach(el => {
+    el.querySelectorAll(".nw").forEach(nw => {
+      if (nw.querySelector(".katex, *")) return;
+      nw.replaceWith(nw.textContent.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")
+        .replace(/\u2013/g, "\u2060\u2013\u2060"));
+    });
+    el.normalize();
+    if (el.closest(".sim .lead")) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.parentElement.closest(".katex, script, style") || /\\[()[\]]/.test(n.textContent)
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) n.textContent = n.textContent.replace(SHORT, "$1\u00a0");
+    /* in text of four or more words, a short last pair travels together, so no
+       line holds one word alone; a long pair stays breakable so it always fits */
+    if (el.textContent.trim().split(/\s+/).length < 4) return;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const t = nodes[i].textContent.trimEnd(), k = t.lastIndexOf(" ");
+      if (k > 0) {
+        const pair = t.slice(t.lastIndexOf(" ", k - 1) + 1);
+        if (pair.length <= 18) nodes[i].textContent = t.slice(0, k) + "\u00a0" + nodes[i].textContent.slice(k + 1);
+        break;
+      }
+      if (t.trim()) break;
+    }
+  });
+}
+
+/* Running text: a one-letter word ("a", "I") stays with the next word. */
+function glueBody(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest(".katex, script, style, canvas, .legend, option")
+      || /\\[()[\]]/.test(n.textContent) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) n.textContent = n.textContent.replace(/(?<=^|\s)(a|A|I)\s+(?=\S|$)/g, "$1\u00a0");
+  /* the last two words of a paragraph travel together (when short), so no
+     paragraph ends with one word alone on its line */
+  root.querySelectorAll("p, dd, li, figcaption").forEach(el => {
+    if (el.closest(DISPLAY) || el.querySelector(".katex")) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    /* walk back from the end, across inline elements, to the last space */
+    let tail = 0;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const t = i === nodes.length - 1 ? nodes[i].textContent.trimEnd() : nodes[i].textContent;
+      const k = t.lastIndexOf(" ");
+      if (k < 0) { tail += t.length; continue; }
+      if (tail + t.length - k - 1 <= 16) nodes[i].textContent = t.slice(0, k) + "\u00a0" + nodes[i].textContent.slice(k + 1);
+      break;
+    }
+  });
+}
+
 /* ══ boot ═════════════════════════════════════════════════════ */
 function boot() {
   if (el("year")) el("year").textContent = new Date().getFullYear();
   if (document.querySelector("main")) glueWords(document.querySelector("main"));
+  gluePhrases(document);
+  glueBody(document.querySelector("main"));
   initTheme();
   initLoader();
   initTerms();
@@ -620,7 +674,6 @@ function boot() {
   initNav();
   initPrint();
   initSliderA11y();
-  initMotion();
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redrawAll, 180); });
 }

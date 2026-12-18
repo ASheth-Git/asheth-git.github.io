@@ -4,7 +4,7 @@ Postdoctoral Research Associate, INMA (CSIC – Universidad de Zaragoza) · Lead
 
 [alpeshsheth.phy@gmail.com](mailto:alpeshsheth.phy@gmail.com) · [asheth-git.github.io](https://asheth-git.github.io) · [LinkedIn](https://www.linkedin.com/in/alpesh-sheth/) · [Google Scholar](https://scholar.google.com/citations?user=TpDyu0AAAAAJ)
 
-Computational condensed matter physicist working on neural-network quantum states and quantum many-body methods. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), the neural-network wavefunction software of the project Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux showed that the infinite-layer nickelates require a two-band description, in which a second electronic band shapes the Fermi surface and the electronic instabilities.
+Computational condensed matter physicist developing numerical methods for interacting quantum many-body systems and effective models of correlated materials. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), the neural-network quantum-state software of the project Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux showed that a description of the infinite-layer nickelates requires a second electronic band, which shapes the Fermi surface and the electronic instabilities.
 
 ## This repository
 
@@ -13,8 +13,8 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 | File | Content |
 |---|---|
 | `index.html` | Home page: research, publications, curriculum vitae, contact |
-| `simulations.html`, `simulations.js` | Six simulations computed in the web browser |
-| `portfolio.html`, `quantum-portfolio/app.js` | Quantum Portfolio, with illustrative data |
+| `simulations.html`, `simulations.js` | Six simulations, each with a reference for its result |
+| `portfolio.html`, `quantum-portfolio/app.js` | Portfolio selection with sector limits (Simulation 4 for ten stocks), with illustrative data |
 | `main.js`, `plot.js`, `style.css` | Shared script, plotting layer and stylesheet |
 | `cv.tex` → `Alpesh_Sheth_CV.pdf` | Curriculum vitae; build with `xelatex cv.tex` (run twice) |
 
@@ -23,7 +23,8 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 **Postdoctoral Research Associate** · Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza, Spain; Theory, Modelling and Simulation group (ATMOS) · 2026 – present
 
 - Lead the development of [SQUAD](https://ml-qsim-squad.github.io), the neural-network quantum-state software of the ML-QSIM project.
-- Investigate how the quality of the Monte Carlo sampling controls the convergence of the variational energy, with exact diagonalisation as the reference for small systems.
+- Develop symmetry-aware neural-network quantum states for spin and boson models, with reproducible, fully recorded runs.
+- Investigate how the quality of the Monte Carlo sampling controls the convergence of the variational energy, with exact diagonalisation as the reference wherever it applies.
 
 **Doctoral Researcher** · Laboratoire Ondes et Matière d'Aquitaine (LOMA), CNRS – Université de Bordeaux, France · Dec 2021 – Nov 2025
 

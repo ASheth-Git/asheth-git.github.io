@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Plot layer shared by simulations.js and the Quantum Portfolio page
+   Plot layer shared by simulations.js and the page on portfolio selection with sector limits
    ---------------------------------------------------------------
    Every plot is a canvas whose CSS box sets its size; the plot frame
    sits inside the fixed margins INS, which equal the CSS variables
@@ -43,7 +43,7 @@ function richParts(s) {
   return out;
 }
 function richFont(part, size) {
-  const serif = `"Newsreader", Georgia, serif`;
+  const serif = `"Fira Sans", system-ui, sans-serif`;
   if (part.kind === "ui") return FONT(size);
   const sz = part.kind === "math" ? Math.round(size * 1.18) : Math.round(size * 0.86);
   return (part.italic ? "italic " : "") + sz + "px " + (part.italic || part.kind !== "ui" ? serif : FONT(size));

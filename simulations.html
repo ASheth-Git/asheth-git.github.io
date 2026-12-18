@@ -25,8 +25,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});if(window.glueMath)glueMath();"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230F1A1F'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%2372B6E2' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23FF6B96'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23F5F8F9'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231F6FA8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23C8174F'/&gt;&lt;/svg&gt;">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230B0E13'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%236FA6FF' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%233CC9A4'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23FFFFFF'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231E5FD8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%230A7C62'/&gt;&lt;/svg&gt;">
 <script>
   (function(){var s=null;try{s=localStorage.getItem("as-theme")}catch(e){}
     document.documentElement.dataset.theme = s || "dark";})();
@@ -66,16 +66,17 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Simulations</h1>
+    <p class="lead">The table lists the model, the adjustable parameters and the reference of each simulation.</p>
     <div class="index" role="region" aria-label="List of simulations">
       <table>
         <thead><tr><th scope="col">Simulation</th><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Reference</th></tr></thead>
         <tbody>
-          <tr><td data-label="Simulation"><a href="#fermi"><span class="no">1</span>Fermi surface</a></td><td data-label="Model">Two-band tight-binding model of the infinite-layer nickelates</td><td data-label="Parameters">Fermi level, hybridisation, next-nearest-neighbour hopping</td><td data-label="Reference">Band structures from density functional theory (DFT) and angle-resolved photoemission spectroscopy (ARPES)</td></tr>
-          <tr><td data-label="Simulation"><a href="#fermi3d"><span class="no">2</span>Fermi surface in three dimensions</a></td><td data-label="Model">The same model with interlayer hopping</td><td data-label="Parameters">Fermi level, interlayer hopping</td><td data-label="Reference">Plane \(k_z = 0\) of Simulation&nbsp;1</td></tr>
-          <tr><td data-label="Simulation"><a href="#susceptibility"><span class="no">3</span>Electronic susceptibility</a></td><td data-label="Model">Lindhard susceptibility of the two-band model</td><td data-label="Parameters">Fermi level, temperature</td><td data-label="Reference"><a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></td></tr>
-          <tr><td data-label="Simulation"><a href="#portfolio"><span class="no">4</span>Portfolio selection</a></td><td data-label="Model">Ising model of binary asset holdings, minimised by simulated annealing</td><td data-label="Parameters">Number of holdings, risk aversion, number of sweeps</td><td data-label="Reference">Exact optimum by enumeration of all portfolios</td></tr>
-          <tr><td data-label="Simulation"><a href="#moire"><span class="no">5</span>Moiré superlattice</a></td><td data-label="Model">Two honeycomb lattices rotated by a small angle</td><td data-label="Parameters">Twist angle, lattice constant</td><td data-label="Reference">Analytic moiré period; magic angle of the Bistritzer–MacDonald model</td></tr>
-          <tr><td data-label="Simulation"><a href="#ising"><span class="no">6</span>Two-dimensional Ising model</a></td><td data-label="Model">Nearest-neighbour Ising model on a square lattice</td><td data-label="Parameters">Temperature, local magnetic field</td><td data-label="Reference">Onsager's exact solution</td></tr>
+          <tr><td data-label="Simulation"><a href="#fermi"><span class="no">1</span><span>Fermi surface</span></a></td><td data-label="Model">Two-band tight-binding model of the infinite-layer nickelates</td><td data-label="Parameters">Fermi level, hybridisation, next-nearest-neighbour hopping</td><td data-label="Reference">Band structures from density functional theory (DFT) and angle-resolved photoemission spectroscopy (ARPES)</td></tr>
+          <tr><td data-label="Simulation"><a href="#fermi3d"><span class="no">2</span><span>Fermi surface in three dimensions</span></a></td><td data-label="Model">The same model with interlayer hopping</td><td data-label="Parameters">Fermi level, interlayer hopping</td><td data-label="Reference">Plane \(k_z = 0\) of Simulation&nbsp;1</td></tr>
+          <tr><td data-label="Simulation"><a href="#susceptibility"><span class="no">3</span><span>Electronic susceptibility</span></a></td><td data-label="Model">Lindhard susceptibility of the two-band model</td><td data-label="Parameters">Fermi level, temperature</td><td data-label="Reference"><a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></td></tr>
+          <tr><td data-label="Simulation"><a href="#portfolio"><span class="no">4</span><span>Portfolio selection</span></a></td><td data-label="Model">Ising model of binary asset holdings, minimised by simulated annealing</td><td data-label="Parameters">Number of holdings, risk aversion, number of sweeps</td><td data-label="Reference">Exact optimum by enumeration of all portfolios</td></tr>
+          <tr><td data-label="Simulation"><a href="#moire"><span class="no">5</span><span>Moiré superlattice</span></a></td><td data-label="Model">Two honeycomb lattices rotated by a small angle</td><td data-label="Parameters">Twist angle, lattice constant</td><td data-label="Reference">Analytic moiré period; magic angle of the Bistritzer–MacDonald model</td></tr>
+          <tr><td data-label="Simulation"><a href="#ising"><span class="no">6</span><span>Two-dimensional Ising model</span></a></td><td data-label="Model">Nearest-neighbour Ising model on a square lattice</td><td data-label="Parameters">Temperature, local magnetic field</td><td data-label="Reference">Onsager's exact solution</td></tr>
         </tbody>
       </table>
     </div>
@@ -122,7 +123,7 @@
         <span class="eqd">\(\displaystyle \varepsilon_2(\mathbf k) = -1.10\,t\,(\cos k_x + \cos k_y + \cos k_z) + 2.45\,t.\)</span>
         Diagonalising the \(2 \times 2\) Hamiltonian gives the hybrid bands
         <span class="eqd">\(\displaystyle E_\pm(\mathbf k) = \tfrac12\bigl(\varepsilon_1+\varepsilon_2\bigr) \pm \sqrt{\tfrac14\bigl(\varepsilon_1-\varepsilon_2\bigr)^2 + V^2},\)</span>
-        where \(\mathbf k = (k_x, k_y, k_z)\) is the crystal momentum in units of the inverse lattice constant. The van Hove energy of the Ni band is \(\varepsilon_1(\pi, 0) = -4t'\). The Fermi surface is the zero contour of \(E_\pm(\mathbf k) - E_\mathrm{F}\) at \(k_z = 0\), traced by marching squares on a \(170 \times 170\) grid. The model is a reduced form of that in <a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a>.</p>
+        where \(\mathbf k = (k_x, k_y, k_z)\) is the crystal momentum in units of the inverse lattice constant. The van Hove energy of the Ni band is \(\varepsilon_1(\pi, 0) = -4t'\). The Fermi surface is the zero contour of \(E_\pm(\mathbf k) - E_\mathrm{F}\) at \(k_z = 0\), traced by marching squares on a \(170 \times 170\) grid. The model is a condensed form of that in <a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a>.</p>
       </details>
     </figure>
   </div>
@@ -132,7 +133,7 @@
 <section class="sec sim" id="fermi3d" aria-labelledby="fermi3d-h">
   <div class="wrap">
     <h2 id="fermi3d-h">Fermi surface in three dimensions</h2>
-    <p class="lead">The plane \(k_z = 0\) does not show how the Fermi surface changes between neighbouring NiO<sub>2</sub> layers. The Ni band disperses only weakly along \(k_z\) and forms an open, slightly warped cylinder; the second band disperses as strongly along \(k_z\) as within the plane and forms a closed electron pocket around&nbsp;Γ.</p>
+    <p class="lead">The full Brillouin zone shows how the Fermi surface varies along \(k_z\), the direction perpendicular to the NiO<sub>2</sub> layers. The Ni band disperses weakly along \(k_z\) and forms an open, nearly cylindrical sheet; the second band disperses as strongly along \(k_z\) as within the plane and forms a closed electron pocket around&nbsp;Γ.</p>
 
     <figure class="fig" aria-labelledby="fig2-cap">
       <div class="fig-ctrls">
@@ -174,7 +175,7 @@
 <section class="sec sim" id="susceptibility" aria-labelledby="chi-h">
   <div class="wrap">
     <h2 id="chi-h">Electronic susceptibility</h2>
-    <p class="lead">The bare susceptibility \(\chi_0(\mathbf q)\) measures the response of the electrons to a perturbation of wavevector&nbsp;\(\mathbf q\); its maximum indicates the wavevector at which magnetic or charge order is most likely to develop. In the two-band model, the maximum lies on the zone boundary and moves from <span class="nw">\(X = (\pi, 0)\)</span> towards <span class="nw">\(M = (\pi, \pi)\)</span> as the band fills, a shift that scattering experiments can test.</p>
+    <p class="lead">The Lindhard susceptibility \(\chi_0(\mathbf q)\) of non-interacting electrons measures their response to a perturbation of wavevector&nbsp;\(\mathbf q\); its maximum indicates the wavevector at which magnetic or charge order is most likely to develop. In the two-band model, the maximum lies on the zone boundary and moves from <span class="nw">\(X = (\pi, 0)\)</span> towards <span class="nw">\(M = (\pi, \pi)\)</span> as the Fermi level rises, a shift that scattering experiments can test.</p>
 
     <figure class="fig" aria-labelledby="fig3-cap">
       <div class="fig-ctrls">
@@ -202,7 +203,7 @@
       <figcaption id="fig3-cap"><b>Figure 3.</b> (a) \(\chi_0(\mathbf q)\) over the Brillouin zone; the ring marks the maximum. (b) \(\chi_0\) along <span class="nw">Γ–X–M–Γ</span>.</figcaption>
       <details class="model">
         <summary>Model and numerics</summary>
-        <p>The bare (Lindhard) susceptibility is
+        <p>The Lindhard susceptibility of non-interacting electrons is
         <span class="eqd">\(\displaystyle \chi_0(\mathbf q) = \frac{1}{N}\sum_{\mathbf k} \frac{f(E_{\mathbf k}) - f(E_{\mathbf k+\mathbf q})}{E_{\mathbf k+\mathbf q} - E_{\mathbf k}},\)</span>
         where \(f\) is the Fermi–Dirac distribution, \(E_{\mathbf k}\) is a band energy of the model of Simulation&nbsp;1 at \(k_z = 0\), and \(N\) is the number of \(\mathbf k\)-points. The sum runs over a \(64 \times 64\) \(\mathbf k\)-mesh for each point of a \(33 \times 33\) \(\mathbf q\)-mesh and includes the intraband terms of both bands, with matrix elements set to one; where the denominator vanishes, the quotient is replaced by \(-\partial f/\partial E\). The reported maximum excludes the neighbourhood \(|\mathbf q| < 0.35\pi\) of Γ, where \(\chi_0\) approaches the density of states at the Fermi level. The maximum arises from <span class="term" tabindex="0" data-def="The condition in which extended, nearly parallel sections of the Fermi surface are connected by a single wavevector, which enhances the response at that wavevector.">nesting</span>; vertex corrections and self-energy effects are not included.</p>
       </details>
@@ -214,7 +215,7 @@
 <section class="sec sim" id="portfolio" aria-labelledby="pf-h">
   <div class="wrap">
     <h2 id="pf-h">Portfolio selection</h2>
-    <p class="lead">Selecting \(K\) of \(N\) assets so as to balance expected return against risk is a binary optimisation problem: with one Ising variable per asset, expected returns act as local fields and covariances as couplings. For \(N = 10\), every portfolio can be enumerated, so the result of simulated annealing can be checked against the exact optimum&nbsp;\(E^*\).</p>
+    <p class="lead">Selecting \(K\) of \(N\) assets so as to balance expected return against risk is a binary optimisation problem: with one binary variable per asset, the expected returns act as local fields and the covariances as couplings, as in an Ising model. For \(N = 10\), every portfolio can be enumerated, so the result of simulated annealing can be checked against the exact optimum&nbsp;\(E^*\).</p>
 
     <figure class="fig" aria-labelledby="fig4-cap">
       <div class="fig-ctrls">
@@ -242,12 +243,12 @@
         <div><dt>Assets held</dt><dd id="sHeld">—</dd></div>
       </dl>
       <figcaption id="fig4-cap"><b>Figure 4.</b> (a) Energy of the current portfolio during annealing; the dashed line is the exact optimum \(E^*\), and the upper axis gives the temperature. (b) Expected return against volatility for all \(\binom{10}{K}\) equally weighted portfolios with \(K\) holdings; along the dashed curve the energy equals \(E^*\).</figcaption>
-      <p class="more"><a class="btn ghost" href="portfolio.html">Open Quantum Portfolio</a><span class="more-note">Quantum Portfolio applies the same model to ten listed stocks, with a limit on the share of each sector.</span></p>
+      <p class="more"><a class="btn ghost" href="portfolio.html">Open the version with sector limits</a><span class="more-note">The same model for ten stocks, with a maximum share for each sector.</span></p>
       <details class="model">
         <summary>Model and numerics</summary>
         <p>The energy of a portfolio is
         <span class="eqd">\(\displaystyle E(\mathbf x) = -\sum_i h_i x_i + \frac{\lambda}{2} \sum_{i,j} C_{ij}\, x_i x_j,\)</span>
-        where \(x_i \in \{0,1\}\) indicates whether asset \(i\) is held, \(h_i\) is its expected annual return, \(C\) is the \(10 \times 10\) covariance matrix of the annual returns (variances on the diagonal) and \(\lambda\) is the risk aversion. The returns and covariances are synthetic: \(C\) is generated from one market factor and three sector factors, so that it is positive semi-definite, and returns increase with volatility. The search is restricted to portfolios with exactly \(K\) holdings. Each move exchanges a held asset for one that is not held and is accepted with the Metropolis probability \(\min[1, \exp(-\Delta E/T)]\); the temperature \(T\) decreases geometrically from 0.3 to 0.002, and one sweep consists of ten proposed exchanges. The exact optimum \(E^*\) is found by evaluating all \(\binom{10}{K}\) portfolios. The random-number generator is seeded by \(K\), \(\lambda\) and the number of sweeps, so each setting reproduces its trace.</p>
+        where \(x_i \in \{0,1\}\) indicates whether asset \(i\) is held, \(h_i\) is its expected annual return, \(C\) is the \(10 \times 10\) covariance matrix of the annual returns (variances on the diagonal) and \(\lambda\) is the risk aversion. The returns and covariances are synthetic: \(C\) is generated from one market factor and three sector factors, so that it is positive semi-definite, and returns increase with volatility. The search is restricted to portfolios with exactly \(K\) holdings. Each move exchanges a held asset for one outside the portfolio and is accepted with the Metropolis probability \(\min[1, \exp(-\Delta E/T)]\); the temperature \(T\) decreases geometrically from 0.3 to 0.002, and one sweep consists of ten proposed exchanges. The exact optimum \(E^*\) is found by evaluating all \(\binom{10}{K}\) portfolios. The random-number generator is seeded by \(K\), \(\lambda\) and the number of sweeps, so each setting reproduces its trace.</p>
       </details>
     </figure>
   </div>

@@ -139,7 +139,7 @@ function initFermi() {
     el("efO").textContent = fmt(EF) + " eV";
     el("vvO").textContent = fmt(V) + " eV";
     el("tpO").textContent = TP.toFixed(3) + "\u00a0t";
-    el("sTop").textContent = EF < evh ? "electron-like, centred at Γ" : "hole-like, centred at M";
+    el("sTop").textContent = EF < evh ? "electron-like, centred\u00a0at\u00a0Γ" : "hole-like, centred\u00a0at\u00a0M";
     el("sPk").textContent = EF > onset ? "present" : "absent";
     el("sVh").textContent = fmt(evh) + " eV";
     el("sG2").textContent = fmt(onset) + " eV";

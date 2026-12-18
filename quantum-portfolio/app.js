@@ -1,5 +1,5 @@
 /* ================================================================
-   QUANTUM PORTFOLIO — page script
+   PORTFOLIO SELECTION WITH SECTOR LIMITS — page script
    ----------------------------------------------------------------
    Two modes, one interface:
 

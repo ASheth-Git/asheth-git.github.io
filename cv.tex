@@ -1,209 +1,219 @@
 % ============================================================
 % Alpesh Sheth — Curriculum Vitae
-% Compile from the repository root:  xelatex cv.tex
-% Typefaces match asheth-git.github.io: Newsreader (text) and
-% Instrument Sans (headings, labels), both SIL Open Font License,
-% loaded from assets/fonts/cv so the file builds on any TeX system.
+% Compile from the repository root:  xelatex cv.tex   (run twice)
+% Design language v6 of asheth-git.github.io: one family (Fira Sans,
+% SIL Open Font License, loaded from assets/fonts/cv so the file builds
+% on any TeX system), the same colours, and the same grid: a rail for
+% when, a column for what.
 % ============================================================
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[a4paper,top=16mm,bottom=16mm,left=18mm,right=18mm]{geometry}
 \usepackage{fontspec}
-\setmainfont{Newsreader}[
+\setmainfont{FiraSans}[
   Path=assets/fonts/cv/, Extension=.ttf,
   UprightFont=*-Regular, ItalicFont=*-Italic,
-  BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic]
-\newfontfamily\sans{InstrumentSans}[
-  Path=assets/fonts/cv/, Extension=.ttf,
-  UprightFont=*-Regular, BoldFont=*-SemiBold]
+  BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic,
+  FontFace={m}{n}{*-Medium}, Numbers=Lining]
+\newcommand{\medium}{\fontseries{m}\selectfont}
 
 \usepackage{xcolor}
-\definecolor{ink}{HTML}{14262E}
-\definecolor{soft}{HTML}{586C74}
-\definecolor{accent}{HTML}{1F6FA8}
-\definecolor{rule}{HTML}{C9CED1}
+\definecolor{ink}{HTML}{0E131A}    % titles
+\definecolor{body}{HTML}{2C343E}   % running text
+\definecolor{soft}{HTML}{5D6774}   % dates, places, labels
+\definecolor{accent}{HTML}{1E5FD8} % links
 
 \usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{tabularx}
 \usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdftitle={Alpesh Sheth, CV},pdfauthor={Alpesh Sheth}}
+  pdftitle={Alpesh Sheth, PhD: Curriculum vitae},pdfauthor={Alpesh Sheth}}
 
 \pagestyle{empty}
-\color{ink}
+\color{body}
 \setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 \linespread{1.08}
 \raggedright
+\frenchspacing
 
-% section heading: sans semibold, thin rule underneath
-\titleformat{\section}{\sans\bfseries\large}{}{0pt}{}[\vspace{2pt}{\color{rule}\titlerule}]
-\titlespacing*{\section}{0pt}{11pt}{6pt}
+% ---------------------------------------------------------- grid
+% rail: dates and kinds; column: the entry itself
+\newlength{\rail}\setlength{\rail}{30mm}
+\newlength{\gutter}\setlength{\gutter}{4mm}
+\newlength{\col}\setlength{\col}{\dimexpr\textwidth-\rail-\gutter\relax}
 
-% \entry{role}{institution and place}{dates}
-\newcommand{\entry}[3]{%
-  \needspace{3\baselineskip}%
-  {\sans\bfseries #1}\hfill{\sans\small\color{soft}#3}\par
-  \vspace{1pt}{\color{soft}#2}\par\vspace{1pt}}
-\setlist[itemize]{leftmargin=1em,itemsep=1pt,topsep=2pt,parsep=0pt,
+% \sect{Title}: space above, the title, no rule
+\newcommand{\sect}[1]{\par\needspace{5\baselineskip}\vspace{10pt}%
+  {\color{ink}\bfseries\fontsize{12}{15}\selectfont #1}\par\vspace{5pt}}
+
+% \row{rail}{column}: one entry on the grid; never split across pages
+\newcommand{\row}[2]{\par\noindent
+  \begin{minipage}[t]{\rail}\leavevmode\raggedright\small\color{soft}#1\end{minipage}%
+  \hspace{\gutter}%
+  \begin{minipage}[t]{\col}\leavevmode\raggedright #2\end{minipage}\par\vspace{4.5pt}}
+
+\newcommand{\what}[1]{{\color{ink}\bfseries #1}\par}
+\newcommand{\where}[1]{{\color{soft}#1}\par}
+\newcommand{\links}[1]{\vspace{1pt}{\small #1}\par}
+\setlist[itemize]{leftmargin=0.9em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt,
   label={\color{soft}\textbullet}}
-\newcommand{\gap}{\vspace{6pt}}
+\newcommand{\sep}{\enspace·\enspace}
 
 \begin{document}
 
-% ------------------------------------------------------------ header
-{\sans\bfseries\fontsize{24}{28}\selectfont Alpesh Sheth}\par
+% ---------------------------------------------------------- header
+{\color{ink}\bfseries\fontsize{24}{28}\selectfont Alpesh SHETH, PhD}\par
+\vspace{5pt}
+{\color{ink}Postdoctoral Research Associate, INMA, CSIC\,–\,Universidad~de~Zaragoza, Spain}\par
 \vspace{3pt}
-{\sans\color{soft}Postdoctoral Research Associate, INMA (CSIC\,–\,Universidad de Zaragoza)\enspace·\enspace
-Lead Developer, \href{https://ml-qsim-squad.github.io}{SQUAD}}\par
-\vspace{3pt}
-{\sans\small
-\href{mailto:alpeshsheth.phy@gmail.com}{alpeshsheth.phy@gmail.com}\enspace·\enspace
-\href{https://asheth-git.github.io}{asheth-git.github.io}\enspace·\enspace
-\href{https://www.linkedin.com/in/alpesh-sheth/}{linkedin.com/in/alpesh-sheth}\enspace·\enspace
-\href{https://scholar.google.com/citations?user=TpDyu0AAAAAJ}{Google Scholar}\enspace·\enspace
-Zaragoza, Spain}\par
+{\small
+\href{mailto:alpeshsheth.phy@gmail.com}{alpeshsheth.phy@gmail.com}\sep
+\href{https://asheth-git.github.io}{asheth-git.github.io}\sep
+\href{https://www.linkedin.com/in/alpesh-sheth/}{linkedin.com/in/alpesh-sheth}\sep
+\href{https://scholar.google.com/citations?user=TpDyu0AAAAAJ}{Google Scholar}}\par
 
-\vspace{8pt}
-Computational condensed matter physicist working on neural-network quantum states and quantum
-many-body methods. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), the
-neural-network wavefunction software of the project Machine Learning for Quantum Simulations with
-Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral
-research at the Université de Bordeaux showed that the infinite-layer nickelates require a two-band
-description, in which a second electronic band shapes the Fermi surface and the electronic
-instabilities. Experienced in variational Monte Carlo, exact diagonalisation, dynamical mean-field
-theory and density functional theory, and in scientific software in Python, C++ and Fortran for
-graphics processing units (GPUs) and high-performance computing (HPC) clusters.
+\vspace{10pt}
+Computational condensed matter physicist developing numerical methods for interacting quantum
+many-body systems and effective models of correlated materials. Lead developer of SQUAD (Scalable
+QUantum Ansätze with Deep learning), the neural-network quantum-state software of the project Machine
+Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at INMA. Doctoral research at the
+Université de Bordeaux showed that a description of the infinite-layer nickelates requires a second
+electronic band, which shapes the Fermi surface and the electronic instabilities.\par
 
-% ------------------------------------------------------------ positions
-\section{Research positions}
+% ---------------------------------------------------------- positions
+\sect{Research positions}
 
-\entry{Postdoctoral Research Associate}
-      {Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC\,–\,Universidad de Zaragoza, Spain;
-       Theory, Modelling and Simulation group (ATMOS)}
-      {2026 – present}
-\begin{itemize}
-  \item Lead the development of SQUAD, the neural-network quantum-state software of the ML-QSIM
-        project (\href{https://ml-qsim-squad.github.io}{ml-qsim-squad.github.io}).
-  \item Investigate how the quality of the Monte Carlo sampling controls the convergence of the
-        variational energy, with exact diagonalisation as the reference for small systems.
-\end{itemize}
-\gap
+\row{2026 – present}{%
+  \what{Postdoctoral Research Associate}
+  \where{Instituto de Nanociencia y Materiales de Aragón (INMA)}
+  \where{CSIC\,–\,Universidad de Zaragoza, Spain; Theory, Modelling and Simulation group (ATMOS)}
+  \begin{itemize}
+    \item Lead the development of SQUAD, the neural-network quantum-state software of the ML-QSIM
+          project (\href{https://ml-qsim-squad.github.io}{ml-qsim-squad.github.io}).
+    \item Develop symmetry-aware neural-network quantum states for spin and boson models, with
+          reproducible, fully recorded runs.
+    \item Investigate how the quality of the Monte Carlo sampling controls the convergence of the
+          variational energy, with exact diagonalisation as the reference wherever it applies.
+  \end{itemize}}
 
-\entry{Doctoral Researcher}
-      {Laboratoire Ondes et Matière d'Aquitaine (LOMA), CNRS\,–\,Université de Bordeaux, France}
-      {Dec 2021 – Nov 2025}
-\begin{itemize}
-  \item Developed two-band models that distinguish the electronic structure of the infinite-layer
-        nickelates $R$NiO\textsubscript{2} from that of the cuprate superconductors.
-  \item Identified antiferromagnetic and charge-order tendencies driven by Fermi-surface nesting, and
-        predicted that their wavevector moves continuously with doping and pressure.
-  \item Validated the models against published band structures from density functional theory (DFT)
-        and angle-resolved photoemission spectroscopy (ARPES).
-  \item Developed and optimised simulation codes in Python and Fortran, with automated workflows on
-        HPC clusters.
-\end{itemize}
-\gap
+\row{Dec 2021 – Nov 2025}{%
+  \what{Doctoral Researcher}
+  \where{Laboratoire Ondes et Matière d'Aquitaine (LOMA), CNRS\,–\,Université~de~Bordeaux, France}
+  \begin{itemize}
+    \item Developed two-band models that distinguish the electronic structure of the infinite-layer
+          nickelates \textit{R}NiO\textsubscript{2} from that of the cuprate superconductors.
+    \item Identified antiferromagnetic and charge-order tendencies driven by Fermi-surface nesting, and
+          predicted that their wavevector moves continuously with doping~and~pressure.
+    \item Validated the models against published band structures from density functional theory (DFT)
+          and angle-resolved photoemission spectroscopy (ARPES).
+    \item Developed and optimised simulation codes in Python and Fortran, with automated workflows on
+          HPC clusters.
+  \end{itemize}}
 
-\entry{Data Science Research Intern}
-      {Uresearcher, Berlin, Germany}
-      {Jun 2022 – Nov 2022}
-\begin{itemize}
-  \item Automated the extraction of data from public application programming interfaces (APIs),
-        replacing manual pre-processing.
-  \item Applied machine-learning models to predict active compounds in drug-design datasets, and
-        screened open molecular databases for candidate molecules.
-\end{itemize}
-\gap
+\row{Jun 2022 – Nov 2022}{%
+  \what{Data Science Research Intern}
+  \where{Uresearcher, Berlin, Germany}
+  \begin{itemize}
+    \item Automated the extraction of data from public application programming interfaces (APIs),
+          replacing manual pre-processing.
+    \item Applied machine-learning models to predict active compounds in drug-design datasets, and
+          screened open molecular databases for candidate molecules.
+  \end{itemize}}
 
-\entry{Research Fellow}
-      {The Maharaja Sayajirao University of Baroda, Vadodara, India}
-      {Apr 2020 – Nov 2021}
-\begin{itemize}
-  \item Modelled boron-based nanomaterials for radiation shielding with DFT and molecular dynamics.
-  \item Designed modular HPC workflows that processed more than twenty structural parameter sets.
-\end{itemize}
-\gap
+\row{Apr 2020 – Nov 2021}{%
+  \what{Research Fellow}
+  \where{The Maharaja Sayajirao University of Baroda, Vadodara, India}
+  \begin{itemize}
+    \item Modelled boron-based nanomaterials for radiation shielding with DFT and molecular~dynamics.
+    \item Designed modular HPC workflows that processed more than twenty structural parameter sets.
+  \end{itemize}}
 
-\entry{Research Intern}
-      {Physical Research Laboratory, Ahmedabad, India}
-      {Jun 2018 – Nov 2021}
-\begin{itemize}
-  \item Computed the non-linear alternating-current admittance of materials.
-  \item Analysed electronic transport with second-order perturbation theory and the Kubo formalism.
-  \item Determined the critical size of superconducting nanoparticles for magnetic sensors.
-\end{itemize}
+\row{Jun 2018 – Nov 2021}{%
+  \what{Research Intern}
+  \where{Physical Research Laboratory, Ahmedabad, India}
+  \begin{itemize}
+    \item Computed the non-linear alternating-current admittance of materials.
+    \item Analysed electronic transport with second-order perturbation theory and the Kubo~formalism.
+    \item Determined the critical size of superconducting nanoparticles for magnetic sensors.
+  \end{itemize}}
 
-% ------------------------------------------------------------ education
-\section{Education}
+% ---------------------------------------------------------- education
+\sect{Education}
 
-\entry{PhD in Materials Science}{Université de Bordeaux, France. Thesis: \emph{Theoretical modelling
-  of infinite-layer nickelates}. Supervisor: S.~Burdin. Defended on 4~November~2025.}{2021 – 2025}
-\gap
-\entry{MSc in Condensed Matter Physics}{The Maharaja Sayajirao University of Baroda, India}{2018 – 2020}
-\gap
-\entry{BSc in Physics}{The Maharaja Sayajirao University of Baroda, India}{2015 – 2018}
+\row{2021 – 2025}{%
+  \what{PhD in Materials Science}
+  \where{Université de Bordeaux, France. Supervisor: S.~Burdin. Defended on 4~November~2025.}}
 
-% ------------------------------------------------------------ publications
-\section{Publications}
+\row{2018 – 2020}{%
+  \what{MSc in Condensed Matter Physics}
+  \where{The Maharaja Sayajirao University of Baroda, India}}
 
-\begin{enumerate}[leftmargin=1.4em,itemsep=4pt,topsep=2pt,label={\sans\small\color{soft}\arabic*.}]
-  \item \textbf{A. Sheth}, C. Lacroix and S. Burdin,
-        \emph{Emergence and tunability of Fermi-pocket and electronic instabilities in layered
-        Nickelates}, J. Phys.: Condens. Matter \textbf{37}, 125703 (2025).
-        \href{https://doi.org/10.1088/1361-648X/ada908}{doi:10.1088/1361-648X/ada908};
-        \href{https://arxiv.org/abs/2407.16042}{arXiv:2407.16042}
-  \item \textbf{A. Sheth}, \emph{Theoretical modelling of infinite-layer nickelates}, doctoral thesis,
-        Université de Bordeaux (2025).
-        \href{https://theses.hal.science/tel-05502836}{HAL: tel-05502836}
-  \item B. Devanarayanan, A. Sharma, \textbf{A. Sheth} et al.,
-        \emph{Background for the Self Consistent Renormalisation (SCR) Theory},
-        \href{https://arxiv.org/abs/2108.12683}{arXiv:2108.12683} (2021).
-\end{enumerate}
+\row{2015 – 2018}{%
+  \what{BSc in Physics}
+  \where{The Maharaja Sayajirao University of Baroda, India}}
 
-% ------------------------------------------------------------ talks
-\section{Talks}
+% ---------------------------------------------------------- publications
+\sect{Publications}
 
-\begin{itemize}
-  \item Invited talk: \emph{Modelling oxygen and rare-earth atomic impurities in nickelates},
-        WE-Heraeus Workshop on New Frontiers in Emergent Materials, International Institute of
-        Physics (IIP), Natal, Brazil (2023).
-        \href{https://www.youtube.com/live/tUv6uxbzKBw}{Recording}
-  \item Contributed talk: \emph{Twisted graphene–hexagonal boron nitride heterostructures from density
-        functional theory}, International e-Conference on Advanced Functional Materials and
-        Optoelectronic Devices (ICAFMOD), online (2020).
-\end{itemize}
+\row{2025\\Journal article}{%
+  \what{Emergence and tunability of Fermi-pocket and electronic instabilities in~layered~Nickelates}
+  \textbf{A.~Sheth}, C.~Lacroix and S.~Burdin, \textit{J.~Phys.: Condens. Matter} 37, 125703 (2025)\par
+  \links{\href{https://doi.org/10.1088/1361-648X/ada908}{doi:10.1088/1361-648X/ada908}\sep
+         \href{https://arxiv.org/abs/2407.16042}{arXiv:2407.16042}}}
 
-% ------------------------------------------------------------ projects
-\section{Selected projects}
+\row{2025\\Doctoral thesis}{%
+  \what{Theoretical modelling of infinite-layer nickelates}
+  \textbf{A.~Sheth}, Université de Bordeaux (2025),
+  \href{https://theses.hal.science/tel-05502836}{HAL: tel-05502836}\par}
 
-\begin{itemize}
-  \item \textbf{Quantum Portfolio.} Portfolio-optimisation software that maps asset selection onto an
-        Ising model: it ingests market data, adds penalty terms for the number of holdings and for
-        sector exposure, and minimises the energy by simulated annealing while tracking the
-        variational free energy. A version with illustrative data runs at
-        \href{https://asheth-git.github.io/portfolio.html}{asheth-git.github.io/portfolio.html}.
-  \item \textbf{Benchmarks for quantum-inspired optimisation.} Comparison of quantum-inspired and
-        classical optimisers on identical problem formulations and metrics, with exact solutions as
-        the reference where they exist.
-  \item \textbf{Ab initio battery modelling.} First-principles migration barriers, site capacities and
-        voltages used as inputs to the Doyle–Fuller–Newman model of a lithium-ion cell, to trace
-        systematic deviations between simulated and measured cycling data.
-\end{itemize}
+\row{2021\\Preprint}{%
+  \what{Background for the Self Consistent Renormalisation (SCR) Theory}
+  B.~Devanarayanan, A.~Sharma, \textbf{A.~Sheth} et al.,
+  \href{https://arxiv.org/abs/2108.12683}{arXiv:2108.12683} (2021)\par}
 
-% ------------------------------------------------------------ skills
-\section{Skills}
+% ---------------------------------------------------------- talks
+\sect{Talks}
 
-{\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\sans\small\leavevmode\color{soft}}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
-  Programming & Python, C++, Fortran, Julia, Bash, MATLAB, \LaTeX\\
-  Many-body methods & Variational Monte Carlo, exact diagonalisation, dynamical mean-field theory,
-    Green's functions, tensor networks, perturbation theory, Kubo formalism; TRIQS\\
-  Electronic structure and molecular dynamics & VASP, Quantum ESPRESSO, CP2K, LAMMPS\\
-  Machine learning and data & Neural-network quantum states, predictive modelling, statistical
-    analysis, data pipelines\\
-  Computing & HPC (Slurm, OpenMP, MPI), GPU computing, Git, workflow automation\\
-\end{tabularx}}
+\row{2023\\Invited talk}{%
+  \what{Modelling oxygen and rare-earth atomic impurities in nickelates}
+  WE-Heraeus Workshop on New Frontiers in Emergent Materials, International Institute of Physics
+  (IIP), Natal, Brazil. \href{https://www.youtube.com/live/tUv6uxbzKBw}{Recording}\par}
+
+\row{2020\\Contributed talk}{%
+  \what{Twisted graphene–hexagonal boron nitride heterostructures from density~functional~theory}
+  International e-Conference on Advanced Functional Materials and Optoelectronic Devices
+  (ICAFMOD~2020), online\par}
+
+% ---------------------------------------------------------- projects
+\sect{Further projects}
+
+\row{Ongoing}{%
+  \what{Portfolio selection as an Ising problem}
+  Portfolio-optimisation software that maps asset selection onto an Ising model: it builds the model
+  from market data, adds penalty terms for the number of holdings and for the share of each sector,
+  and minimises the energy by simulated annealing while tracking the variational free energy. A
+  version with illustrative data runs at
+  \href{https://asheth-git.github.io/portfolio.html}{asheth-git.github.io/portfolio.html}.\par
+  \vspace{5pt}
+  \what{Benchmarks for quantum-inspired optimisation}
+  Comparison of quantum-inspired and classical optimisers on identical problem formulations and
+  metrics, with exact solutions as the reference where they exist.\par
+  \vspace{5pt}
+  \what{First-principles modelling of lithium-ion batteries}
+  First-principles migration barriers, site capacities and voltages as inputs to the
+  Doyle–Fuller–Newman model of a lithium-ion cell, to trace systematic deviations between simulated
+  and measured cycling data to physical and chemical processes.\par}
+
+% ---------------------------------------------------------- skills
+\sect{Skills}
+
+\row{Programming}{Python, C++, Fortran, Julia, Bash, MATLAB, LaTeX}
+\row{Many-body methods}{Variational Monte Carlo, exact diagonalisation, dynamical mean-field theory,
+  Green's functions, tensor networks, perturbation theory, Kubo formalism; TRIQS}
+\row{Electronic structure,\\molecular dynamics}{VASP, Quantum ESPRESSO, CP2K, LAMMPS}
+\row{Machine learning and data}{Neural-network quantum states, predictive modelling, statistical
+  analysis, data~pipelines}
+\row{Computing}{HPC (Slurm, OpenMP, MPI), GPU computing, Git, workflow automation}
 
 \end{document}
