@@ -4,7 +4,7 @@ Postdoctoral Research Associate, INMA (CSIC – Universidad de Zaragoza) · Lead
 
 [alpeshsheth.phy@gmail.com](mailto:alpeshsheth.phy@gmail.com) · [asheth-git.github.io](https://asheth-git.github.io) · [LinkedIn](https://www.linkedin.com/in/alpesh-sheth/) · [Google Scholar](https://scholar.google.com/citations?user=TpDyu0AAAAAJ)
 
-Computational condensed matter physicist developing neural-network variational methods for quantum lattice models and effective orbital-resolved models of correlated materials. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), a neural-network quantum-state software project within Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux developed an effective orbital-resolved model of the infinite-layer nickelates, in which the hybridisation of Ni 3*d*<sub>*z*²</sub> and rare-earth 5*d*<sub>*z*²</sub> states adds a tunable Fermi-surface pocket.
+Computational condensed-matter physicist developing neural-network variational methods for quantum lattice models and effective orbital-resolved models of correlated materials. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), a neural-network quantum-state software project within Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux developed an effective orbital-resolved model of the infinite-layer nickelates, in which the hybridisation of Ni 3*d*<sub>*z*²</sub> and rare-earth 5*d*<sub>*z*²</sub> states adds a tunable Fermi-surface pocket.
 
 ## This repository
 
@@ -23,14 +23,14 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 **Postdoctoral Research Associate** · Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza, Spain; Theory, Modelling and Simulation group (ATMOS) · 2026 – present
 
 - Lead the development of [SQUAD](https://ml-qsim-squad.github.io), a neural-network quantum-state software project within ML-QSIM.
-- Develop symmetry-aware neural-network wavefunctions for lattice spin and bosonic models, with workflows that record the settings of every run.
-- Investigate how Monte Carlo sampling statistics affect variational-energy estimates and stochastic optimisation, with exact diagonalisation as the benchmark where system sizes permit.
+- Develop symmetry-aware neural-network wavefunctions for lattice spin and bosonic models, with workflows that record simulation settings and run information.
+- Investigate how Monte Carlo sampling statistics affect variational-energy estimates and stochastic optimisation, using exact diagonalisation as a benchmark where system sizes permit.
 
 **Doctoral Researcher** · Laboratoire Ondes et Matière d'Aquitaine (LOMA), CNRS – Université de Bordeaux, France · Dec 2021 – Nov 2025
 
-- Developed an orbital-resolved modelling framework and an effective two-orbital model for the layered nickelates *R*NiO₂, with parameters from published density functional theory (DFT) calculations.
+- Developed an orbital-resolved modelling framework and an effective two-orbital model for the layered nickelates *R*NiO₂, using parameters informed by published density functional theory (DFT) calculations.
 - Investigated the emergence and tunability of an additional Fermi-surface pocket, which arises from the hybridisation of Ni 3*d*<sub>*z*²</sub> and rare-earth 5*d*<sub>*z*²</sub> states.
-- Calculated the bare Lindhard susceptibility to identify candidate wavevectors for charge or spin ordering, and traced how they move with parameter changes that mimic doping and pressure.
+- Calculated the bare Lindhard susceptibility to identify candidate wavevectors for charge- or spin-ordering tendencies, and traced how they shift as parameters associated with doping and pressure are varied.
 - Developed and optimised simulation codes in Python and Fortran, with automated workflows on high-performance computing (HPC) clusters.
 
 **Data Science Research Intern** · Uresearcher, Berlin, Germany · Jun 2022 – Nov 2022
@@ -40,14 +40,14 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 
 **Research Fellow** · The Maharaja Sayajirao University of Baroda, Vadodara, India · Apr 2020 – Nov 2021
 
-- Investigated boron-based nanomaterials for radiation-shielding applications with DFT and molecular-dynamics simulations.
+- Investigated boron-based nanomaterials for potential radiation-shielding applications using DFT and molecular-dynamics simulations.
 - Designed modular HPC workflows that processed more than twenty structural parameter sets.
 
 **Research Intern** · Physical Research Laboratory, Ahmedabad, India · Jun 2018 – Nov 2021
 
 - Computed the non-linear alternating-current admittance of materials.
 - Analysed electronic transport with the Kubo formalism and second-order perturbation theory.
-- Determined the critical size of superconducting nanoparticles for magnetic sensors.
+- Investigated the critical size of superconducting nanoparticles for magnetic sensing.
 
 ## Education
 
