@@ -459,7 +459,9 @@ function initTelemetry() {
       if (data.countries && Array.isArray(data.countries)) { countries = data.countries; buildBase(); kick(); }
       if (data.current) { lastGeo = data.current; relocate(lastGeo); kick(); }
       loaded = true;
-      if (statsEl) statsEl.classList.remove("offline");
+      /* the counts appear only once the service has answered; until then, or if
+         it is unavailable, the map stands alone */
+      if (statsEl) { statsEl.classList.remove("offline"); statsEl.hidden = false; }
       paintStats();
     } catch (e) {
       offline();
@@ -597,12 +599,15 @@ function glueWords(root) {
 }
 
 /* ══ phrase glue ════════════════════════════════════════════════
-   Display text (titles, statements, labels, buttons) breaks only
-   between phrases: an article, preposition or conjunction is joined to
-   the word after it by a no-break space, so no line of a title ends on
-   "the", "of" or "and". Running text is left to the browser. */
-const DISPLAY = "h1, h2, h3, .statement, .lead, .question, .kicker, .entry-title, .sim-name, .note, .address, " +
+   Short display text (titles, questions, labels, buttons) is balanced
+   and breaks only between phrases: an article, preposition or
+   conjunction is joined to the word after it by a no-break space, so no
+   line of a title ends on "the", "of" or "and". Paragraphs, large or
+   small, fill each line before breaking (PARA below). */
+const DISPLAY = "h1, h2, h3, .question, .kicker, .entry-title, .sim-name, .address, " +
   ".projects dt, .specs dd, .skills dt, .btn, .index td:first-child a, .tk, .lk, .lv, .fig-results dt, .sub-h";
+/* paragraphs set in large type; only their last two words are tied */
+const PARA = ".statement, .lead, .note";
 const SHORT = /(?<=^|\s)(a|an|the|my|our|your|his|her|its|their|this|these|those|each|every|both|such|of|in|on|at|to|for|and|or|nor|but|with|by|from|as|into|onto|than|about|after|against|along|among|around|before|behind|below|between|beyond|during|over|per|through|towards?|under|via|within|without|I|we)\s+(?=\S|$)/gi;
 function gluePhrases(root) {
   root.querySelectorAll(DISPLAY).forEach(el => {
@@ -612,26 +617,60 @@ function gluePhrases(root) {
         .replace(/\u2013/g, "\u2060\u2013\u2060"));
     });
     el.normalize();
-    if (el.closest(".sim .lead")) return;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
       acceptNode: n => n.parentElement.closest(".katex, script, style") || /\\[()[\]]/.test(n.textContent)
         ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const n of nodes) n.textContent = n.textContent.replace(SHORT, "$1\u00a0");
-    /* in text of four or more words, a short last pair travels together, so no
-       line holds one word alone; a long pair stays breakable so it always fits */
-    if (el.textContent.trim().split(/\s+/).length < 4) return;
-    for (let i = nodes.length - 1; i >= 0; i--) {
-      const t = nodes[i].textContent.trimEnd(), k = t.lastIndexOf(" ");
-      if (k > 0) {
-        const pair = t.slice(t.lastIndexOf(" ", k - 1) + 1);
-        if (pair.length <= 18) nodes[i].textContent = t.slice(0, k) + "\u00a0" + nodes[i].textContent.slice(k + 1);
-        break;
-      }
-      if (t.trim()) break;
-    }
+    lastTie(el, nodes);
   });
+  /* a paragraph in large type keeps only one rule: its last word is never
+     alone on a line when the last two words are short */
+  root.querySelectorAll(PARA).forEach(el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.parentElement.closest(".katex, script, style") || /\\[()[\]]/.test(n.textContent)
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    lastTie(el, nodes, true);
+  });
+  fitTies();
+}
+/* in text of four or more words, the last space becomes a candidate tie */
+function lastTie(el, nodes, para) {
+  if (el.textContent.trim().split(/\s+/).length < 4) return;
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const t = nodes[i].textContent.trimEnd(), k = t.lastIndexOf(" ");
+    if (k > 0) { TIES.push({ el, node: nodes[i], k, para }); return; }
+    if (t.trim()) return;
+  }
+}
+
+/* The last pair of a display text or large-type paragraph is tied by a
+   no-break space, so no line holds one word alone. The tie is dropped where
+   the pair would be wider than its box (a long pair on a phone) and, in a
+   paragraph, where carrying the pair down would leave the line above it
+   more than a third empty: a full line matters more than a lone last word.
+   Re-evaluated when the window width changes, because type sizes scale. */
+const TIES = [];
+function fitTies() {
+  const set = (t, ch) => { const s = t.node.textContent; t.node.textContent = s.slice(0, t.k) + ch + s.slice(t.k + 1); };
+  TIES.forEach(t => set(t, "\u00a0"));
+  const vw = document.documentElement.clientWidth;   /* one layout pass for all checks */
+  const rect = (n, i) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getClientRects()[0]; };
+  const drop = TIES.filter(t => {
+    if (t.el.scrollWidth > t.el.clientWidth + 1 || t.el.getBoundingClientRect().right > vw + 1) return true;
+    if (!t.para) return false;
+    const txt = t.node.textContent, p0 = txt.lastIndexOf(" ", t.k - 1) + 1;
+    if (p0 < 2) return false;                        /* the word before lies in another node */
+    const a = rect(t.node, p0 - 2), b = rect(t.node, p0);
+    if (!a || !b || Math.abs(b.top - a.top) < 4) return false;   /* no break before the pair */
+    const box = t.el.getBoundingClientRect(), cs = getComputedStyle(t.el);
+    const right = box.left + t.el.clientWidth - parseFloat(cs.paddingRight);
+    return right - a.right > t.el.clientWidth / 3;
+  });
+  drop.forEach(t => set(t, " "));
 }
 
 /* Running text: a one-letter word ("a", "I") stays with the next word. */
@@ -643,22 +682,6 @@ function glueBody(root) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const n of nodes) n.textContent = n.textContent.replace(/(?<=^|\s)(a|A|I)\s+(?=\S|$)/g, "$1\u00a0");
-  /* the last two words of a paragraph travel together (when short), so no
-     paragraph ends with one word alone on its line */
-  root.querySelectorAll("p, dd, li, figcaption").forEach(el => {
-    if (el.closest(DISPLAY) || el.querySelector(".katex")) return;
-    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
-    while (w.nextNode()) nodes.push(w.currentNode);
-    /* walk back from the end, across inline elements, to the last space */
-    let tail = 0;
-    for (let i = nodes.length - 1; i >= 0; i--) {
-      const t = i === nodes.length - 1 ? nodes[i].textContent.trimEnd() : nodes[i].textContent;
-      const k = t.lastIndexOf(" ");
-      if (k < 0) { tail += t.length; continue; }
-      if (tail + t.length - k - 1 <= 16) nodes[i].textContent = t.slice(0, k) + "\u00a0" + nodes[i].textContent.slice(k + 1);
-      break;
-    }
-  });
 }
 
 /* ══ boot ═════════════════════════════════════════════════════ */
@@ -675,7 +698,8 @@ function boot() {
   initPrint();
   initSliderA11y();
   let rt;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redrawAll, 180); });
+  let lastW = innerWidth;
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== lastW) { lastW = innerWidth; fitTies(); } redrawAll(); }, 180); });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();

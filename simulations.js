@@ -20,7 +20,7 @@
 
 /* ═══ two-band model (t = 0.40 eV) ═════════════════════════════
    ε₁ = −2t(cx+cy) + 4t′t cx cy − t_z t (cz − 1)    Ni d(x²−y²)
-   ε₂ = −1.10 t (cx+cy+cz) + 2.45 t                  Ni d(z²)
+   ε₂ = −1.10 t (cx+cy+cz) + 2.45 t                  second band (Ni 3d(z²) and R 5d(z²))
    E± = ½(ε₁+ε₂) ± √[¼(ε₁−ε₂)² + V²]; w = Ni weight of the state.
    ═══════════════════════════════════════════════════════════════ */
 const T_HOP = 0.40;

@@ -73,7 +73,8 @@ h2{font-size:var(--fs-2);letter-spacing:-.02em;line-height:1.1}
 h3{font-size:var(--fs-3);letter-spacing:-.01em;line-height:1.3}
 p{margin:0 0 var(--s4)}
 /* display text is balanced, so a title never leaves one word on its last line */
-.question,.entry-title,.sim-name>span,.projects dt,.index td:first-child a>span,.statement,.kicker,.note,.address,.skills dt,.links .lv,.tk{text-wrap:balance}
+/* short display text is balanced; paragraphs (.lead, .statement, .note, body) fill each line */
+.question,.entry-title,.sim-name>span,.projects dt,.index td:first-child a>span,.kicker,.address,.skills dt,.links .lv,.tk{text-wrap:balance}
 a{color:var(--b1);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
   text-decoration-color:color-mix(in oklab,var(--b1) 45%,transparent)}
 a:hover{text-decoration-color:currentColor}
@@ -170,7 +171,7 @@ button.busy::after{content:"…";position:absolute;inset:0;display:grid;place-it
 main>.sec:last-child{padding-bottom:var(--sec)}
 .sec h2{margin-bottom:var(--s4)}
 .lead{font-size:var(--fs-3);line-height:1.4;letter-spacing:-.008em;color:var(--ink);max-width:40rem;
-  margin-bottom:var(--s8);text-wrap:balance}
+  margin-bottom:var(--s8);text-wrap:wrap}
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s4) var(--s6);flex-wrap:wrap;
   margin-bottom:var(--s4)}
 .sec-head h2{margin:0}
@@ -186,7 +187,9 @@ h2+.sub-h{margin-top:var(--s7)}
 .kicker{font-size:min(var(--fs-5),4.4vw);color:var(--soft);margin:0 0 var(--s4)}
 .hero h1{margin-bottom:var(--s6)}
 .statement{font-size:var(--fs-3);line-height:1.4;letter-spacing:-.008em;color:var(--ink);
-  max-width:34rem;margin:0 0 var(--s7)}
+  max-width:var(--measure);margin:0 0 var(--s7)}
+/* the greeting and the sentence after it are balanced separately */
+.statement>span{display:block}
 /* the four facts sit on one line where they fit, spanning the page;
    otherwise two columns, then one, so no value breaks mid-phrase */
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s6);margin:var(--s8) 0 0}

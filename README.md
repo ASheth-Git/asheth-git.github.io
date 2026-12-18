@@ -4,7 +4,7 @@ Postdoctoral Research Associate, INMA (CSIC – Universidad de Zaragoza) · Lead
 
 [alpeshsheth.phy@gmail.com](mailto:alpeshsheth.phy@gmail.com) · [asheth-git.github.io](https://asheth-git.github.io) · [LinkedIn](https://www.linkedin.com/in/alpesh-sheth/) · [Google Scholar](https://scholar.google.com/citations?user=TpDyu0AAAAAJ)
 
-Computational condensed matter physicist developing numerical methods for interacting quantum many-body systems and effective models of correlated materials. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), the neural-network quantum-state software of the project Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux showed that a description of the infinite-layer nickelates requires a second electronic band, which shapes the Fermi surface and the electronic instabilities.
+Computational condensed matter physicist developing neural-network variational methods for quantum lattice models and effective orbital-resolved models of correlated materials. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), a neural-network quantum-state software project within Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux developed an effective orbital-resolved model of the infinite-layer nickelates, in which the hybridisation of Ni 3*d*<sub>*z*²</sub> and rare-earth 5*d*<sub>*z*²</sub> states adds a tunable Fermi-surface pocket.
 
 ## This repository
 
@@ -13,7 +13,7 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 | File | Content |
 |---|---|
 | `index.html` | Home page: research, publications, curriculum vitae, contact |
-| `simulations.html`, `simulations.js` | Six simulations, each with a reference for its result |
+| `simulations.html`, `simulations.js` | Six simulations, each with a reference for comparison |
 | `portfolio.html`, `quantum-portfolio/app.js` | Portfolio selection with sector limits (Simulation 4 for ten stocks), with illustrative data |
 | `main.js`, `plot.js`, `style.css` | Shared script, plotting layer and stylesheet |
 | `cv.tex` → `Alpesh_Sheth_CV.pdf` | Curriculum vitae; build with `xelatex cv.tex` (run twice) |
@@ -22,31 +22,31 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 
 **Postdoctoral Research Associate** · Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza, Spain; Theory, Modelling and Simulation group (ATMOS) · 2026 – present
 
-- Lead the development of [SQUAD](https://ml-qsim-squad.github.io), the neural-network quantum-state software of the ML-QSIM project.
-- Develop symmetry-aware neural-network quantum states for spin and boson models, with reproducible, fully recorded runs.
-- Investigate how the quality of the Monte Carlo sampling controls the convergence of the variational energy, with exact diagonalisation as the reference wherever it applies.
+- Lead the development of [SQUAD](https://ml-qsim-squad.github.io), a neural-network quantum-state software project within ML-QSIM.
+- Develop symmetry-aware neural-network wavefunctions for lattice spin and bosonic models, with workflows that record the settings of every run.
+- Investigate how Monte Carlo sampling statistics affect variational-energy estimates and stochastic optimisation, with exact diagonalisation as the benchmark where system sizes permit.
 
 **Doctoral Researcher** · Laboratoire Ondes et Matière d'Aquitaine (LOMA), CNRS – Université de Bordeaux, France · Dec 2021 – Nov 2025
 
-- Developed two-band models that distinguish the electronic structure of the infinite-layer nickelates *R*NiO₂ from that of the cuprate superconductors.
-- Identified antiferromagnetic and charge-order tendencies driven by Fermi-surface nesting, and predicted that their wavevector moves continuously with doping and pressure.
-- Validated the models against published band structures from density functional theory (DFT) and angle-resolved photoemission spectroscopy (ARPES).
+- Developed an orbital-resolved modelling framework and an effective two-orbital model for the layered nickelates *R*NiO₂, with parameters from published density functional theory (DFT) calculations.
+- Investigated the emergence and tunability of an additional Fermi-surface pocket, which arises from the hybridisation of Ni 3*d*<sub>*z*²</sub> and rare-earth 5*d*<sub>*z*²</sub> states.
+- Calculated the bare Lindhard susceptibility to identify candidate wavevectors for charge or spin ordering, and traced how they move with parameter changes that mimic doping and pressure.
 - Developed and optimised simulation codes in Python and Fortran, with automated workflows on high-performance computing (HPC) clusters.
 
 **Data Science Research Intern** · Uresearcher, Berlin, Germany · Jun 2022 – Nov 2022
 
-- Automated the extraction of data from public application programming interfaces (APIs), replacing manual pre-processing.
-- Applied machine-learning models to predict active compounds in drug-design datasets, and screened open molecular databases for candidate molecules.
+- Automated data retrieval from public application programming interfaces (APIs), replacing manual pre-processing.
+- Applied machine-learning methods to predict active compounds in drug-design datasets, and screened open molecular databases for candidate molecules.
 
 **Research Fellow** · The Maharaja Sayajirao University of Baroda, Vadodara, India · Apr 2020 – Nov 2021
 
-- Modelled boron-based nanomaterials for radiation shielding with DFT and molecular dynamics.
+- Investigated boron-based nanomaterials for radiation-shielding applications with DFT and molecular-dynamics simulations.
 - Designed modular HPC workflows that processed more than twenty structural parameter sets.
 
 **Research Intern** · Physical Research Laboratory, Ahmedabad, India · Jun 2018 – Nov 2021
 
 - Computed the non-linear alternating-current admittance of materials.
-- Analysed electronic transport with second-order perturbation theory and the Kubo formalism.
+- Analysed electronic transport with the Kubo formalism and second-order perturbation theory.
 - Determined the critical size of superconducting nanoparticles for magnetic sensors.
 
 ## Education
@@ -68,8 +68,8 @@ The source of [asheth-git.github.io](https://asheth-git.github.io):
 
 ## Skills
 
-- **Programming:** Python, C++, Fortran, Julia, Bash, MATLAB, LaTeX
-- **Many-body methods:** variational Monte Carlo, exact diagonalisation, dynamical mean-field theory, Green's functions, tensor networks, perturbation theory, Kubo formalism; TRIQS
-- **Electronic structure and molecular dynamics:** VASP, Quantum ESPRESSO, CP2K, LAMMPS
-- **Machine learning and data:** neural-network quantum states, predictive modelling, statistical analysis, data pipelines
-- **Computing:** HPC (Slurm, OpenMP, MPI), GPU computing, Git, workflow automation
+- **Programming:** Python, C++, Fortran, Julia, Bash, MATLAB and LaTeX
+- **Many-body and response methods:** variational Monte Carlo, exact diagonalisation, dynamical mean-field theory, Green's-function methods, tensor-network methods, perturbation theory and the Kubo formalism; TRIQS
+- **Electronic-structure calculations and atomistic simulation:** VASP, Quantum ESPRESSO and CP2K; LAMMPS
+- **Machine learning and data analysis:** neural-network quantum states, predictive modelling, statistical analysis and data pipelines
+- **Computing:** HPC (Slurm, OpenMP, MPI), GPU computing, Git and workflow automation

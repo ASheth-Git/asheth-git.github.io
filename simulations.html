@@ -66,17 +66,17 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Simulations</h1>
-    <p class="lead">The table lists the model, the adjustable parameters and the reference of each simulation.</p>
+    <p class="lead">Simulations&nbsp;1–3 follow the nickelate model of my doctoral work; Simulations&nbsp;4–6 demonstrate methods from optimisation and statistical physics. The table states the model, the adjustable parameters and the reference used for comparison.</p>
     <div class="index" role="region" aria-label="List of simulations">
       <table>
         <thead><tr><th scope="col">Simulation</th><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Reference</th></tr></thead>
         <tbody>
-          <tr><td data-label="Simulation"><a href="#fermi"><span class="no">1</span><span>Fermi surface</span></a></td><td data-label="Model">Two-band tight-binding model of the infinite-layer nickelates</td><td data-label="Parameters">Fermi level, hybridisation, next-nearest-neighbour hopping</td><td data-label="Reference">Band structures from density functional theory (DFT) and angle-resolved photoemission spectroscopy (ARPES)</td></tr>
+          <tr><td data-label="Simulation"><a href="#fermi"><span class="no">1</span><span>Fermi surface</span></a></td><td data-label="Model">Compact two-band model of the infinite-layer nickelates</td><td data-label="Parameters">Fermi level, hybridisation, next-nearest-neighbour hopping</td><td data-label="Reference"><a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></td></tr>
           <tr><td data-label="Simulation"><a href="#fermi3d"><span class="no">2</span><span>Fermi surface in three dimensions</span></a></td><td data-label="Model">The same model with interlayer hopping</td><td data-label="Parameters">Fermi level, interlayer hopping</td><td data-label="Reference">Plane \(k_z = 0\) of Simulation&nbsp;1</td></tr>
-          <tr><td data-label="Simulation"><a href="#susceptibility"><span class="no">3</span><span>Electronic susceptibility</span></a></td><td data-label="Model">Lindhard susceptibility of the two-band model</td><td data-label="Parameters">Fermi level, temperature</td><td data-label="Reference"><a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></td></tr>
-          <tr><td data-label="Simulation"><a href="#portfolio"><span class="no">4</span><span>Portfolio selection</span></a></td><td data-label="Model">Ising model of binary asset holdings, minimised by simulated annealing</td><td data-label="Parameters">Number of holdings, risk aversion, number of sweeps</td><td data-label="Reference">Exact optimum by enumeration of all portfolios</td></tr>
-          <tr><td data-label="Simulation"><a href="#moire"><span class="no">5</span><span>Moiré superlattice</span></a></td><td data-label="Model">Two honeycomb lattices rotated by a small angle</td><td data-label="Parameters">Twist angle, lattice constant</td><td data-label="Reference">Analytic moiré period; magic angle of the Bistritzer–MacDonald model</td></tr>
-          <tr><td data-label="Simulation"><a href="#ising"><span class="no">6</span><span>Two-dimensional Ising model</span></a></td><td data-label="Model">Nearest-neighbour Ising model on a square lattice</td><td data-label="Parameters">Temperature, local magnetic field</td><td data-label="Reference">Onsager's exact solution</td></tr>
+          <tr><td data-label="Simulation"><a href="#susceptibility"><span class="no">3</span><span>Electronic susceptibility</span></a></td><td data-label="Model">Bare Lindhard susceptibility of the two-band model</td><td data-label="Parameters">Fermi level, temperature</td><td data-label="Reference"><a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></td></tr>
+          <tr><td data-label="Simulation"><a href="#portfolio"><span class="no">4</span><span>Portfolio selection</span></a></td><td data-label="Model">Ising-type model of asset selection on synthetic data, minimised by classical simulated annealing</td><td data-label="Parameters">Number of holdings, risk aversion, number of sweeps</td><td data-label="Reference">Exact optimum by enumeration of all portfolios</td></tr>
+          <tr><td data-label="Simulation"><a href="#moire"><span class="no">5</span><span>Moiré superlattice</span></a></td><td data-label="Model">Two honeycomb lattices rotated by a small angle</td><td data-label="Parameters">Twist angle, lattice constant</td><td data-label="Reference">Analytic moiré period; first magic angle of the Bistritzer–MacDonald model</td></tr>
+          <tr><td data-label="Simulation"><a href="#ising"><span class="no">6</span><span>Two-dimensional Ising model</span></a></td><td data-label="Model">Nearest-neighbour Ising model on a square lattice</td><td data-label="Parameters">Temperature, local magnetic field</td><td data-label="Reference">Onsager's exact zero-field solution</td></tr>
         </tbody>
       </table>
     </div>
@@ -87,7 +87,7 @@
 <section class="sec sim" id="fermi" aria-labelledby="fermi-h">
   <div class="wrap">
     <h2 id="fermi-h">Fermi surface</h2>
-    <p class="lead">In the infinite-layer nickelates, the Ni&nbsp;\(3d_{x^2-y^2}\) band hybridises with a second band of \(3d_{z^2}\) character. As the Fermi level \(E_\mathrm{F}\) rises, the Fermi surface of this two-band model undergoes two <span class="term" tabindex="0" data-def="A change in the topology of the Fermi surface, such as a change in its connectivity or the appearance of a new pocket.">Lifshitz transitions</span>: at the van Hove energy, the Fermi-surface sheet of the Ni band (the Ni sheet) changes from electron-like to hole-like, and about 60&nbsp;meV higher, the second band crosses \(E_\mathrm{F}\) and adds an electron pocket at&nbsp;Γ.</p>
+    <p class="lead">In the compact two-band model of the infinite-layer nickelates, the Ni&nbsp;\(3d_{x^2-y^2}\) band hybridises with a second band that stands for the mixed Ni&nbsp;\(3d_{z^2}\) and rare-earth \(5d_{z^2}\) states. As the Fermi level \(E_\mathrm{F}\) rises, the Fermi surface undergoes two <span class="term" tabindex="0" data-def="A change in the topology of the Fermi surface, such as a change in its connectivity or the appearance of a new pocket.">Lifshitz transitions</span>: at the van Hove energy, the Ni-derived sheet changes from electron-like to hole-like, and about 60&nbsp;meV higher, for the parameters shown, the second band crosses \(E_\mathrm{F}\) and adds an electron pocket around&nbsp;Γ.</p>
 
     <figure class="fig" aria-labelledby="fig1-cap">
       <div class="fig-ctrls">
@@ -102,19 +102,19 @@
       <div class="fig-plots">
         <div class="plot drag-y" data-label="a">
           <canvas class="base" id="band" role="img" aria-label="Band structure along Gamma, X, M, Gamma"></canvas>
-          <ul class="legend"><li><i class="mk line" style="--c:var(--b1)"></i>Ni&nbsp;\(d_{x^2-y^2}\)</li><li><i class="mk line" style="--c:var(--b2)"></i>Ni&nbsp;\(d_{z^2}\)</li></ul>
+          <ul class="legend"><li><i class="mk line" style="--c:var(--b1)"></i>Ni&nbsp;\(d_{x^2-y^2}\)</li><li><i class="mk line" style="--c:var(--b2)"></i>Second band</li></ul>
         </div>
         <div class="plot" data-label="b">
           <canvas class="base" id="fs" role="img" aria-label="Fermi surface in the plane kz = 0"></canvas>
         </div>
       </div>
       <dl class="fig-results" aria-live="polite">
-        <div><dt>Ni sheet</dt><dd id="sTop">—</dd></div>
+        <div><dt>Ni-derived sheet</dt><dd id="sTop">—</dd></div>
         <div><dt>Electron pocket at Γ</dt><dd id="sPk">—</dd></div>
         <div><dt>van Hove energy</dt><dd id="sVh">—</dd></div>
         <div><dt>Onset of the Γ pocket</dt><dd id="sG2">—</dd></div>
       </dl>
-      <figcaption id="fig1-cap"><b>Figure 1.</b> (a) Band structure along <span class="nw">Γ–X–M–Γ</span>; the colour of the line gives the orbital character of the state, and the dashed line is the Fermi level. (b) Fermi surface in the plane \(k_z = 0\).</figcaption>
+      <figcaption id="fig1-cap"><b>Figure 1.</b> (a) Band structure along <span class="nw">Γ–X–M–Γ</span>; the colour of the line gives the band character of the state, and the dashed line is the Fermi level. (b) Fermi surface in the plane \(k_z = 0\).</figcaption>
       <details class="model">
         <summary>Model and numerics</summary>
         <p>The Ni&nbsp;\(d_{x^2-y^2}\) band
@@ -123,7 +123,7 @@
         <span class="eqd">\(\displaystyle \varepsilon_2(\mathbf k) = -1.10\,t\,(\cos k_x + \cos k_y + \cos k_z) + 2.45\,t.\)</span>
         Diagonalising the \(2 \times 2\) Hamiltonian gives the hybrid bands
         <span class="eqd">\(\displaystyle E_\pm(\mathbf k) = \tfrac12\bigl(\varepsilon_1+\varepsilon_2\bigr) \pm \sqrt{\tfrac14\bigl(\varepsilon_1-\varepsilon_2\bigr)^2 + V^2},\)</span>
-        where \(\mathbf k = (k_x, k_y, k_z)\) is the crystal momentum in units of the inverse lattice constant. The van Hove energy of the Ni band is \(\varepsilon_1(\pi, 0) = -4t'\). The Fermi surface is the zero contour of \(E_\pm(\mathbf k) - E_\mathrm{F}\) at \(k_z = 0\), traced by marching squares on a \(170 \times 170\) grid. The model is a condensed form of that in <a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a>.</p>
+        where \(\mathbf k = (k_x, k_y, k_z)\) is the crystal momentum in units of the inverse lattice constant. The van Hove energy of the Ni band is \(\varepsilon_1(\pi, 0) = -4t'\). The Fermi surface is the zero contour of \(E_\pm(\mathbf k) - E_\mathrm{F}\) at \(k_z = 0\), traced by marching squares on a \(170 \times 170\) grid. The second band stands for the mixed Ni&nbsp;\(3d_{z^2}\) and rare-earth \(5d_{z^2}\) states of the full model. The model is a compact form of that in <a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a>.</p>
       </details>
     </figure>
   </div>
@@ -133,7 +133,7 @@
 <section class="sec sim" id="fermi3d" aria-labelledby="fermi3d-h">
   <div class="wrap">
     <h2 id="fermi3d-h">Fermi surface in three dimensions</h2>
-    <p class="lead">The full Brillouin zone shows how the Fermi surface varies along \(k_z\), the direction perpendicular to the NiO<sub>2</sub> layers. The Ni band disperses weakly along \(k_z\) and forms an open, nearly cylindrical sheet; the second band disperses as strongly along \(k_z\) as within the plane and forms a closed electron pocket around&nbsp;Γ.</p>
+    <p class="lead">This extension adds interlayer hopping to the compact model and shows the spectral weight at the Fermi level throughout the Brillouin zone, and hence how the Fermi surface varies along \(k_z\), perpendicular to the NiO<sub>2</sub> layers. For the parameters shown, the Ni-derived sheet disperses weakly along \(k_z\) and forms an open, nearly cylindrical surface, while the second band disperses as strongly along \(k_z\) as within the plane and forms a closed electron pocket around&nbsp;Γ.</p>
 
     <figure class="fig" aria-labelledby="fig2-cap">
       <div class="fig-ctrls">
@@ -149,7 +149,7 @@
           <canvas class="base" aria-hidden="true"></canvas>
           <canvas class="view" id="bz" tabindex="0" role="img" aria-label="Fermi surface in the three-dimensional Brillouin zone"></canvas>
           <canvas class="view over" id="bzLabels" aria-hidden="true"></canvas>
-          <ul class="legend"><li><i class="mk line" style="--c:var(--b1)"></i>Ni&nbsp;\(d_{x^2-y^2}\)</li><li><i class="mk line" style="--c:var(--b2)"></i>Ni&nbsp;\(d_{z^2}\)</li></ul>
+          <ul class="legend"><li><i class="mk line" style="--c:var(--b1)"></i>Ni&nbsp;\(d_{x^2-y^2}\)</li><li><i class="mk line" style="--c:var(--b2)"></i>Second band</li></ul>
         </div>
         <div class="plot" data-label="b">
           <canvas class="base" id="band3" role="img" aria-label="Band structure along Gamma, Z, R, X, Gamma"></canvas>
@@ -175,7 +175,7 @@
 <section class="sec sim" id="susceptibility" aria-labelledby="chi-h">
   <div class="wrap">
     <h2 id="chi-h">Electronic susceptibility</h2>
-    <p class="lead">The Lindhard susceptibility \(\chi_0(\mathbf q)\) of non-interacting electrons measures their response to a perturbation of wavevector&nbsp;\(\mathbf q\); its maximum indicates the wavevector at which magnetic or charge order is most likely to develop. In the two-band model, the maximum lies on the zone boundary and moves from <span class="nw">\(X = (\pi, 0)\)</span> towards <span class="nw">\(M = (\pi, \pi)\)</span> as the Fermi level rises, a shift that scattering experiments can test.</p>
+    <p class="lead">The map shows the static, bare Lindhard susceptibility \(\chi_0(\mathbf q)\) of the compact two-band model in the plane \(k_z = 0\): the response of non-interacting electrons to a perturbation of wavevector&nbsp;\(\mathbf q\). As the Fermi level rises, the maximum along the zone boundary moves from <span class="nw">\(X = (\pi, 0)\)</span> towards <span class="nw">\(M = (\pi, \pi)\)</span>. A maximum identifies an enhanced particle–hole response and a candidate ordering wavevector; whether order develops depends on interactions that this calculation does not include.</p>
 
     <figure class="fig" aria-labelledby="fig3-cap">
       <div class="fig-ctrls">
@@ -215,7 +215,7 @@
 <section class="sec sim" id="portfolio" aria-labelledby="pf-h">
   <div class="wrap">
     <h2 id="pf-h">Portfolio selection</h2>
-    <p class="lead">Selecting \(K\) of \(N\) assets so as to balance expected return against risk is a binary optimisation problem: with one binary variable per asset, the expected returns act as local fields and the covariances as couplings, as in an Ising model. For \(N = 10\), every portfolio can be enumerated, so the result of simulated annealing can be checked against the exact optimum&nbsp;\(E^*\).</p>
+    <p class="lead">A portfolio of \(K\) assets chosen from \(N = 10\) is written as a binary optimisation problem with an Ising-type energy: one binary variable per asset, with the expected returns as local fields and the covariances as couplings. Classical simulated annealing searches for a low-energy portfolio, and enumerating every admissible portfolio gives the exact optimum&nbsp;\(E^*\) for comparison. The returns and covariances are synthetic.</p>
 
     <figure class="fig" aria-labelledby="fig4-cap">
       <div class="fig-ctrls">
@@ -258,7 +258,7 @@
 <section class="sec sim" id="moire" aria-labelledby="moire-h">
   <div class="wrap">
     <h2 id="moire-h">Moiré superlattice</h2>
-    <p class="lead">Two identical lattices rotated against each other by a small angle \(\theta\) form a <span class="term" tabindex="0" data-def="The long-wavelength pattern formed by two slightly misaligned periodic lattices; in twisted bilayers it acts on the electrons as a superlattice potential.">moiré superlattice</span> with period \(\lambda = a/[2\sin(\theta/2)]\), which grows approximately as \(a/\theta\) for small angles. In twisted bilayer graphene near the magic angle, \(\theta \approx 1.1^\circ\), the low-energy bands become nearly flat, and correlated insulating and superconducting phases appear.</p>
+    <p class="lead">Two identical honeycomb lattices rotated by a relative angle \(\theta\) form a <span class="term" tabindex="0" data-def="The long-wavelength pattern formed by two slightly misaligned periodic lattices; in twisted bilayers it acts on the electrons as a superlattice potential.">moiré superlattice</span> with period \(\lambda = a/[2\sin(\theta/2)]\), which approaches \(a/\theta\) at small angles. For twisted bilayer graphene, the continuum model of Bistritzer and MacDonald predicts nearly flat low-energy bands near the first magic angle, \(\theta \approx 1.1^\circ\), where correlated insulating and superconducting phases are observed.</p>
 
     <figure class="fig" aria-labelledby="fig5-cap">
       <div class="fig-ctrls">
@@ -281,7 +281,7 @@
         <div><dt>\(\lambda/a\)</dt><dd id="sLa">—</dd></div>
         <div><dt>Atoms per moiré cell</dt><dd id="sNat">—</dd></div>
       </dl>
-      <figcaption id="fig5-cap"><b>Figure 5.</b> (a) Atomic positions of two honeycomb layers, layer&nbsp;2 rotated by \(\theta\) relative to layer&nbsp;1; the rhombus outlines the moiré unit cell. (b) Moiré period against twist angle on logarithmic axes; the dashed line marks the magic angle of twisted bilayer graphene.</figcaption>
+      <figcaption id="fig5-cap"><b>Figure 5.</b> (a) Atomic positions of two honeycomb layers, layer&nbsp;2 rotated by \(\theta\) relative to layer&nbsp;1; the rhombus outlines the moiré unit cell. (b) Moiré period against twist angle on logarithmic axes; the dashed line marks the first magic angle of the Bistritzer–MacDonald model of twisted bilayer graphene.</figcaption>
       <details class="model">
         <summary>Model and numerics</summary>
         <p>The superlattice vectors are
@@ -296,14 +296,14 @@
 <section class="sec sim" id="ising" aria-labelledby="ising-h">
   <div class="wrap">
     <h2 id="ising-h">Two-dimensional Ising model</h2>
-    <p class="lead">The two-dimensional Ising model is the standard example of a phase transition driven by local interactions alone. In zero field, ferromagnetic order forms below the critical temperature \(T_c\) and is destroyed by thermal fluctuations above it; Onsager's exact solution gives both \(T_c\) and the spontaneous magnetisation, against which the simulation is compared.</p>
+    <p class="lead">The simulation shows the thermal transition of the nearest-neighbour ferromagnetic Ising model on a square lattice. In zero field and in the thermodynamic limit, Onsager's exact solution gives the critical temperature \(T_c\) and the spontaneous magnetisation, which vanishes continuously at \(T_c\). Near \(T_c\), the finite-lattice Monte Carlo data deviate from the exact curve because of the finite lattice size and the finite sampling.</p>
 
     <figure class="fig" aria-labelledby="fig6-cap">
       <div class="fig-ctrls">
         <div class="ctrl"><label for="tempSlider">Temperature \(T/T_c\)</label><output id="tempOut" for="tempSlider">0.900</output>
           <input type="range" id="tempSlider" min="0.40" max="1.60" step="0.005" value="0.90"></div>
         <div class="ctrl-act"><button type="button" class="ghost" id="heroPause" aria-pressed="false">Pause</button><button type="button" class="ghost" id="isingSeed">Restart</button></div>
-        <p class="ctrl-note">The pointer applies a local magnetic field to the lattice in panel&nbsp;a; a click reverses its sign.</p>
+        <p class="ctrl-note">The pointer applies a local magnetic field to the lattice in panel&nbsp;a; a click reverses its sign. The exact curve in panel&nbsp;b is the zero-field reference.</p>
       </div>
       <div class="fig-plots">
         <div class="plot field" data-label="a">
