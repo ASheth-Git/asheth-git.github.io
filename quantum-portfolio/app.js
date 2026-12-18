@@ -1,15 +1,14 @@
 /* ================================================================
-   QUANTUM PORTFOLIO — front-end engine
+   QUANTUM PORTFOLIO — page script
    ----------------------------------------------------------------
    Two modes, one interface:
 
-   DEMO (default, free-hostable):
-     Bundled snapshot data and a textbook single-flip simulated
-     annealer, so the interface is fully functional in public.
-     The demo solver is intentionally generic; it is NOT the
-     production algorithm.
+   PUBLIC (default):
+     Bundled illustrative data and a single-flip simulated annealer,
+     so the page works on a static host. This solver is generic; it
+     is not the private engine.
 
-   PRODUCTION (private):
+   PRIVATE ENGINE:
      Set CONFIG.backendURL to your solver's endpoint. The GUI then
      POSTs the problem and renders your engine's results and trace.
      Contract (see README.md):
@@ -17,7 +16,7 @@
          body: { tickers, dateFrom, dateTo, params:{K, maxSector, lambda, epochs} }
          resp: { selection:[tickers], trace:[energyPerStep],
                  metrics:{return, vol, sharpe, hhi, maxSector} }
-   No calculation code from the production engine lives here.
+   No calculation code from the private engine lives here.
    ================================================================ */
 "use strict";
 
@@ -26,20 +25,19 @@ const CONFIG = {
 };
 
 /* ================================================================
-   DEMO SNAPSHOT — static, illustrative data (annualized return
-   proxies and sector labels). Clearly synthetic: for showcasing
-   the interface, not for investment decisions.
+   Illustrative data: expected annual returns and sector labels.
+   Not market data, and not for investment decisions.
    ================================================================ */
 const SNAPSHOT = {
   AAPL: { name: "Apple Inc.",             sector: "Technology",        ret: 0.339 },
-  TSLA: { name: "Tesla, Inc.",            sector: "Consumer Cyclical", ret: 0.721 },
+  TSLA: { name: "Tesla, Inc.",            sector: "Consumer cyclical", ret: 0.721 },
   MSFT: { name: "Microsoft Corporation",  sector: "Technology",        ret: 0.164 },
   PFE:  { name: "Pfizer, Inc.",           sector: "Healthcare",        ret: -0.032 },
   XOM:  { name: "Exxon Mobil Corporation",sector: "Energy",            ret: 0.085 },
-  V:    { name: "Visa Inc.",              sector: "Financial Services",ret: 0.221 },
+  V:    { name: "Visa Inc.",              sector: "Financial services",ret: 0.221 },
   JNJ:  { name: "Johnson & Johnson",      sector: "Healthcare",        ret: 0.078 },
-  AMZN: { name: "Amazon.com, Inc.",       sector: "Consumer Cyclical", ret: 0.432 },
-  JPM:  { name: "JP Morgan Chase & Co.",  sector: "Financial Services",ret: 0.384 },
+  AMZN: { name: "Amazon.com, Inc.",       sector: "Consumer cyclical", ret: 0.432 },
+  JPM:  { name: "JPMorgan Chase & Co.",  sector: "Financial services",ret: 0.384 },
   NVDA: { name: "Nvidia Corporation",     sector: "Technology",        ret: 0.902 },
 };
 
@@ -49,7 +47,7 @@ const PRESETS = {
   conservative: { K: 5, maxSector: 40,  lambda: 0.85, epochs: 1500 },
 };
 
-/* deterministic RNG so the demo covariance is reproducible */
+/* deterministic random-number generator, so the covariance matrix is reproducible */
 function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6D2B79F5) | 0;
@@ -85,7 +83,7 @@ function buildCov(tickers) {
 }
 
 /* ================================================================
-   DEMO SOLVER — textbook simulated annealing on the QUBO
+   Public solver — simulated annealing on the QUBO
      E(x) = −Σ h_i x_i + λ Σ J_ij x_i x_j
             + A (Σ x_i − K)² + B Σ_sectors max(0, n_s − cap_s)²
    Single-flip Metropolis, geometric cooling. Generic by design.
@@ -98,7 +96,7 @@ function demoAnneal(tickers, params, onStep, onDone) {
   const capCount = Math.max(1, Math.floor((params.maxSector / 100) * K + 1e-9));
   const sectors = tickers.map(t => SNAPSHOT[t].sector);
   const sectorNames = [...new Set(sectors)];
-  const A = 0.8, B = 0.8;                    // constraint penalty weights (demo)
+  const A = 0.8, B = 0.8;                    // constraint penalty weights
   const RISK_SCALE = 5;                      // sets the units of the risk term so
                                              // that lambda spans a visible range
   const rng = mulberry32(Date.now() & 0xffffffff);
@@ -180,258 +178,174 @@ function computeMetrics(selection, cov, tickers) {
 }
 
 /* ================================================================
-   UI
+   PAGE — controls, plots, results (site design system; plot.js)
    ================================================================ */
 const $ = id => document.getElementById(id);
-
 const ui = {
-  kSlider: $("kSlider"), kOut: $("kOut"),
-  sectorSlider: $("sectorSlider"), sectorOut: $("sectorOut"),
-  lambdaSlider: $("lambdaSlider"), lambdaOut: $("lambdaOut"),
-  epochSlider: $("epochSlider"), epochOut: $("epochOut"),
-  solveBtn: $("solveBtn"), resetBtn: $("resetBtn"),
-  universe: $("universeInput"),
-  statusDot: $("statusDot"), statusText: $("statusText"),
-  modeBadge: $("modeBadge"), universeNote: $("universeNote"),
-  stepOut: $("stepOut"), tempOut: $("tempOut"),
-  energyOut: $("energyOut"), bestOut: $("bestOut"),
-  scheduleFill: $("scheduleFill"),
-  trace: $("traceCanvas"),
-  cards: {
-    sel: $("mSelected"), ret: $("mReturn"), vol: $("mVol"),
-    sharpe: $("mSharpe"), hhi: $("mHHI"), sector: $("mSector"),
-  },
-  sectorBars: $("sectorBars"), assetRows: $("assetRows"),
+  k: $("kSlider"), kOut: $("kOut"), sec: $("sectorSlider"), secOut: $("sectorOut"),
+  lam: $("lambdaSlider"), lamOut: $("lambdaOut"), ep: $("epochSlider"), epOut: $("epochOut"),
+  solve: $("solveBtn"), status: $("statusText"), best: $("bestOut"),
+  trace: $("traceCanvas"), sectors: $("sectorCanvas"), rows: $("assetRows"),
+  cards: { sel: $("mSelected"), ret: $("mReturn"), vol: $("mVol"), sharpe: $("mSharpe"), hhi: $("mHHI"), sector: $("mSector") },
 };
-
-function bindSlider(slider, out, fmt) {
-  const update = () => { out.textContent = fmt(slider.value); };
-  slider.addEventListener("input", () => { update(); markCustom(); });
-  update();
-}
-let suppressCustom = false;
-function markCustom() {
-  if (suppressCustom) return;
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  document.querySelector('[data-preset="custom"]').classList.add("active");
-}
-bindSlider(ui.kSlider, ui.kOut, v => v);
-bindSlider(ui.sectorSlider, ui.sectorOut, v => v + "%");
-bindSlider(ui.lambdaSlider, ui.lambdaOut, v => parseFloat(v).toFixed(2));
-bindSlider(ui.epochSlider, ui.epochOut, v => v);
-
-document.querySelectorAll(".chip").forEach(chip =>
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-    chip.classList.add("active");
-    const p = PRESETS[chip.dataset.preset];
-    if (!p) return;
-    suppressCustom = true;
-    ui.kSlider.value = p.K;
-    ui.sectorSlider.value = p.maxSector;
-    ui.lambdaSlider.value = p.lambda;
-    ui.epochSlider.value = p.epochs;
-    [ui.kSlider, ui.sectorSlider, ui.lambdaSlider, ui.epochSlider]
-      .forEach(s => s.dispatchEvent(new Event("input")));
-    suppressCustom = false;
-  })
-);
-
-function setStatus(state, text) {
-  ui.statusDot.className = "status-dot" + (state ? " " + state : "");
-  ui.statusText.textContent = text;
-}
+const T_START = 1.0, T_END = 0.005;
+const pct = v => (100 * v).toFixed(1) + " %";
 
 function readParams() {
-  return {
-    K: parseInt(ui.kSlider.value, 10),
-    maxSector: parseInt(ui.sectorSlider.value, 10),
-    lambda: parseFloat(ui.lambdaSlider.value),
-    epochs: parseInt(ui.epochSlider.value, 10),
-  };
+  return { K: +ui.k.value, maxSector: +ui.sec.value, lambda: +ui.lam.value, epochs: +ui.ep.value };
 }
 function readUniverse() {
-  return ui.universe.value.split(/[\s,;]+/)
-    .map(t => t.trim().toUpperCase())
-    .filter(t => t && SNAPSHOT[t]);
+  return [...document.querySelectorAll('input[name="asset"]:checked')].map(b => b.value).filter(t => SNAPSHOT[t]);
+}
+function labels() {
+  ui.kOut.textContent = ui.k.value;
+  ui.secOut.textContent = ui.sec.value + " %";
+  ui.lamOut.textContent = (+ui.lam.value).toFixed(2);
+  ui.epOut.textContent = ui.ep.value;
 }
 
-/* ---------------- trace canvas ---------------- */
-/* Kept so the trace can be repainted without re-running the anneal —
-   on resize, and when the host page changes colour scheme (the stroke
-   colour is read from CSS). */
-let lastTrace = [];
-function drawTrace(trace) {
-  lastTrace = trace || [];
-  const c = ui.trace, ctx = c.getContext("2d");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = c.clientWidth * dpr, hgt = c.clientHeight * dpr;
-  /* both dimensions, not just width: the stylesheet shortens this
-     canvas on short viewports, and testing width alone left the
-     backing store at the old height and stretched the plot */
-  if (c.width !== w || c.height !== hgt) { c.width = w; c.height = hgt; }
-  ctx.clearRect(0, 0, w, hgt);
-  if (trace.length < 2) return;
-  let lo = Infinity, hi = -Infinity;
-  for (const e of trace) { if (e < lo) lo = e; if (e > hi) hi = e; }
-  if (hi - lo < 1e-9) hi = lo + 1e-9;
-  const pad = 8 * dpr;
-  ctx.beginPath();
-  const stride = Math.max(1, Math.floor(trace.length / (w / dpr)));
-  for (let i = 0, px = 0; i < trace.length; i += stride, px++) {
-    const xp = pad + (i / (trace.length - 1)) * (w - 2 * pad);
-    const yp = pad + (1 - (trace[i] - lo) / (hi - lo)) * (hgt - 2 * pad);
-    i === 0 ? ctx.moveTo(xp, yp) : ctx.lineTo(xp, yp);
+/* presets set the four parameters; moving a slider afterwards clears the selection */
+function setPreset(name) {
+  document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === name)));
+}
+document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
+  const p = PRESETS[btn.dataset.preset];
+  ui.k.value = p.K; ui.sec.value = p.maxSector; ui.lam.value = p.lambda; ui.ep.value = p.epochs;
+  [ui.k, ui.sec, ui.lam, ui.ep].forEach(s => s.dispatchEvent(new Event("input")));
+  setPreset(btn.dataset.preset);
+}));
+[ui.k, ui.sec, ui.lam, ui.ep].forEach(s => s.addEventListener("input", e => {
+  labels();
+  if (e.isTrusted) setPreset(null);
+  if (s === ui.ep) paint();
+}));
+
+/* ---------------- plots ---------------- */
+let state = { trace: [], best: null, result: null, params: readParams() };
+function drawTraceFig() {
+  const g = surface(ui.trace), { c } = g, tr = state.trace, steps = Math.max(tr.length, +ui.ep.value);
+  let lo = 0, hi = 1;
+  if (tr.length) { lo = Math.min(...tr); hi = Math.max(...tr); }
+  const pad = (hi - lo) * .1 + 1e-6; lo -= pad; hi += pad;
+  const tx = niceTicks(0, steps, 4);
+  const { X, Y } = axes(g, { lo: 0, hi: steps, ticks: tx.ticks, fmt: v => String(Math.round(v)), title: "Metropolis step" },
+    Object.assign({ lo, hi, title: "Energy $E$" }, tickSet(lo, hi, 4)));
+  /* temperature on the upper axis: T(n) = T_start (T_end/T_start)^(n/N) */
+  const nOf = T => steps * Math.log(T / T_START) / Math.log(T_END / T_START);
+  c.fillStyle = P.soft; c.strokeStyle = P.ink; c.lineWidth = 1; c.textBaseline = "bottom";
+  [0.1, 0.01].forEach(T => {
+    const n = nOf(T), x = Math.round(X(n)) + .5;
+    c.globalAlpha = .5; c.beginPath(); c.moveTo(x, g.y); c.lineTo(x, g.y - 4); c.stroke(); c.globalAlpha = 1;
+    rich(c, "$T$ = " + T, x, g.y - 6, 12, "center");
+  });
+  if (!tr.length) return;
+  if (state.best !== null) {
+    const y = Y(state.best);
+    c.strokeStyle = P.ink; c.lineWidth = 1.2; c.setLineDash([6, 4]);
+    c.beginPath(); c.moveTo(g.x, y); c.lineTo(g.x + g.pw, y); c.stroke(); c.setLineDash([]);
   }
-  /* fallback is the site's Ni-blue, not the app's retired teal — it only
-     fires if the skin failed to load, and should still look intentional */
-  ctx.strokeStyle = getComputedStyle(document.documentElement)
-    .getPropertyValue("--accent").trim() || "#0B7A72";
-  ctx.lineWidth = 1.3 * dpr;
-  ctx.stroke();
+  c.save(); c.beginPath(); c.rect(g.x, g.y, g.pw, g.ph); c.clip();
+  c.strokeStyle = P.b1; c.lineWidth = 1.5; c.lineJoin = "round"; c.beginPath();
+  const stride = Math.max(1, Math.floor(tr.length / (2 * g.pw)));
+  for (let i = 0; i < tr.length; i += stride) { const x = X(i + 1), y = Y(tr[i]); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.stroke(); c.restore();
 }
-
-/* ---------------- results rendering ---------------- */
-function esc(t) {
-  const d = document.createElement("div");
-  d.textContent = t;
-  return d.innerHTML;
+function drawSectorFig() {
+  const g = surface(ui.sectors), { c } = g, cap = +ui.sec.value;
+  const names = [...new Set(Object.values(SNAPSHOT).map(a => a.sector))];
+  const w = state.result ? state.result.perSector : {};
+  const tx = [0, 20, 40, 60, 80, 100];
+  const { X } = axes(g, { lo: 0, hi: 100, ticks: tx, fmt: v => String(v), minor: [10, 30, 50, 70, 90], title: "Sector weight (%)" },
+    { lo: 0, hi: names.length, ticks: [] });
+  const band = g.ph / names.length;
+  /* the maximum share first, so that the labels are drawn over it */
+  const xc = Math.round(X(cap)) + .5;
+  c.strokeStyle = P.ink; c.lineWidth = 1.2; c.setLineDash([5, 4]);
+  c.beginPath(); c.moveTo(xc, g.y); c.lineTo(xc, g.y + g.ph); c.stroke(); c.setLineDash([]);
+  names.forEach((nm, i) => {
+    const y0 = g.y + i * band, v = 100 * (w[nm] || 0);
+    c.font = FONT(13); const tw = c.measureText(nm).width;
+    c.fillStyle = P.paper; c.fillRect(g.x + 4, y0 + band * .16 - 2, tw + 8, 18);
+    c.fillStyle = P.ink; c.textBaseline = "top";
+    rich(c, nm, g.x + 8, y0 + band * .16, 13);
+    c.fillStyle = v > cap + 1e-6 ? P.b2 : P.b1;
+    if (v > 0) c.fillRect(g.x, y0 + band * .5, X(v) - g.x, band * .28);
+    c.fillStyle = P.soft; c.textBaseline = "middle";
+    if (state.result) rich(c, v.toFixed(0) + " %", Math.min(X(v) + 6, g.x + g.pw - 40), y0 + band * .64, 12);
+  });
 }
-const pct = v => (v * 100).toFixed(2) + "%";
+function paint() { drawTraceFig(); drawSectorFig(); }
 
+/* ---------------- results ---------------- */
 function renderResults(selection, cov, tickers, params) {
   const m = computeMetrics(selection, cov, tickers);
   if (!m) return;
-  ui.cards.sel.textContent = selection.length + " / " + tickers.length;
+  state.result = m;
+  ui.cards.sel.textContent = selection.length + " of " + tickers.length;
   ui.cards.ret.textContent = pct(m.ret);
   ui.cards.vol.textContent = pct(m.vol);
   ui.cards.sharpe.textContent = m.sharpe.toFixed(2);
   ui.cards.hhi.textContent = (1 - m.hhi).toFixed(2);
   ui.cards.sector.textContent = pct(m.maxSector);
-  ui.cards.sector.classList.toggle("warn", m.maxSector * 100 > params.maxSector + 1e-6);
-
-  /* sector bars */
-  ui.sectorBars.innerHTML = Object.entries(m.perSector)
-    .sort((a, b) => b[1] - a[1])
-    .map(([s, wgt]) => `
-      <div class="bar-row">
-        <div class="bar-label"><b>${esc(s)}</b><span>${pct(wgt)}</span></div>
-        <div class="bar-track"><div class="bar-fill${wgt * 100 > params.maxSector + 1e-6 ? " over" : ""}"
-             style="width:${Math.min(100, wgt * 100).toFixed(1)}%"></div></div>
-      </div>`).join("");
-
-  /* asset table, sorted by return */
   const w = 1 / selection.length;
-  ui.assetRows.innerHTML = [...selection]
-    .sort((a, b) => SNAPSHOT[b].ret - SNAPSHOT[a].ret)
-    .map(t => `
-      <tr>
-        <td>${esc(t)}</td>
-        <td>${esc(SNAPSHOT[t].name)}</td>
-        <td><span class="sector-tag">${esc(SNAPSHOT[t].sector)}</span></td>
-        <td class="num${SNAPSHOT[t].ret < 0 ? " neg" : ""}">${pct(SNAPSHOT[t].ret)}</td>
-        <td class="num">${pct(w)}</td>
-      </tr>`).join("");
+  ui.rows.innerHTML = [...selection].sort((a, b) => SNAPSHOT[b].ret - SNAPSHOT[a].ret).map(t => `
+      <tr><td>${esc(t)}</td><td>${esc(SNAPSHOT[t].name)}</td><td>${esc(SNAPSHOT[t].sector)}</td>
+      <td class="num">${pct(SNAPSHOT[t].ret).replace("-", "−")}</td><td class="num">${pct(w)}</td></tr>`).join("");
+  paint();
 }
+function esc(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
 
-/* ---------------- solve orchestration ---------------- */
+/* ---------------- solve ---------------- */
 let running = false;
-
 async function solve() {
   if (running) return;
-  const tickers = readUniverse();
-  const params = readParams();
-  if (tickers.length < 2) {
-    setStatus("", "need at least two known tickers");
-    return;
-  }
+  const tickers = readUniverse(), params = readParams();
+  if (tickers.length < 2) { ui.status.textContent = "select at least two assets"; return; }
   if (params.K > tickers.length) params.K = tickers.length;
-
-  running = true;
-  ui.solveBtn.disabled = true;
-  setStatus("running", "annealing");
+  running = true; ui.solve.classList.add("busy"); ui.solve.setAttribute("aria-busy", "true");
+  ui.status.textContent = "running"; state = { trace: [], best: null, result: null, params };
+  const finish = () => { running = false; ui.solve.classList.remove("busy"); ui.solve.removeAttribute("aria-busy"); };
 
   if (CONFIG.backendURL) {
-    /* PRODUCTION MODE — the GUI only renders; the engine computes */
     try {
       const res = await fetch(CONFIG.backendURL.replace(/\/$/, "") + "/solve", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tickers,
-          dateFrom: $("dateFrom").value,
-          dateTo: $("dateTo").value,
-          params,
-        }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tickers, dateFrom: $("dateFrom").value, dateTo: $("dateTo").value, params }),
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const out = await res.json();
-      drawTrace(out.trace || []);
-      const cov = buildCov(tickers);      // display-only fallback for metrics
-      renderResults(out.selection, cov, tickers, params);
-      ui.bestOut.textContent = out.trace ? out.trace[out.trace.length - 1].toFixed(4) : "–";
-      ui.scheduleFill.style.width = "100%";
-      ui.stepOut.textContent = `${(out.trace || []).length} / ${(out.trace || []).length}`;
-      setStatus("done", "ground state optimised");
+      state.trace = out.trace || [];
+      state.best = state.trace.length ? Math.min(...state.trace) : null;
+      renderResults(out.selection, buildCov(tickers), tickers, params);
+      ui.best.textContent = state.best === null ? "—" : fmt(state.best, 4);
+      ui.status.textContent = "complete";
     } catch (e) {
-      setStatus("", "engine unreachable: " + e.message);
+      ui.status.textContent = "engine not reachable (" + e.message + ")";
     }
-    ui.solveBtn.disabled = false;
-    running = false;
-    return;
+    finish(); return;
   }
 
-  /* DEMO MODE */
   demoAnneal(tickers, params,
-    ({ step, epochs, T, E, bestE, trace }) => {
-      ui.stepOut.textContent = `${step} / ${epochs}`;
-      ui.scheduleFill.style.width = (100 * step / epochs).toFixed(1) + "%";
-      ui.tempOut.textContent = T.toFixed(4);
-      ui.energyOut.textContent = (E / Math.max(1, params.K)).toFixed(4);
-      ui.bestOut.textContent = bestE.toFixed(4);
-      drawTrace(trace);
+    ({ step, epochs, bestE, trace }) => {
+      state.trace = trace; state.best = bestE;
+      ui.best.textContent = fmt(bestE, 4);
+      ui.status.textContent = "step " + step + " of " + epochs;
+      paint();
     },
-    ({ selection, trace, cov, tickers: tk }) => {
+    ({ selection, cov, tickers: tk }) => {
       renderResults(selection, cov, tk, params);
-      setStatus("done", "ground state optimised");
-      ui.solveBtn.disabled = false;
-      running = false;
+      ui.status.textContent = "complete";
+      finish();
     });
 }
+ui.solve.addEventListener("click", solve);
+if (CONFIG.backendURL) $("dateRow").hidden = false;
 
-function reset() {
-  if (running) return;
-  ["sel", "ret", "vol", "sharpe", "hhi", "sector"].forEach(k => { ui.cards[k].textContent = "–"; });
-  ui.cards.sector.classList.remove("warn");
-  ui.sectorBars.innerHTML = '<p class="empty mono">awaiting solve</p>';
-  ui.assetRows.innerHTML = '<tr><td colspan="5" class="empty">awaiting solve</td></tr>';
-  ui.scheduleFill.style.width = "0%";
-  ui.stepOut.textContent = "0 / 0";
-  ui.tempOut.textContent = "–";
-  ui.energyOut.textContent = "–";
-  ui.bestOut.textContent = "–";
-  const ctx = ui.trace.getContext("2d");
-  ctx.clearRect(0, 0, ui.trace.width, ui.trace.height);
-  setStatus("", "idle");
+labels();
+REDRAW.push(paint);
+sizeWatch(ui.trace.parentElement);
+paint();
+if (typeof IntersectionObserver !== "undefined") {
+  const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { io.disconnect(); solve(); } }, { threshold: .2 });
+  io.observe(ui.trace);
 }
-
-ui.solveBtn.addEventListener("click", solve);
-ui.resetBtn.addEventListener("click", reset);
-
-/* mode badge */
-if (CONFIG.backendURL) {
-  ui.modeBadge.textContent = "production engine";
-  ui.modeBadge.classList.add("live");
-  ui.universeNote.textContent = "market data resolved by the production engine";
-}
-setStatus("", "idle");
-
-/* Repaint hook for the host page: the trace is drawn once when the
-   anneal finishes and then never again, so rotating a phone stretched
-   it and a colour-scheme change left it drawn in the old accent. */
-window.redrawApp = () => drawTrace(lastTrace);
-let traceResize;
-window.addEventListener("resize", () => {
-  clearTimeout(traceResize);
-  traceResize = setTimeout(() => drawTrace(lastTrace), 150);
-});

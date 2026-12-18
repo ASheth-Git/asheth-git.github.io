@@ -1,72 +1,74 @@
-# Alpesh SHETH
+# Alpesh Sheth, PhD
 
-**Ph.D. in Computational Condensed Matter Physics**
+Postdoctoral Research Associate, INMA (CSIC – Universidad de Zaragoza) · Lead Developer, [SQUAD](https://ml-qsim-squad.github.io)
 
-Zaragoza, Spain · [alpeshsheth.phy@gmail.com](mailto:alpeshsheth.phy@gmail.com)
+[alpeshsheth.phy@gmail.com](mailto:alpeshsheth.phy@gmail.com) · [asheth-git.github.io](https://asheth-git.github.io) · [LinkedIn](https://www.linkedin.com/in/alpesh-sheth/) · [Google Scholar](https://scholar.google.com/citations?user=TpDyu0AAAAAJ)
 
----
+Computational condensed matter physicist working on neural-network quantum states and quantum many-body methods. Lead developer of SQUAD (Scalable QUantum Ansätze with Deep learning), the neural-network wavefunction software of the project Machine Learning for Quantum Simulations with Rydberg Atoms (ML-QSIM) at the Instituto de Nanociencia y Materiales de Aragón (INMA). Doctoral research at the Université de Bordeaux showed that the infinite-layer nickelates require a two-band description, in which a second electronic band shapes the Fermi surface and the electronic instabilities.
 
-## Technical Skills
+## This repository
 
-* **Programming Languages**: Python, C++, Fortran, Julia, Bash scripting, MATLAB, LaTeX.
-* **Data Science & ML**: API Integration, Data Pipeline Automation, Predictive Modeling, Statistical Analysis.
-* **Simulation Methods**: Green's Functions, DMFT, Variational Monte Carlo, Neural-Network Quantum States, Tensor Networks, DFT (VASP, Quantum ESPRESSO), Molecular Dynamics (LAMMPS), Exact Diagonalization.
-* **Tools**: Git/GitHub, HPC (Slurm, OpenMP, MPI) environments, TRIQS, CP2K.
+The source of [asheth-git.github.io](https://asheth-git.github.io):
 
-## Experience
+| File | Content |
+|---|---|
+| `index.html` | Home page: research, publications, curriculum vitae, contact |
+| `simulations.html`, `simulations.js` | Six simulations computed in the web browser |
+| `portfolio.html`, `quantum-portfolio/app.js` | Quantum Portfolio, with illustrative data |
+| `main.js`, `plot.js`, `style.css` | Shared script, plotting layer and stylesheet |
+| `cv.tex` → `Alpesh_Sheth_CV.pdf` | Curriculum vitae; build with `xelatex cv.tex` (run twice) |
 
-### Postdoctoral Research Associate | INMA (CSIC – Universidad de Zaragoza), Zaragoza, Spain
+## Research positions
 
-*2026 – present*
+**Postdoctoral Research Associate** · Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza, Spain; Theory, Modelling and Simulation group (ATMOS) · 2026 – present
 
-* Machine learning for quantum many-body simulation within the ML-QSIM project (INMA node), ATMOS group.
-* Neural-network quantum states trained by variational Monte Carlo, with a focus on sampler quality and diagnostics.
+- Lead the development of [SQUAD](https://ml-qsim-squad.github.io), the neural-network quantum-state software of the ML-QSIM project.
+- Investigate how the quality of the Monte Carlo sampling controls the convergence of the variational energy, with exact diagonalisation as the reference for small systems.
 
-### Ph.D. Researcher | LOMA UMR-5798, CNRS, Bordeaux, France
+**Doctoral Researcher** · Laboratoire Ondes et Matière d'Aquitaine (LOMA), CNRS – Université de Bordeaux, France · Dec 2021 – Nov 2025
 
-*Dec 2021 – Nov 2025*
+- Developed two-band models that distinguish the electronic structure of the infinite-layer nickelates *R*NiO₂ from that of the cuprate superconductors.
+- Identified antiferromagnetic and charge-order tendencies driven by Fermi-surface nesting, and predicted that their wavevector moves continuously with doping and pressure.
+- Validated the models against published band structures from density functional theory (DFT) and angle-resolved photoemission spectroscopy (ARPES).
+- Developed and optimised simulation codes in Python and Fortran, with automated workflows on high-performance computing (HPC) clusters.
 
-* Developed and optimized Python/Fortran modules for quantum material simulation, utilizing HPC automation to cut compute time by ~35%.
-* Constructed effective multi-orbital models to distinguish the electronic physics of infinite-layer nickelates (RNiO₂) from high-Tc cuprates.
-* Designed scalable frameworks to validate theoretical predictions against experimental data for complex material properties.
-* Identified robust antiferromagnetic/charge-order tendencies driven by Fermi surface nesting.
+**Data Science Research Intern** · Uresearcher, Berlin, Germany · Jun 2022 – Nov 2022
 
-### Research Intern (Data Science) | Uresearcher, Berlin, Germany
+- Automated the extraction of data from public application programming interfaces (APIs), replacing manual pre-processing.
+- Applied machine-learning models to predict active compounds in drug-design datasets, and screened open molecular databases for candidate molecules.
 
-*Jun 2022 – Nov 2022*
+**Research Fellow** · The Maharaja Sayajirao University of Baroda, Vadodara, India · Apr 2020 – Nov 2021
 
-* Automated data extraction pipelines via APIs, reducing manual pre-processing workload by ~70%.
-* Applied predictive machine learning models to drug-design datasets, improving hit prediction accuracy by ~15%.
-* Mined open-source molecular databases to identify candidate molecules for targeted applications.
+- Modelled boron-based nanomaterials for radiation shielding with DFT and molecular dynamics.
+- Designed modular HPC workflows that processed more than twenty structural parameter sets.
 
-### Research Fellow | The M.S. University of Baroda, Gujarat, India
+**Research Intern** · Physical Research Laboratory, Ahmedabad, India · Jun 2018 – Nov 2021
 
-*Apr 2020 – Nov 2021*
-
-* Designed automated, modular workflows to process 20+ structural parameter sets via HPC resources, accelerating design cycles by ~50%.
-* Performed DFT and molecular dynamics (MD) simulations on boron-based nanomaterials to optimize structural properties for radiation shielding.
-* Modeled nanotube chirality and spatial configurations using Python automation.
-
-### Research Intern | Physical Research Laboratory, Gujarat, India
-
-*Jun 2018 – Nov 2021*
-
-* Simulated AC response of materials to calculate non-linear admittance, improving predictive reliability by ~40% compared to prior approaches.
-* Analyzed transport properties via density of states using second-order perturbation theory and Kubo formalism.
-* Determined critical size thresholds for superconducting nanoparticles to inform the design of magnetic sensor prototypes.
-
-## Projects
-
-* **Quantum-Inspired Portfolio Optimization**: Developed a Python module mapping financial portfolio problems to the Ising spin model and implemented global optimization algorithms inspired by quantum statistical mechanics.
-* **Electronic Properties of Graphene Heterostructures**: Calculated electronic properties of graphene-hBN twisted heterostructures using DFT and analyzed Moiré pattern effects (presented at ICAFMOD-2020).
+- Computed the non-linear alternating-current admittance of materials.
+- Analysed electronic transport with second-order perturbation theory and the Kubo formalism.
+- Determined the critical size of superconducting nanoparticles for magnetic sensors.
 
 ## Education
 
-* **Ph.D. in Material Science**, Université de Bordeaux, Bordeaux, France (2021–2025).
-* **Master of Science, Condensed Matter Physics**, The M.S. University of Baroda, Gujarat, India (2018–2020).
-* **Bachelor of Science, Physics**, The M.S. University of Baroda, Gujarat, India (2015–2018).
+- **PhD in Materials Science**, Université de Bordeaux, 2021 – 2025. Thesis: *Theoretical modelling of infinite-layer nickelates* ([HAL](https://theses.hal.science/tel-05502836)). Supervisor: S. Burdin. Defended on 4 November 2025.
+- **MSc in Condensed Matter Physics**, The Maharaja Sayajirao University of Baroda, 2018 – 2020.
+- **BSc in Physics**, The Maharaja Sayajirao University of Baroda, 2015 – 2018.
 
-## Selected Publications
+## Publications
 
-* **Alpesh SHETH**, et al. *"Emergence and tunability of Fermi-pocket and electronic instabilities in layered Nickelates."* Journal of Physics: Condensed Matter (2025). DOI: 10.1088/1361-648X/ada908.
-* Bharathiganesh Devanarayanan, Akariti Sharma, **Alpesh SHETH**, et al. *"Background for the Self Consistent Renormalisation (SCR) Theory."* arXiv:2108.12683 (2021).
+1. **A. Sheth**, C. Lacroix and S. Burdin, *Emergence and tunability of Fermi-pocket and electronic instabilities in layered Nickelates*, J. Phys.: Condens. Matter **37**, 125703 (2025). [doi:10.1088/1361-648X/ada908](https://doi.org/10.1088/1361-648X/ada908) · [arXiv:2407.16042](https://arxiv.org/abs/2407.16042)
+2. **A. Sheth**, *Theoretical modelling of infinite-layer nickelates*, doctoral thesis, Université de Bordeaux (2025). [HAL: tel-05502836](https://theses.hal.science/tel-05502836)
+3. B. Devanarayanan, A. Sharma, **A. Sheth** et al., *Background for the Self Consistent Renormalisation (SCR) Theory*, [arXiv:2108.12683](https://arxiv.org/abs/2108.12683) (2021).
+
+## Talks
+
+- Invited talk: *Modelling oxygen and rare-earth atomic impurities in nickelates*, WE-Heraeus Workshop on New Frontiers in Emergent Materials, International Institute of Physics (IIP), Natal, Brazil (2023). [Recording](https://www.youtube.com/live/tUv6uxbzKBw)
+- Contributed talk: *Twisted graphene–hexagonal boron nitride heterostructures from density functional theory*, International e-Conference on Advanced Functional Materials and Optoelectronic Devices (ICAFMOD), online (2020).
+
+## Skills
+
+- **Programming:** Python, C++, Fortran, Julia, Bash, MATLAB, LaTeX
+- **Many-body methods:** variational Monte Carlo, exact diagonalisation, dynamical mean-field theory, Green's functions, tensor networks, perturbation theory, Kubo formalism; TRIQS
+- **Electronic structure and molecular dynamics:** VASP, Quantum ESPRESSO, CP2K, LAMMPS
+- **Machine learning and data:** neural-network quantum states, predictive modelling, statistical analysis, data pipelines
+- **Computing:** HPC (Slurm, OpenMP, MPI), GPU computing, Git, workflow automation

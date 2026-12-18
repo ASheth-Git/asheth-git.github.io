@@ -20,16 +20,16 @@
 
 :root{
   /* ── surface and ink ─────────────────────────────────────────── */
-  --bg:#F6F7F7; --bg-2:#EEF0F1; --surface:#FFFFFF; --surface-2:#F2F4F4;
-  --ink:#0C0F10; --ink-2:#283034; --muted:#586268; --faint:#879297;
-  --line:rgba(12,15,16,.11); --line-2:rgba(12,15,16,.06);
-  --sink:rgba(14,15,17,.04);
-  --red:#C53D2B; --green:#1F7A4C;
+  --bg:#F5F8F9; --bg-2:#ECF1F3; --surface:#FFFFFF; --surface-2:#F0F4F6;
+  --ink:#14262E; --ink-2:#2A3B43; --muted:#586C74; --faint:#7A8D95;
+  --line:rgba(20,38,46,.12); --line-2:rgba(20,38,46,.07);
+  --sink:rgba(20,38,46,.04);
+  --red:#C8174F; --green:#12866A;
 
   /* the band colours of the site: Ni-blue carries every accent */
-  --accent:#0B7A72; --accent-2:#08605A; --accent-hot:#14A396;
-  --accent-soft:rgba(11,122,114,.08);
-  --ramp:linear-gradient(90deg,#0B7A72 0%,#7FC7BF 42%,#F6F7F7 62%,#C53D2B 100%);
+  --accent:#1F6FA8; --accent-2:#175A8A; --accent-hot:#2E86C4;
+  --accent-soft:rgba(31,111,168,.08);
+  --ramp:linear-gradient(90deg,#1F6FA8 0%,#9CC3DE 42%,#F5F8F9 62%,#C8174F 100%);
 
   /* ── type: the site's ramp, same clamps, nothing under 12px ──── */
   --ff-display:"Instrument Sans",system-ui,-apple-system,sans-serif;
@@ -52,14 +52,14 @@
 }
 
 html[data-theme="dark"]{
-  --bg:#0A0C0D; --bg-2:#0E1112; --surface:#121517; --surface-2:#181C1E;
-  --ink:#F3F6F7; --ink-2:#D2D9DC; --muted:#98A3A9; --faint:#6B767C;
-  --line:rgba(243,246,247,.13); --line-2:rgba(243,246,247,.07);
-  --sink:rgba(243,246,247,.045);
-  --accent:#33C9B8; --accent-2:#22A596; --accent-hot:#7FE3D7;
-  --accent-soft:rgba(51,201,184,.12);
-  --red:#FF7B68; --green:#4FBF88;
-  --ramp:linear-gradient(90deg,#33C9B8 0%,#7FE3D7 42%,#121517 62%,#FF7B68 100%);
+  --bg:#0F1A1F; --bg-2:#122026; --surface:#14232A; --surface-2:#1A2C34;
+  --ink:#E3EDF0; --ink-2:#C5D3D8; --muted:#9DB3BB; --faint:#6F858D;
+  --line:rgba(227,237,240,.13); --line-2:rgba(227,237,240,.07);
+  --sink:rgba(227,237,240,.05);
+  --accent:#72B6E2; --accent-2:#5AA1D2; --accent-hot:#9DCDEC;
+  --accent-soft:rgba(114,182,226,.12);
+  --red:#FF6B96; --green:#3CCBA4;
+  --ramp:linear-gradient(90deg,#72B6E2 0%,#9DCDEC 42%,#14232A 62%,#FF6B96 100%);
   color-scheme:dark;
 }
 
@@ -68,13 +68,13 @@ html[data-theme="dark"]{
    portfolio.html only ever writes an explicit theme. */
 @media(prefers-color-scheme:dark){
   html:not([data-theme="light"]){
-    --bg:#0A0C0D; --bg-2:#0E1112; --surface:#121517; --surface-2:#181C1E;
-    --ink:#F3F6F7; --ink-2:#D2D9DC; --muted:#98A3A9; --faint:#6B767C;
-    --line:rgba(243,246,247,.13); --line-2:rgba(243,246,247,.07);
-    --sink:rgba(243,246,247,.045);
-    --accent:#33C9B8; --accent-2:#22A596; --accent-hot:#7FE3D7;
-    --accent-soft:rgba(51,201,184,.12);
-    --red:#FF7B68; --green:#4FBF88;
+    --bg:#0F1A1F; --bg-2:#122026; --surface:#14232A; --surface-2:#1A2C34;
+    --ink:#E3EDF0; --ink-2:#C5D3D8; --muted:#9DB3BB; --faint:#6F858D;
+    --line:rgba(227,237,240,.13); --line-2:rgba(227,237,240,.07);
+    --sink:rgba(227,237,240,.05);
+    --accent:#72B6E2; --accent-2:#5AA1D2; --accent-hot:#9DCDEC;
+    --accent-soft:rgba(114,182,226,.12);
+    --red:#FF6B96; --green:#3CCBA4;
     color-scheme:dark;
   }
 }
@@ -292,3 +292,33 @@ input[type=range]:focus-visible::-webkit-slider-thumb{
   #sidebar,#topbar{display:none!important}
   body,.panel,.card,.physics-strip{background:#fff!important;color:#000!important}
 }
+
+/* ══ v4: one type family, the site's palette and target sizes ═════
+   The site uses one sans serif for interface text and keeps
+   monospace out of labels; the same applies here. Muted text is
+   darkened to pass 4.5:1, and every control is at least 44 px tall. */
+:root{--ff-mono:var(--ff-display);--faint:#5C7079}
+html[data-theme="dark"]{--faint:#8EA4AC}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--faint:#8EA4AC}}
+body{font-variant-numeric:tabular-nums}
+.brand::before{display:none}
+.brand{font-size:var(--t-small)}
+.mode-badge{background:transparent;border:0;padding:0;color:var(--muted);font-size:var(--t-label)}
+.topbar-status{font-size:var(--t-label)}
+.tgl{min-height:44px;padding:0 var(--s4);font-size:var(--t-small);color:var(--ink);font-family:var(--ff-display)}
+.chip{min-height:44px;letter-spacing:0;font-size:var(--t-small)}
+.rack-head{font-size:var(--t-label);color:var(--ink);font-weight:600}
+.rack-note,.sidebar-foot,.card-sub{font-size:var(--t-label)}
+.ctrl{font-size:var(--t-small)}
+#sidebar input[type=range]{height:44px}
+.date-row{flex-direction:column}
+.date-row input{width:100%}
+.physics-text{max-width:62ch}
+.foot-by a{display:inline-flex;align-items:center;min-height:44px}
+.foot-note{font-size:var(--t-label)}
+#topbar{background:var(--bg)}
+#universeInput,.date-row input{min-height:44px}
+.status-dot.running{animation:none}
+/* the data-source badge and the engine status are not shown; app.js
+   still writes to both elements, so they stay in the markup */
+.mode-badge,#engineStatus{display:none!important}

@@ -1,0 +1,5 @@
+.DS_Store
+Claude outputs/
+_preview-v6/
+*.patch
+*.bundle

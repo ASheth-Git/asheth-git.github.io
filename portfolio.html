@@ -1,56 +1,35 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quantum Portfolio · Alpesh SHETH, PhD</title>
-<meta name="description" content="Portfolio optimization as a ground-state problem: assets mapped onto an Ising Hamiltonian, solved by simulated annealing.">
+<meta name="description" content="Quantum Portfolio: portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
 <meta name="author" content="Alpesh Sheth">
 <link rel="canonical" href="https://asheth-git.github.io/portfolio.html">
-
-<!-- Link preview. og:image is an absolute URL and the file name is
-     versioned: Slack, LinkedIn, X and iMessage cache a preview against the
-     image URL, so a changed picture at an unchanged path keeps serving the
-     old card. A new name is what makes them refetch. -->
 <meta property="og:site_name" content="Alpesh Sheth">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://asheth-git.github.io/portfolio.html">
 <meta property="og:title" content="Quantum Portfolio · Alpesh Sheth, PhD">
-<meta property="og:description" content="Portfolio selection solved as an Ising ground state: assets mapped onto a spin Hamiltonian and annealed, scored against the proven optimum.">
+<meta property="og:description" content="Portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
 <meta property="og:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
-<meta property="og:image:secure_url" content="https://asheth-git.github.io/assets/og-banner-v3.png">
-<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Alpesh Sheth, PhD — computational condensed matter physics">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quantum Portfolio · Alpesh Sheth, PhD">
-<meta name="twitter:description" content="Portfolio selection solved as an Ising ground state: assets mapped onto a spin Hamiltonian and annealed, scored against the proven optimum.">
 <meta name="twitter:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
-<meta name="twitter:image:alt" content="Alpesh Sheth, PhD — computational condensed matter physics">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
-<link rel="stylesheet" href="quantum-portfolio/app.css">
-<link rel="stylesheet" href="portfolio-skin.css">
-<script>
-  /* theme resolved before first paint so the scheme never flashes.
-     Dark is the default: the plates are emissive figures — spectral
-     weight, a spin lattice, an annealing trace — and they carry more
-     contrast on ink than on paper. Light stays one click away and is
-     remembered once chosen. */
-  (function () {
-    var s = null;
-    try { s = localStorage.getItem("as-theme"); } catch (e) {}
-    document.documentElement.dataset.theme = s || "dark";
-  })();
-</script>
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230A0C0D'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%2333C9B8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23FF7B68'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23F6F7F7'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%230B7A72' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23C53D2B'/&gt;&lt;/svg&gt;">
 
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});if(window.glueMath)glueMath();"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230F1A1F'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%2372B6E2' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23FF6B96'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23F5F8F9'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231F6FA8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%23C8174F'/&gt;&lt;/svg&gt;">
+<script>
+  (function(){var s=null;try{s=localStorage.getItem("as-theme")}catch(e){}
+    document.documentElement.dataset.theme = s || "dark";})();
+</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-48Y9CGCCEE"></script>
@@ -63,269 +42,127 @@
 </head>
 <body>
 
-<!-- ============================================================ -->
-<!-- TOP BAR                                                      -->
-<!-- ============================================================ -->
-<header id="topbar">
-  <span class="brand mono">QUANTUM&nbsp;PORTFOLIO</span>
-  <span class="mode-badge mono" id="modeBadge">demo data</span>
-  <span class="topbar-status mono" id="engineStatus">
-    <span class="status-dot" id="statusDot"></span><span id="statusText">idle</span>
-  </span>
-  <button class="tgl mono" id="themeBtn" type="button"
-          aria-label="Toggle colour scheme">Light</button>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="index.html">Alpesh SHETH, PhD</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="index.html#cv">CV</a></li>
+        <li><a href="simulations.html" aria-current="page">Simulations</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="tgl" id="themeBtn" type="button">Light theme</button>
+  </div>
 </header>
 
-<div id="layout">
+<main id="main" tabindex="-1">
 
-<!-- ============================================================ -->
-<!-- SIDEBAR — instrument rack                                    -->
-<!-- ============================================================ -->
-<aside id="sidebar" class="mono">
-
-  <section class="rack">
-    <div class="rack-head">1 · Preset</div>
-    <div class="chip-row" id="presetRow">
-      <button class="chip active" data-preset="balanced">Balanced</button>
-      <button class="chip" data-preset="growth">Growth</button>
-      <button class="chip" data-preset="conservative">Conservative</button>
-      <button class="chip" data-preset="custom">Custom</button>
-    </div>
-  </section>
-
-  <section class="rack">
-    <div class="rack-head">2 · Asset universe</div>
-    <textarea id="universeInput" rows="3" spellcheck="false">AAPL, TSLA, MSFT, PFE, XOM, V, JNJ, AMZN, JPM, NVDA</textarea>
-    <div class="rack-note" id="universeNote">demo snapshot · live data feed available in production mode</div>
-  </section>
-
-  <section class="rack">
-    <div class="rack-head">3 · Date range</div>
-    <div class="date-row">
-      <input type="date" id="dateFrom" value="2024-01-01">
-      <input type="date" id="dateTo" value="2024-12-31">
-    </div>
-  </section>
-
-  <section class="rack">
-    <div class="rack-head">4 · Hamiltonian parameters</div>
-    <div class="ctrl">
-      <label for="kSlider">target assets \(K\)</label>
-      <input type="range" id="kSlider" min="2" max="10" step="1" value="5">
-      <output id="kOut">5</output>
-    </div>
-    <div class="ctrl">
-      <label for="sectorSlider">max sector exposure</label>
-      <input type="range" id="sectorSlider" min="20" max="100" step="5" value="40">
-      <output id="sectorOut">40%</output>
-    </div>
-    <div class="ctrl">
-      <label for="lambdaSlider">risk aversion \(\lambda\)</label>
-      <input type="range" id="lambdaSlider" min="0" max="1" step="0.05" value="0.5">
-      <output id="lambdaOut">0.50</output>
-    </div>
-    <div class="ctrl">
-      <label for="epochSlider">annealing epochs</label>
-      <input type="range" id="epochSlider" min="100" max="2000" step="100" value="1000">
-      <output id="epochOut">1000</output>
-    </div>
-  </section>
-
-  <button class="btn btn-primary" id="solveBtn">Solve portfolio</button>
-  <button class="btn btn-ghost" id="resetBtn">Reset</button>
-
-  <div class="sidebar-foot">Ising solver · demo build</div>
-</aside>
-
-<!-- ============================================================ -->
-<!-- MAIN                                                         -->
-<!-- ============================================================ -->
-<main id="main">
-
-  <!-- physics strip: what is actually happening -->
-  <section class="physics-strip">
-    <p class="physics-eq">
-      \(\displaystyle H(\mathbf{s}) \;=\; -\sum_i h_i s_i \;+\; \lambda \sum_{i&lt;j} J_{ij}\, s_i s_j \;+\; H_{\mathrm{constraints}}\)
-    </p>
-    <p class="physics-text">
-      Each asset is a spin \(s_i \in \{0,1\}\): held or not held. Expected returns enter as local
-      fields \(h_i\), the covariance matrix as pair couplings \(J_{ij}\), and portfolio rules
-      (cardinality, sector exposure) as constraint terms. The optimal portfolio is the ground
-      state of this Hamiltonian, located by simulated annealing: the system is cooled through a
-      temperature schedule while the variational free energy is tracked. The constraint encoding
-      and schedule used by the production engine are proprietary.
-    </p>
-  </section>
-
-  <!-- metric cards -->
-  <section class="cards" id="cards">
-    <div class="card"><div class="card-label mono">Selected</div><div class="card-value mono" id="mSelected">–</div><div class="card-sub mono">of universe</div></div>
-    <div class="card"><div class="card-label mono">Expected return</div><div class="card-value mono" id="mReturn">–</div><div class="card-sub mono">annualized proxy</div></div>
-    <div class="card"><div class="card-label mono">Volatility</div><div class="card-value mono" id="mVol">–</div><div class="card-sub mono">annualized risk</div></div>
-    <div class="card"><div class="card-label mono">Sharpe proxy</div><div class="card-value mono" id="mSharpe">–</div><div class="card-sub mono">return / risk</div></div>
-    <div class="card"><div class="card-label mono">Diversification</div><div class="card-value mono" id="mHHI">–</div><div class="card-sub mono">1 − HHI</div></div>
-    <div class="card"><div class="card-label mono">Max sector</div><div class="card-value mono" id="mSector">–</div><div class="card-sub mono">exposure</div></div>
-  </section>
-
-  <!-- annealing dynamics -->
-  <section class="panel">
-    <div class="panel-bar">
-      <span class="panel-title mono">Annealing dynamics</span>
-      <span class="panel-read mono">T-schedule <output id="stepOut">0 / 0</output></span>
-    </div>
-    <div class="schedule-track"><div class="schedule-fill" id="scheduleFill"></div></div>
-    <div class="trace-reads mono">
-      <span>temperature <output id="tempOut">–</output></span>
-      <span>energy per asset <output id="energyOut">–</output></span>
-      <span class="read-best">best found <output id="bestOut">–</output></span>
-    </div>
-    <canvas id="traceCanvas" height="130" aria-label="Energy trace during annealing"></canvas>
-  </section>
-
-  <!-- allocation row -->
-  <div class="panel-row">
-    <section class="panel">
-      <div class="panel-bar"><span class="panel-title mono">Sector allocation</span></div>
-      <div id="sectorBars" class="bars"><p class="empty mono">awaiting solve</p></div>
-    </section>
-    <section class="panel">
-      <div class="panel-bar"><span class="panel-title mono">Selected assets</span></div>
-      <div id="assetTableWrap">
-        <table id="assetTable" class="mono">
-          <thead><tr><th>ticker</th><th>company</th><th>sector</th><th class="num">return</th><th class="num">weight</th></tr></thead>
-          <tbody id="assetRows"><tr><td colspan="5" class="empty">awaiting solve</td></tr></tbody>
-        </table>
-      </div>
-    </section>
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="simulations.html#portfolio">Simulations</a> / Quantum Portfolio</p>
+    <h1>Quantum Portfolio</h1>
+    <p class="lead">Quantum Portfolio applies the Ising formulation of portfolio selection in <a href="simulations.html#portfolio">Simulation&nbsp;4</a> to ten listed stocks, with constraints on the number of holdings and on the share of each sector. The expected returns and covariances used here are illustrative values, not market data.</p>
   </div>
+</section>
 
-  <footer id="appfoot" class="mono">
-    <span class="foot-by">Engineered by <a href="https://asheth-git.github.io">Alpesh SHETH, PhD</a></span>
-    <span class="foot-note">
-      Physics core: Ising-mapped portfolio selection, simulated annealing ·
-      demo mode runs a textbook single-flip annealer on bundled snapshot data ·
-      production engine and constraint encoding proprietary
-    </span>
-  </footer>
+<section class="sec sim" id="optimiser" aria-labelledby="opt-h">
+  <div class="wrap">
+    <h2 id="opt-h" class="vh">Optimisation</h2>
+    <figure class="fig" aria-labelledby="qp-cap">
+      <div class="fig-ctrls">
+        <div class="ctrl"><label for="kSlider">Number of holdings \(K\)</label><output id="kOut" for="kSlider">5</output>
+          <input type="range" id="kSlider" min="2" max="10" step="1" value="5"></div>
+        <div class="ctrl"><label for="sectorSlider">Maximum sector share</label><output id="sectorOut" for="sectorSlider">40&nbsp;%</output>
+          <input type="range" id="sectorSlider" min="20" max="100" step="5" value="40"></div>
+        <div class="ctrl"><label for="lambdaSlider">Risk aversion \(\lambda\)</label><output id="lambdaOut" for="lambdaSlider">0.50</output>
+          <input type="range" id="lambdaSlider" min="0" max="1" step="0.05" value="0.5"></div>
+        <div class="ctrl"><label for="epochSlider">Metropolis steps</label><output id="epochOut" for="epochSlider">1000</output>
+          <input type="range" id="epochSlider" min="100" max="2000" step="100" value="1000"></div>
+      </div>
+      <div class="fig-ctrls fig-ctrls-2">
+        <fieldset class="presets">
+          <legend>Parameter set</legend>
+          <div class="seg" role="group">
+            <button type="button" class="ghost" data-preset="balanced" aria-pressed="true">Balanced</button>
+            <button type="button" class="ghost" data-preset="growth" aria-pressed="false">Growth</button>
+            <button type="button" class="ghost" data-preset="conservative" aria-pressed="false">Conservative</button>
+          </div>
+        </fieldset>
+        <div class="ctrl-act"><button type="button" id="solveBtn">Optimise portfolio</button></div>
+        <div class="dates" id="dateRow" hidden>
+          <label for="dateFrom">From</label><input type="date" id="dateFrom" value="2024-01-01">
+          <label for="dateTo">To</label><input type="date" id="dateTo" value="2024-12-31">
+        </div>
+      </div>
+      <fieldset class="universe">
+        <legend>Assets</legend>
+        <div class="assets">
+          <label class="asset"><input type="checkbox" name="asset" value="AAPL" checked><span class="tk">AAPL</span><span class="nm">Apple</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="TSLA" checked><span class="tk">TSLA</span><span class="nm">Tesla</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="MSFT" checked><span class="tk">MSFT</span><span class="nm">Microsoft</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="PFE" checked><span class="tk">PFE</span><span class="nm">Pfizer</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="XOM" checked><span class="tk">XOM</span><span class="nm">Exxon Mobil</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="V" checked><span class="tk">V</span><span class="nm">Visa</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="JNJ" checked><span class="tk">JNJ</span><span class="nm">Johnson &amp; Johnson</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="AMZN" checked><span class="tk">AMZN</span><span class="nm">Amazon</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="JPM" checked><span class="tk">JPM</span><span class="nm">JPMorgan Chase</span></label>
+          <label class="asset"><input type="checkbox" name="asset" value="NVDA" checked><span class="tk">NVDA</span><span class="nm">Nvidia</span></label>
+        </div>
+      </fieldset>
+      <div class="fig-plots">
+        <div class="plot" data-label="a">
+          <canvas class="base" id="traceCanvas" role="img" aria-label="Energy of the current portfolio against Metropolis step"></canvas>
+        </div>
+        <div class="plot" data-label="b">
+          <canvas class="base" id="sectorCanvas" role="img" aria-label="Sector weights of the optimised portfolio"></canvas>
+        </div>
+      </div>
+      <dl class="fig-results" aria-live="polite">
+        <div><dt>Assets held</dt><dd id="mSelected">—</dd></div>
+        <div><dt>Expected return</dt><dd id="mReturn">—</dd></div>
+        <div><dt>Volatility</dt><dd id="mVol">—</dd></div>
+        <div><dt>Return-to-volatility ratio</dt><dd id="mSharpe">—</dd></div>
+        <div><dt>Sector diversification \(1 - H\)</dt><dd id="mHHI">—</dd></div>
+        <div><dt>Largest sector weight</dt><dd id="mSector">—</dd></div>
+        <div><dt>Lowest energy found</dt><dd id="bestOut">—</dd></div>
+        <div><dt>Status</dt><dd id="statusText">—</dd></div>
+      </dl>
+      <figcaption id="qp-cap"><b>Figure 1.</b> (a) Energy of the current portfolio during annealing; the upper axis gives the temperature and the dashed line the lowest energy found. (b) Sector weights of the optimised, equally weighted portfolio; the dashed line is the maximum sector share.</figcaption>
+    </figure>
 
+    <h3 class="sub-h">Optimised portfolio</h3>
+    <div class="tablewrap">
+      <table class="data" id="assetTable">
+        <thead><tr><th scope="col">Ticker</th><th scope="col">Company</th><th scope="col">Sector</th><th scope="col" class="num">Expected return</th><th scope="col" class="num">Weight</th></tr></thead>
+        <tbody id="assetRows"><tr><td colspan="5" class="empty">No portfolio has been optimised yet.</td></tr></tbody>
+      </table>
+    </div>
+
+    <details class="model">
+      <summary>Model and numerics</summary>
+      <p>Each asset \(i\) carries a variable \(x_i \in \{0,1\}\) that indicates whether it is held. The energy of a portfolio is
+      <span class="eqd">\(\displaystyle E(\mathbf x) = -\sum_i h_i x_i + \frac{\kappa\lambda}{2} \sum_{i,j} C_{ij}\, x_i x_j + A\Bigl(\sum_i x_i - K\Bigr)^{\!2} + B \sum_s \max(0,\, n_s - n_\mathrm{max})^2,\)</span>
+      where \(h_i\) is the expected annual return of asset \(i\), \(C\) is the covariance matrix of the annual returns, \(\lambda\) is the risk aversion with scale factor \(\kappa = 5\), \(K\) is the number of holdings, \(n_s\) is the number of holdings in sector \(s\), and \(n_\mathrm{max}\) is the largest number allowed by the maximum sector share; the penalty strengths are \(A = B = 0.8\). The covariance matrix combines volatilities between 0.22 and 0.50, which increase with the magnitude of the expected return, with correlations of about 0.55 within a sector and 0.22 between sectors. The energy is minimised by single-flip Metropolis sampling, in which one asset is added or removed per step, while the temperature decreases geometrically from 1 to 0.005; the lowest-energy portfolio visited is reported. All metrics refer to equal weights \(1/K\): the volatility is \(\sqrt{\mathbf w^\mathsf{T} C\, \mathbf w}\), the return-to-volatility ratio is the Sharpe ratio for a risk-free rate of zero, and \(H = \sum_s w_s^2\) is the Herfindahl–Hirschman index of the sector weights \(w_s\).</p>
+    </details>
+  </div>
+</section>
 </main>
-</div>
 
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Alpesh Sheth</span>
+    <span><a href="simulations.html">Simulations</a></span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="plot.js"></script>
 <script src="quantum-portfolio/app.js"></script>
-<script>
-/* ══ site integration ═══════════════════════════════════════════════
-   Everything here is presentation glue between the instrument and the
-   page that hosts it. The solver in app.js is untouched. */
-(function () {
-  "use strict";
-  var root = document.documentElement;
-
-  /* ── 1. slider fill ──────────────────────────────────────────────
-     WebKit has no ::-moz-range-progress equivalent, so the travelled
-     part of the track is a gradient stop the skin reads from --fill.
-     Firefox paints its own progress element and ignores this. */
-  var ranges = [].slice.call(document.querySelectorAll('input[type="range"]'));
-  function paint(el) {
-    var min = +el.min || 0;
-    var max = el.max === "" ? 100 : +el.max;
-    var span = max - min;
-    el.style.setProperty("--fill", span ? ((+el.value - min) / span).toFixed(4) : 0);
-  }
-  ranges.forEach(function (el) {
-    paint(el);
-    el.addEventListener("input", function () { paint(el); });
-    /* the app resets sliders programmatically, which fires no input
-       event — repaint on change too, and after a reset click */
-    el.addEventListener("change", function () { paint(el); });
-  });
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("#resetBtn"))
-      requestAnimationFrame(function () { ranges.forEach(paint); });
-  });
-
-  /* ── 2. theme ────────────────────────────────────────────────────
-     The instrument opens inside an iframe on the site. It reads the
-     stored scheme once at boot (see the head), but the visitor can
-     toggle the site's theme while the window is open, and an iframe
-     gets no notification of that: it is a separate document with its
-     own <html>. Two channels cover both cases —
-
-       postMessage : the parent tells us directly, same tab.
-       storage     : another tab changed the choice; this fires in
-                     every OTHER document sharing the origin.
-
-     Both funnel into one applier so the app can never end up showing
-     a scheme the site is not showing. */
-  var btn = document.getElementById("themeBtn");
-  function label() {
-    if (btn) btn.textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
-  }
-  label();
-
-  function applyTheme(next, broadcast) {
-    if (next !== "light" && next !== "dark") return;
-    if (root.dataset.theme === next) { label(); return; }
-    root.classList.add("theme-swap");
-    root.dataset.theme = next;
-    label();
-    /* The trace is a canvas whose stroke is read from CSS, so it holds
-       the old accent until something repaints it. It is drawn once when
-       an anneal finishes and never again — which is exactly why the app
-       looked like it had not followed the site. */
-    if (typeof window.redrawApp === "function") { try { window.redrawApp(); } catch (e) {} }
-    void root.offsetWidth;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { root.classList.remove("theme-swap"); });
-    });
-    if (broadcast) {
-      try { localStorage.setItem("as-theme", next); } catch (e) {}
-      if (window.parent !== window) {
-        try { window.parent.postMessage({ type: "as-theme", theme: next }, "*"); } catch (e) {}
-      }
-    }
-  }
-
-  /* The app carries its own toggle. Opened standalone it is the only
-     control there is; opened in the site's window it is a second one,
-     and the two stay in step because every change goes through
-     applyTheme and is echoed to the other document. */
-  if (btn) btn.addEventListener("click", function () {
-    applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
-  });
-
-  window.addEventListener("message", function (e) {
-    /* Only the document that framed us may set the scheme, and the only
-       thing it is allowed to say is which of two schemes to show. */
-    if (e.source !== window.parent) return;
-    var d = e.data;
-    if (!d || typeof d !== "object" || d.type !== "as-theme") return;
-    applyTheme(d.theme, false);
-  });
-
-  window.addEventListener("storage", function (e) {
-    if (e.key === "as-theme") applyTheme(e.newValue, false);
-  });
-
-  /* Ask on arrival, and again whenever this document is revealed or
-     restored from the back/forward cache: the frame can be created while
-     hidden, and a request answered into a hidden frame is easy to miss.
-     Re-reading the stored value costs nothing and closes the gap. */
-  function resync() {
-    var stored = null;
-    try { stored = localStorage.getItem("as-theme"); } catch (e) {}
-    if (stored) applyTheme(stored, false);
-    if (window.parent !== window) {
-      try { window.parent.postMessage({ type: "as-theme-request" }, "*"); } catch (e) {}
-    }
-  }
-  resync();
-  window.addEventListener("pageshow", resync);
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) resync();
-  });
-})();
-</script>
-
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "58e89f8f1438432b83573861b438fc01"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
