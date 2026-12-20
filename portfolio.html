@@ -1,34 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head>
+<html lang="en-GB" data-theme="dark"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfolio selection with sector limits · Alpesh SHETH, PhD</title>
 <meta name="description" content="Portfolio selection with sector limits: portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
 <meta name="author" content="Alpesh Sheth">
+<meta name="theme-color" content="#0B0E13">
+<meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://asheth-git.github.io/portfolio.html">
-<meta property="og:site_name" content="Alpesh Sheth">
+
+<!-- Link preview. The image URL carries a version (v4): Slack, LinkedIn, X
+     and iMessage cache a preview against the image URL, so a changed card
+     needs a new file name. Cards are rendered by tools/make_cards.py. -->
+<meta property="og:site_name" content="Alpesh SHETH, PhD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://asheth-git.github.io/portfolio.html">
-<meta property="og:title" content="Portfolio selection with sector limits · Alpesh Sheth, PhD">
+<meta property="og:title" content="Portfolio selection with sector limits · Alpesh SHETH, PhD">
 <meta property="og:description" content="Portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
-<meta property="og:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
+<meta property="og:image" content="https://asheth-git.github.io/assets/og-simulations-v4.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alpesh Sheth, PhD — computational condensed-matter physics">
+<meta property="og:image:alt" content="Simulations by Alpesh SHETH, PhD. Moiré superlattice of Simulation 5 at a twist angle of 6°.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
+<meta name="twitter:title" content="Portfolio selection with sector limits · Alpesh SHETH, PhD">
+<meta name="twitter:description" content="Portfolio selection written as an Ising model with constraints on the number of holdings and on sector exposure, minimised by simulated annealing.">
+<meta name="twitter:image" content="https://asheth-git.github.io/assets/og-simulations-v4.png">
+<meta name="twitter:image:alt" content="Simulations by Alpesh SHETH, PhD. Moiré superlattice of Simulation 5 at a twist angle of 6°.">
 
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fira-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});if(window.glueMath)glueMath();"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230B0E13'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%236FA6FF' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%233CC9A4'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23FFFFFF'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231E5FD8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%230A7C62'/&gt;&lt;/svg&gt;">
 <script>
   (function(){var s=null;try{s=localStorage.getItem("as-theme")}catch(e){}
-    document.documentElement.dataset.theme = s || "dark";})();
+    var t = s || "dark", m = document.querySelector('meta[name="theme-color"]');
+    document.documentElement.dataset.theme = t;
+    /* the browser's own bar takes the colour of the page */
+    if (m) m.content = t === "dark" ? "#0B0E13" : "#FFFFFF";})();
 </script>
 
 <!-- Google Analytics -->
@@ -157,7 +174,7 @@
 <footer class="site-foot">
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> Alpesh Sheth</span>
-    <span><a href="simulations.html">Simulations</a></span>
+    <span>Last updated <time datetime="2026-12-20">20 December 2026</time></span>
   </div>
 </footer>
 

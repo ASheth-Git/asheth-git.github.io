@@ -1,33 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head>
+<html lang="en-GB" data-theme="dark"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Alpesh SHETH, PhD · Computational Condensed-Matter Physics</title>
+<title>Alpesh SHETH, PhD · Computational condensed-matter physicist</title>
 <meta name="description" content="Alpesh Sheth is a postdoctoral researcher at INMA (CSIC – Universidad de Zaragoza) and lead developer of SQUAD. His work uses computational approaches to investigate quantum many-body systems and the electronic properties of quantum materials.">
 <meta name="author" content="Alpesh Sheth">
+<meta name="theme-color" content="#0B0E13">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="p0k6a-GRjVV9wR7NRgIxQS4kTclWTeTBIoito35zD_k">
 <link rel="canonical" href="https://asheth-git.github.io/">
 
-<!-- Link preview. og:image is an absolute, versioned URL: Slack, LinkedIn,
-     X and iMessage cache a preview against the image URL. -->
-<meta property="og:site_name" content="Alpesh Sheth">
+<!-- Link preview. The image URL carries a version (v4): Slack, LinkedIn, X
+     and iMessage cache a preview against the image URL, so a changed card
+     needs a new file name. Cards are rendered by tools/make_cards.py. -->
+<meta property="og:site_name" content="Alpesh SHETH, PhD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://asheth-git.github.io/">
-<meta property="og:title" content="Alpesh Sheth, PhD · Computational Condensed-Matter Physics">
-<meta property="og:description" content="Postdoctoral researcher at INMA, Zaragoza, and lead developer of SQUAD. Research in computational approaches to quantum many-body systems and the electronic properties of quantum materials, with interactive simulations.">
-<meta property="og:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
-<meta property="og:image:secure_url" content="https://asheth-git.github.io/assets/og-banner-v3.png">
+<meta property="og:title" content="Alpesh SHETH, PhD · Computational condensed-matter physicist">
+<meta property="og:description" content="Postdoctoral Research Associate at INMA, Zaragoza, and lead developer of SQUAD. Computational approaches to quantum many-body systems and the electronic properties of quantum materials, with six interactive simulations.">
+<meta property="og:image" content="https://asheth-git.github.io/assets/og-home-v4.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alpesh Sheth, PhD — computational condensed-matter physics">
+<meta property="og:image:alt" content="Alpesh SHETH, PhD, computational condensed-matter physicist. Fermi surface of Simulation 1 at a Fermi level of −0.20 eV.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Alpesh Sheth, PhD · Computational Condensed-Matter Physics">
-<meta name="twitter:description" content="Postdoctoral researcher at INMA, Zaragoza, and lead developer of SQUAD. Research in computational approaches to quantum many-body systems and the electronic properties of quantum materials.">
-<meta name="twitter:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
-<meta name="twitter:image:alt" content="Alpesh Sheth, PhD — computational condensed-matter physics">
+<meta name="twitter:title" content="Alpesh SHETH, PhD · Computational condensed-matter physicist">
+<meta name="twitter:description" content="Postdoctoral Research Associate at INMA, Zaragoza, and lead developer of SQUAD. Computational approaches to quantum many-body systems and the electronic properties of quantum materials, with six interactive simulations.">
+<meta name="twitter:image" content="https://asheth-git.github.io/assets/og-home-v4.png">
+<meta name="twitter:image:alt" content="Alpesh SHETH, PhD, computational condensed-matter physicist. Fermi surface of Simulation 1 at a Fermi level of −0.20 eV.">
 
 <script type="application/ld+json">
 {
@@ -46,7 +48,7 @@
     "https://theses.hal.science/tel-05502836"
   ],
   "knowsAbout": [
-    "Computational Condensed Matter Physics","Many-Body Theory","Quantum Materials",
+    "Computational Condensed-Matter Physics","Many-Body Theory","Quantum Materials",
     "Infinite-Layer Nickelates","Scientific Machine Learning","Monte Carlo Simulation",
     "Neural-Network Quantum States","Variational Monte Carlo"
   ]
@@ -82,15 +84,22 @@
 }
 </script>
 
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fira-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230B0E13'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%236FA6FF' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%233CC9A4'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23FFFFFF'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231E5FD8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%230A7C62'/&gt;&lt;/svg&gt;">
 <script>
   /* Theme resolved before first paint, so the scheme never flashes.
      Dark is the default; a chosen theme is remembered. */
   (function(){var s=null;try{s=localStorage.getItem("as-theme")}catch(e){}
-    document.documentElement.dataset.theme = s || "dark";})();
+    var t = s || "dark", m = document.querySelector('meta[name="theme-color"]');
+    document.documentElement.dataset.theme = t;
+    /* the browser's own bar takes the colour of the page */
+    if (m) m.content = t === "dark" ? "#0B0E13" : "#FFFFFF";})();
   /* Links shared before the redesign used numbered anchors (#s1 … #s11);
      send each to the section that now holds its content. */
   (function(){var m={s1:"#research",s2:"simulations.html#fermi",s3:"simulations.html#susceptibility",
@@ -177,7 +186,7 @@
         <p>By varying the model parameters, I explored qualitatively how changes associated with doping and pressure can modify the electronic structure. I also developed a six-band extension of the framework for the perovskite <i>R</i>NiO<sub>3</sub> family.</p>
         <p>Within the two-orbital model, the maxima of the bare Lindhard susceptibility shift as the parameters are varied. They identify wavevectors at which the non-interacting particle–hole response is enhanced, suggesting candidate wavevectors for charge- or spin-ordering tendencies. These provide hypotheses that can be tested by scattering experiments; whether an ordered phase develops also depends on interaction effects beyond this calculation.</p>
         <p><a href="simulations.html#fermi">Simulations&nbsp;1–3</a> visualise the Fermi surface of a compact two-band version of the two-orbital model and its bare Lindhard susceptibility.</p>
-        <p class="note">Doctoral supervisor: Sébastien Burdin, Laboratoire Ondes et Matière d'Aquitaine (LOMA), <span class="nw">CNRS – Université de Bordeaux</span>. Defended on 4&nbsp;November&nbsp;2025.</p>
+        <p class="note">Doctoral supervisor: Sébastien Burdin, Laboratoire Ondes et Matière d’Aquitaine (LOMA), <span class="nw">CNRS – Université de Bordeaux</span>. Defended on 4&nbsp;November&nbsp;2025.</p>
         <ul class="refs">
           <li><a href="https://doi.org/10.1088/1361-648X/ada908">Article: J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></li>
           <li><a href="https://arxiv.org/abs/2407.16042">Preprint: arXiv:2407.16042</a></li>
@@ -287,7 +296,7 @@
         <p class="entry-key"><span>2021&nbsp;– 2025</span></p>
         <div>
           <p class="entry-title">Doctoral Researcher</p>
-          <p class="entry-sub">Laboratoire Ondes et Matière d'Aquitaine (LOMA), <span class="nw">CNRS – Université de Bordeaux</span>, France</p>
+          <p class="entry-sub">Laboratoire Ondes et Matière d’Aquitaine (LOMA), <span class="nw">CNRS – Université de Bordeaux</span>, France</p>
           <p class="entry-text">Developed an orbital-resolved modelling framework and an effective two-orbital model for layered nickelates, using parameters informed by published density functional theory (DFT) calculations. Investigated the emergence and tunability of an additional Fermi-surface pocket, and calculated the bare Lindhard susceptibility to identify candidate wavevectors for charge- or spin-ordering tendencies.</p>
         </div>
       </li>
@@ -345,7 +354,7 @@
     <h3 class="sub-h">Skills</h3>
     <dl class="skills">
       <div><dt>Programming</dt><dd>Python, C++, Fortran, Julia, Bash, MATLAB and LaTeX</dd></div>
-      <div><dt>Many-body and response methods</dt><dd>Variational Monte Carlo, exact diagonalisation, dynamical mean-field theory, Green's-function methods, tensor-network methods, perturbation theory and the Kubo formalism; TRIQS</dd></div>
+      <div><dt>Many-body and response methods</dt><dd>Variational Monte Carlo, exact diagonalisation, dynamical mean-field theory, Green’s-function methods, tensor-network methods, perturbation theory and the Kubo formalism; TRIQS</dd></div>
       <div><dt>Electronic-structure calculations and atomistic simulation</dt><dd>VASP, Quantum ESPRESSO and CP2K; LAMMPS</dd></div>
       <div><dt>Machine learning and data analysis</dt><dd>Neural-network quantum states, predictive modelling, statistical analysis and data pipelines</dd></div>
       <div><dt>Computing</dt><dd>HPC (Slurm, OpenMP, MPI), GPU computing, Git and workflow automation</dd></div>
@@ -367,7 +376,7 @@
       <li><a href="simulations.html#susceptibility"><span class="sim-name"><span class="sim-no">3</span><span>Electronic susceptibility</span></span><span class="sim-claim">The maximum of the bare Lindhard susceptibility shifts from (π,&nbsp;0) towards (π,&nbsp;π) as the Fermi level rises.</span></a></li>
       <li><a href="simulations.html#portfolio"><span class="sim-name"><span class="sim-no">4</span><span>Portfolio selection</span></span><span class="sim-claim">Classical simulated annealing selects a portfolio from ten assets using synthetic data; exhaustive enumeration provides the exact optimum for comparison.</span></a></li>
       <li><a href="simulations.html#moire"><span class="sim-name"><span class="sim-no">5</span><span>Moiré superlattice</span></span><span class="sim-claim">Two lattices rotated by a relative angle <i>θ</i> form a moiré pattern whose period approaches&nbsp;<i>a</i>/<i>θ</i> in the small-angle limit.</span></a></li>
-      <li><a href="simulations.html#ising"><span class="sim-name"><span class="sim-no">6</span><span>Two-dimensional Ising model</span></span><span class="sim-claim">The finite-system Monte Carlo magnetisation is compared with Onsager's exact zero-field, thermodynamic-limit result, which falls to zero at&nbsp;<i>T</i><sub>c</sub>.</span></a></li>
+      <li><a href="simulations.html#ising"><span class="sim-name"><span class="sim-no">6</span><span>Two-dimensional Ising model</span></span><span class="sim-claim">The finite-system Monte Carlo magnetisation is compared with Onsager’s exact zero-field, thermodynamic-limit result, which falls to zero at&nbsp;<i>T</i><sub>c</sub>.</span></a></li>
     </ol>
   </div>
 </section>
@@ -402,7 +411,7 @@
 <footer class="site-foot">
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> Alpesh Sheth</span>
-    <span>Last updated <time datetime="2026-12-18">18 December 2026</time></span>
+    <span>Last updated <time datetime="2026-12-20">20 December 2026</time></span>
   </div>
 </footer>
 

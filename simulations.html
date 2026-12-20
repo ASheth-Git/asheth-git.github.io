@@ -1,35 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head>
+<html lang="en-GB" data-theme="dark"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Simulations · Alpesh SHETH, PhD</title>
-<meta name="description" content="Six simulations computed in the web browser, each compared with an exact or published reference: the Fermi surface of a two-band model of the infinite-layer nickelates in two and three dimensions, its electronic susceptibility, portfolio selection as an Ising problem, moiré superlattices and the two-dimensional Ising model.">
+<meta name="description" content="Six simulations, each compared with an exact or published reference: the Fermi surface of a two-band nickelate model in two and three dimensions, its electronic susceptibility, portfolio selection, a moiré superlattice and the two-dimensional Ising model.">
 <meta name="author" content="Alpesh Sheth">
+<meta name="theme-color" content="#0B0E13">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://asheth-git.github.io/simulations.html">
-<meta property="og:site_name" content="Alpesh Sheth">
+
+<!-- Link preview. The image URL carries a version (v4): Slack, LinkedIn, X
+     and iMessage cache a preview against the image URL, so a changed card
+     needs a new file name. Cards are rendered by tools/make_cards.py. -->
+<meta property="og:site_name" content="Alpesh SHETH, PhD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://asheth-git.github.io/simulations.html">
-<meta property="og:title" content="Simulations · Alpesh Sheth, PhD">
-<meta property="og:description" content="Six simulations computed in the web browser: Fermi surface in two and three dimensions, electronic susceptibility, portfolio selection, moiré superlattice and the two-dimensional Ising model, each compared with an exact or published reference.">
-<meta property="og:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
+<meta property="og:title" content="Simulations · Alpesh SHETH, PhD">
+<meta property="og:description" content="Six simulations, each compared with an exact or published reference: the Fermi surface of a two-band nickelate model in two and three dimensions, its electronic susceptibility, portfolio selection, a moiré superlattice and the two-dimensional Ising model.">
+<meta property="og:image" content="https://asheth-git.github.io/assets/og-simulations-v4.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alpesh Sheth, PhD — computational condensed-matter physics">
+<meta property="og:image:alt" content="Simulations by Alpesh SHETH, PhD. Moiré superlattice of Simulation 5 at a twist angle of 6°.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://asheth-git.github.io/assets/og-banner-v3.png">
+<meta name="twitter:title" content="Simulations · Alpesh SHETH, PhD">
+<meta name="twitter:description" content="Six simulations, each compared with an exact or published reference: the Fermi surface of a two-band nickelate model in two and three dimensions, its electronic susceptibility, portfolio selection, a moiré superlattice and the two-dimensional Ising model.">
+<meta name="twitter:image" content="https://asheth-git.github.io/assets/og-simulations-v4.png">
+<meta name="twitter:image:alt" content="Simulations by Alpesh SHETH, PhD. Moiré superlattice of Simulation 5 at a twist angle of 6°.">
 
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fira-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});if(window.glueMath)glueMath();"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%230B0E13'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%236FA6FF' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%233CC9A4'/&gt;&lt;/svg&gt;" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%23FFFFFF'/&gt;&lt;circle cx='16' cy='16' r='7' fill='none' stroke='%231E5FD8' stroke-width='2'/&gt;&lt;circle cx='16' cy='16' r='2.5' fill='%230A7C62'/&gt;&lt;/svg&gt;">
 <script>
   (function(){var s=null;try{s=localStorage.getItem("as-theme")}catch(e){}
-    document.documentElement.dataset.theme = s || "dark";})();
+    var t = s || "dark", m = document.querySelector('meta[name="theme-color"]');
+    document.documentElement.dataset.theme = t;
+    /* the browser's own bar takes the colour of the page */
+    if (m) m.content = t === "dark" ? "#0B0E13" : "#FFFFFF";})();
 </script>
 
 <!-- Google Analytics -->
@@ -76,7 +93,7 @@
           <tr><td data-label="Simulation"><a href="#susceptibility"><span class="no">3</span><span>Electronic susceptibility</span></a></td><td data-label="Model">Bare Lindhard susceptibility of the two-band model</td><td data-label="Parameters">Fermi level, temperature</td><td data-label="Reference"><a href="https://doi.org/10.1088/1361-648X/ada908">J.&nbsp;Phys.: Condens.&nbsp;Matter&nbsp;37, 125703 (2025)</a></td></tr>
           <tr><td data-label="Simulation"><a href="#portfolio"><span class="no">4</span><span>Portfolio selection</span></a></td><td data-label="Model">Ising-type model of asset selection on synthetic data, minimised by classical simulated annealing</td><td data-label="Parameters">Number of holdings, risk aversion, number of sweeps</td><td data-label="Reference">Exact optimum by enumeration of all portfolios</td></tr>
           <tr><td data-label="Simulation"><a href="#moire"><span class="no">5</span><span>Moiré superlattice</span></a></td><td data-label="Model">Two honeycomb lattices rotated by a small angle</td><td data-label="Parameters">Twist angle, lattice constant</td><td data-label="Reference">Analytic moiré period; first magic angle of the Bistritzer–MacDonald model</td></tr>
-          <tr><td data-label="Simulation"><a href="#ising"><span class="no">6</span><span>Two-dimensional Ising model</span></a></td><td data-label="Model">Nearest-neighbour Ising model on a square lattice</td><td data-label="Parameters">Temperature, local magnetic field</td><td data-label="Reference">Onsager's exact zero-field solution</td></tr>
+          <tr><td data-label="Simulation"><a href="#ising"><span class="no">6</span><span>Two-dimensional Ising model</span></a></td><td data-label="Model">Nearest-neighbour Ising model on a square lattice</td><td data-label="Parameters">Temperature, local magnetic field</td><td data-label="Reference">Onsager’s exact zero-field solution</td></tr>
         </tbody>
       </table>
     </div>
@@ -296,7 +313,7 @@
 <section class="sec sim" id="ising" aria-labelledby="ising-h">
   <div class="wrap">
     <h2 id="ising-h">Two-dimensional Ising model</h2>
-    <p class="lead">The simulation shows the thermal transition of the nearest-neighbour ferromagnetic Ising model on a square lattice. In zero field and in the thermodynamic limit, Onsager's exact solution gives the critical temperature \(T_c\) and the spontaneous magnetisation, which vanishes continuously at \(T_c\). Near \(T_c\), the finite-lattice Monte Carlo data deviate from the exact curve because of the finite lattice size and the finite sampling.</p>
+    <p class="lead">The simulation shows the thermal transition of the nearest-neighbour ferromagnetic Ising model on a square lattice. In zero field and in the thermodynamic limit, Onsager’s exact solution gives the critical temperature \(T_c\) and the spontaneous magnetisation, which vanishes continuously at \(T_c\). Near \(T_c\), the finite-lattice Monte Carlo data deviate from the exact curve because of the finite lattice size and the finite sampling.</p>
 
     <figure class="fig" aria-labelledby="fig6-cap">
       <div class="fig-ctrls">
@@ -321,12 +338,12 @@
         <div><dt>Magnetisation \(|m|\), exact</dt><dd id="magExact">—</dd></div>
         <div><dt>Phase</dt><dd id="sReg">—</dd></div>
       </dl>
-      <figcaption id="fig6-cap"><b>Figure 6.</b> (a) Spin configuration on a \(256 \times 256\) square lattice with periodic boundary conditions. (b) Magnetisation per spin against temperature: Onsager's exact result and the running average of the simulation at the current temperature.</figcaption>
+      <figcaption id="fig6-cap"><b>Figure 6.</b> (a) Spin configuration on a \(256 \times 256\) square lattice with periodic boundary conditions. (b) Magnetisation per spin against temperature: Onsager’s exact result and the running average of the simulation at the current temperature.</figcaption>
       <details class="model">
         <summary>Model and numerics</summary>
         <p>The energy is
         <span class="eqd">\(\displaystyle H = -J\sum_{\langle ij\rangle} s_i s_j - \sum_i h_i s_i,\)</span>
-        with spins \(s_i = \pm 1\), nearest-neighbour pairs \(\langle ij\rangle\), exchange \(J = 1\), Boltzmann constant \(k_\mathrm{B} = 1\), and a local field \(h_i\) applied under the pointer. In zero field, Onsager's solution gives \(T_c = 2/\ln(1+\sqrt2) \approx 2.269\) and, below \(T_c\), the spontaneous magnetisation \(|m| = [1 - \sinh^{-4}(2/T)]^{1/8}\). The spins are stored in a GPU texture and updated by checkerboard Metropolis sampling: each sublattice is updated in parallel while the other is held fixed, so that every half-sweep satisfies detailed balance. The lattice starts fully ordered; two half-sweeps are performed per displayed frame. The simulated \(|m|\) is a running average over about 200 sweeps; on a finite lattice it remains non-zero slightly above \(T_c\). Points from earlier temperatures remain in panel&nbsp;(b) until the page is reloaded.</p>
+        with spins \(s_i = \pm 1\), nearest-neighbour pairs \(\langle ij\rangle\), exchange \(J = 1\), Boltzmann constant \(k_\mathrm{B} = 1\), and a local field \(h_i\) applied under the pointer. In zero field, Onsager’s solution gives \(T_c = 2/\ln(1+\sqrt2) \approx 2.269\) and, below \(T_c\), the spontaneous magnetisation \(|m| = [1 - \sinh^{-4}(2/T)]^{1/8}\). The spins are stored in a GPU texture and updated by checkerboard Metropolis sampling: each sublattice is updated in parallel while the other is held fixed, so that every half-sweep satisfies detailed balance. The lattice starts fully ordered; two half-sweeps are performed per displayed frame. The simulated \(|m|\) is a running average over about 200 sweeps; on a finite lattice it remains non-zero slightly above \(T_c\). Points from earlier temperatures remain in panel&nbsp;(b) until the page is reloaded.</p>
       </details>
     </figure>
   </div>
@@ -336,7 +353,7 @@
 <footer class="site-foot">
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> Alpesh Sheth</span>
-    <span><a href="index.html">Home</a></span>
+    <span>Last updated <time datetime="2026-12-20">20 December 2026</time></span>
   </div>
 </footer>
 

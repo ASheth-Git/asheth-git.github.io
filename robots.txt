@@ -4,5 +4,7 @@ Allow: /
 # app_v2.html is a redirect left for old links to the retired phone page.
 Disallow: /app_v2.html
 Disallow: /data/
+# source of the link-preview images, not a page
+Disallow: /tools/
 
 Sitemap: https://asheth-git.github.io/sitemap.xml

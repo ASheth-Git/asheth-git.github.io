@@ -143,6 +143,9 @@ function applyTheme(next, persist) {
   if (persist) { try { localStorage.setItem("as-theme", next); } catch (e) {} }
   themeLabel();
   readPalette();
+  /* the browser's own bar (theme-color) follows the page */
+  const bar = document.querySelector('meta[name="theme-color"]');
+  if (bar) bar.content = P.paper;
   /* synchronous, so the canvases carry the new palette in the same frame
      as the CSS. Every plate repaints here, including hidden phone views. */
   redrawAll();
@@ -509,7 +512,15 @@ function initNav() {
 
 /* the "Model and numerics" panels open for printing */
 function initPrint() {
-  addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
+  /* Paper is white: a page in the dark theme prints in the light one, so
+     the canvases are repainted for paper too, and switches back after.
+     The choice is not stored, so the visitor's theme is untouched. */
+  let back = null;
+  addEventListener("beforeprint", () => {
+    document.querySelectorAll("details").forEach(d => { d.open = true; });
+    if (document.documentElement.dataset.theme === "dark") { back = "dark"; applyTheme("light", false); }
+  });
+  addEventListener("afterprint", () => { if (back) { applyTheme(back, false); back = null; } });
 }
 
 /* ═══ slider a11y — announce the formatted value, not the raw one ═ */
